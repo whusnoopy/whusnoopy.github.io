@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,113 @@
     
     
     <section aria-label="技术手记文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2009/06/win7-%E6%89%8B%E8%AE%B0/">Win7 手记</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2009-06-18T15:11:47&#43;08:00" data-pagefind-meta="date">2009年6月18日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <h2 id="i-u-盘安装">I. U 盘安装</h2>
+<ol>
+<li>创建启动盘</li>
+</ol>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ps1" data-lang="ps1"><span style="display:flex;"><span><span style="color:#75715e"># 以管理员身份运行命令提示符(cmd.exe), 并进入 diskpart</span>
+</span></span><span style="display:flex;"><span>C:&gt;diskpart
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看 U 盘的序号, 并选取</span>
+</span></span><span style="display:flex;"><span>DISKPART&gt;list disk
+</span></span><span style="display:flex;"><span>DISKPART&gt;select disk <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 清除内容, 并创建活动主分区, 格式化并挂载</span>
+</span></span><span style="display:flex;"><span>DISKPART&gt;clean
+</span></span><span style="display:flex;"><span>DISKPART&gt;create partition primary
+</span></span><span style="display:flex;"><span>DISKPART&gt;select partition <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>DISKPART&gt;active
+</span></span><span style="display:flex;"><span>DISKPART&gt;format fs=NTFS
+</span></span><span style="display:flex;"><span>DISKPART&gt;assign
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 搞定, 退出</span>
+</span></span><span style="display:flex;"><span>DISKPART&gt;exit</span></span></code></pre></div>
+<blockquote>
+<p>上述步骤可以直接在计算机管理-&gt;存储里完成, 主要是格式化后将分区设为 active(活动的)</p>
+</blockquote>
+<ol start="2">
+<li>制作安装盘</li>
+</ol>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ps1" data-lang="ps1"><span style="display:flex;"><span><span style="color:#75715e"># 用 Deamon Tools 加载 Windows7 镜像到 x:, 并拷贝(u: 是 U 盘的盘符)</span>
+</span></span><span style="display:flex;"><span>xcopy x:*.* /s /e /f u:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 使 U 盘能自启动</span>
+</span></span><span style="display:flex;"><span>u:boot&gt;bootsect /nt60 u:</span></span></code></pre></div>
+<ol start="3">
+<li>正常安装</li>
+</ol>
+<h2 id="ii-各项设置">II. 各项设置</h2>
+<ol start="0">
+<li>
+<p>如果无特意说明, 均指目前在 7201 x86 上的设置, 原来的 7100(rc) x64 有些不对.</p>
+</li>
+<li>
+<p>驱动等</p>
+</li>
+</ol>
+<p>直接让 Win7 自动更新, 完事后还需要安装的 ThinkPad 东西有</p>
+<ul>
+<li>HOTKEY(一些 Fn 快捷键和屏幕显示)</li>
+<li>HPROTECH(硬盘保护, 分 32/64bit)</li>
+<li>IBMPM(电源管理)</li>
+<li>SMIIF(系统界面, 还是和屏幕显示有关)</li>
+<li>UNAV(触摸板和指点杆的驱动, 分 32/64bit)</li>
+</ul>
+<ol start="2">
+<li>系统优化</li>
+</ol>
+<p>a. 关闭硬盘保护. 直接右键 My Computer 改之<br>
+b. 关闭休眠(Hibernate). 管理员模式运行 cmd, <code>C:&gt;powercfg -h off</code><br>
+c. 取消字体语言限制. 在控制面板的 Font settings, 去掉 Hide fonts based on language settings 的勾.<br>
+# 这个很脑残感觉, 害的在 记事本/Chrome 等地方要选 Fixedsys 和 Courier New 都选不到<br>
+d. 在鼠标的电源管理页将 允许此设备将计算机从待机状态恢复 的勾去掉.<br>
+# 这个也很脑残, 一开始不知道, 发现待机后随便动下机器就又醒了.</p>
+<ol start="3">
+<li>软件</li>
+</ol>
+<p>x. 如果无特意说明, 最好都在安装时, 选 run as administrator 模式运行安装文件, 这样不容易出问题.<br>
+a. 7zip. 装好后选文件关联时, 也用管理员模式运行, 这样右键菜单啥的都对了.<br>
+b. gvim. 无特别情况, 在 7100 x64 下右键关联有问题, 不知道是不是没用管理员模式的原因.<br>
+c. daemon tools. 提示不兼容的时候, 不管他, 记得重启后最好还是自己手动管理员模式运行安装文件而不是用默认的.<br>
+d. office 07. 装好 daemon 后挂 iso, 跟 XP/Vista 下安装一样, 注意选取组件和设置个人信息是在启动画面下面的 Custom 里, 不然直接点安装就是全默认了.</p>
+<h2 id="bug-汇总">Bug 汇总</h2>
+<ol>
+<li>
+<p>某次莫名其妙给我把无线网关了, 似乎我也没乱按什么键来着, 重启后好的(由于我没装 access connection, 所以没法 Fn+F5 控制)</p>
+</li>
+<li>
+<p>现在屏幕显示没了&hellip; 不知道为啥, 就是调亮度/声音什么的那个绿色的条没了</p>
+</li>
+</ol>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/win7/">win7</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -715,36 +822,6 @@ cmp函数里面先强制转换了类型,不要在return里面转,我也说不清
     
     
       <span>标签：<a href="/blog/tag/bbs/">BBS</a>、<a href="/blog/tag/solaris/">Solaris</a>、<a href="/blog/tag/sun/">SUN</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2008/07/%E6%88%91%E4%B8%8D%E6%83%B3%E7%8E%A9%E6%A0%A1%E5%86%85%E5%BA%94%E7%94%A8/">我不想玩校内应用</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2008-07-27T10:13:55&#43;08:00" data-pagefind-meta="date">2008年7月27日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>还烦请大家不要一遍一遍的给我发邀请了, 很多我都是看过, 但是觉得没兴趣后卸载了的</p>
-<p>PS. 校内有很多地方做的一点也不厚道, 比如好友买卖, 没安装应用的人为什么也可以被他人买卖并调戏呢? 这是一个需要参与的游戏, 没参与的人强行被拉进去, 有毛病<br>
-PS2. 如果大家真的无聊, 帮我看代码转文件吧, SUN 出的欠 SUN 的 Solaris 是这个世界上让人最不爽的操作系统, 没有之一</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/solaris/">Solaris</a>、<a href="/blog/tag/%E6%A0%A1%E5%86%85/">校内</a></span>
     
   </footer>
 

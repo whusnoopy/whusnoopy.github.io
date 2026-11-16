@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,43 @@
     
     
     <section aria-label="技术手记文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2024/04/troubleshooting-screen-freezing-on-thinkpad-x1-carbon-2018-with-2k-display/">ThinkPad X1 Carbon 2018 2K 屏会卡死的解决</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2024-04-15T16:50:00&#43;08:00" data-pagefind-meta="date">2024年4月15日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>收了一台 X1 Carbon 2018，配置是 i7-8650U / 16G / 512G / 2K / FPR / 4G LTE，重装系统后发现偶尔会出现屏幕卡死的情况，具体表现是屏幕上任何东西都不动，鼠标光标无法移动，但按大小写锁定等按键，键盘上的灯是在正常响应的，说明系统没卡死。做了如下排查尝试</p>
+<ol>
+<li>有软件冲突。把各种第三方软件都删过，甚至输入法都删过，问题依旧</li>
+<li>电源管理问题。把电源性能都开到最高，问题依旧</li>
+<li>驱动问题。把各种驱动从系统默认到 ThinkPad System Update 都升了一遍，问题依旧</li>
+<li>发现插电时会好转，但没有稳定复现或稳定消除的规律</li>
+<li>跟 CPU 降频有关？但一直开着任务管理器也没发现有什么特别的，其他磁盘等也没有满负载被卡住</li>
+</ol>
+<p>最后搜到 <a href="https://club.lenovo.com.cn/forum.php?mod=redirect&goto=findpost&ptid=5559793&pid=65060757" rel="noopener" target="_blank">https://club.lenovo.com.cn/forum.php?mod=redirect&amp;goto=findpost&amp;ptid=5559793&amp;pid=65060757</a> 这个帖，在 Intel 显卡控制中心里把面板自适应刷新的开关关掉就好了，具体路径在 <code>系统</code> - <code>功率</code> - <code>使用电池</code>/<code>使用外接电源</code> 下的 <code>面板自刷新</code></p>
+<p>这个奇葩的问题只出现在屏幕型号为 LEN40AA 的 2K 屏的版本上，普通的 1080p 和 4K 屏都没有这个问题，难怪没搜到太普遍的解决办法。之前我的排查思路有遗漏，是因为大部分我插电的时间都连了外接显示器，在外接显示器上这个 bug 触发不出来，而有时候我又是没外接屏幕插电用，所以没有找到稳定复现的条件</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/thinkpad/">ThinkPad</a>、<a href="/blog/tag/x1-carbon/">X1 Carbon</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -514,40 +551,6 @@ Karabiner-Elements disables the caps lock delay without any action since v13.3.0
     
     
       <span>标签：<a href="/blog/tag/edge/">Edge</a>、<a href="/blog/tag/macos/">macOS</a>、<a href="/blog/tag/monterey/">Monterey</a>、<a href="/blog/tag/%E8%A7%A6%E5%8F%91%E8%A7%92/">触发角</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2021/10/install-windows-on-macbook-pro-via-bootcamp-and-unlink-onedrive-on-office365/">MacBook Pro 通过 BootCamp 安装 Windows 10 及取消 Office365 链接 OneDrive</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2021-10-25T09:59:42&#43;08:00" data-pagefind-meta="date">2021年10月25日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>公司有一批换旧下来的 MacBook Pro，同时因为一些调试需求，又需要 Windows 设备，看了下公司买的 Windows 10 Pro 授权是有多的，可以通过 BootCamp 在这些机器上装 Win10 来当测试机用</p>
-<p>BootCamp 在 macOS 里自带</p>
-<p>准备好 Win10 的安装文件，因为我们有买企业授权，直接去批量许可服务中心去下载对应 ISO 文件</p>
-<p>这里有踩一个坑，在 macOS Catalina (10.15) 之前版本，BootCamp 可能提示复制 ISO 文件失败，这里需要使用一个叫 Boot Camp ISO Convert 的工具，将原版 ISO 做一下转换。简单说原因就是 FAT32 文件系统不支持单个文件超过 4GiB，转换工具可以将 ISO 里的 install.wim 转成更小的文件，工具下载链接在 <a href="https://twocanoes-software-updates.s3.amazonaws.com/Boot%20Camp%20ISO%20Converter1_6.dmg" rel="noopener" target="_blank">https://twocanoes-software-updates.s3.amazonaws.com/Boot%20Camp%20ISO%20Converter1_6.dmg</a></p>
-<p>按 BootCamp 提示，选择转换好后的 ISO 文件，确定分区大小，直接下一步就好了。重启进入 Windows 安装流程可能发现没有网络，先跳过，等完成安装后在资源管理器里看有一个虚拟光驱，里面是 Win10 安装文件，进入发现里面相比原版安装镜像多了个 Boot Camp 工具包文件夹，进去 setup.exe 安装好各种驱动，再重启一次就完成安装</p>
-<p>目前看 Win10 对 MacBook Pro 的高分屏支持也还不错，除了安装过程一开始只能 100% DPI，后面的安装流程和系统内，200% DPI 下显示效果很棒</p>
-<p>因为是测试机，登录企业 Office 365 后不希望跟账户绑定的 OneDrive 和 OneDrive for Business 打通，先在系统设置里卸载 OneDrive，然后在注册表里到 <code>计算机\HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Internet</code> 路径下，新增一个名为 <code>OnlineStorage</code> 的 DWORD 键值，数值写 <code>3</code>，关闭所有 Office 应用再重新打开，在个人账户页和打开页就都没有 OneDrive 在线内容了</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/boot-camp/">Boot Camp</a>、<a href="/blog/tag/macbook-pro/">MacBook Pro</a>、<a href="/blog/tag/office-365/">Office 365</a>、<a href="/blog/tag/onedrive/">OneDrive</a>、<a href="/blog/tag/windows-10/">Windows 10</a></span>
     
   </footer>
 

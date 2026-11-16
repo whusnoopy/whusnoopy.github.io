@@ -3,19 +3,49 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.yewen.us/blog/author/</loc>
-    <lastmod>2026-11-03T16:27:46+08:00</lastmod>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/betterdisplay/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/category/</loc>
-    <lastmod>2026-11-03T16:27:46+08:00</lastmod>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/finetune/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/homebrew/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/linearmouse/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/macos/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/2026/11/macos-utils-tools-3/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/pixpin/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/posts/</loc>
-    <lastmod>2026-11-03T16:27:46+08:00</lastmod>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/rectangle/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/author/snoopy/</loc>
-    <lastmod>2026-11-03T16:27:46+08:00</lastmod>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/tag/</loc>
-    <lastmod>2026-11-03T16:27:46+08:00</lastmod>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/category/tech-notes/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/%E5%B0%8F%E5%B7%A5%E5%85%B7/</loc>
+    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/tag/%E5%A5%A5%E5%A5%A5/</loc>
     <lastmod>2026-11-03T16:27:46+08:00</lastmod>
@@ -56,9 +86,6 @@
     <loc>https://www.yewen.us/blog/tag/x1-carbon/</loc>
     <lastmod>2026-10-09T16:00:47+08:00</lastmod>
   </url><url>
-    <loc>https://www.yewen.us/blog/category/tech-notes/</loc>
-    <lastmod>2026-10-09T16:00:47+08:00</lastmod>
-  </url><url>
     <loc>https://www.yewen.us/blog/2026/10/swap-fn-and-ctrl-keycaps-on-x1c-gen12/</loc>
     <lastmod>2026-10-09T16:00:47+08:00</lastmod>
   </url><url>
@@ -78,9 +105,6 @@
     <lastmod>2026-09-03T17:20:23+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/tag/karabiner/</loc>
-    <lastmod>2026-09-01T16:09:58+08:00</lastmod>
-  </url><url>
-    <loc>https://www.yewen.us/blog/tag/macos/</loc>
     <lastmod>2026-09-01T16:09:58+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/2026/09/mapping-globe-key-for-macos/</loc>
@@ -374,9 +398,6 @@
     <loc>https://www.yewen.us/blog/tag/scroll-reverser/</loc>
     <lastmod>2022-03-16T14:15:17+08:00</lastmod>
   </url><url>
-    <loc>https://www.yewen.us/blog/tag/%E5%B0%8F%E5%B7%A5%E5%85%B7/</loc>
-    <lastmod>2022-03-16T14:15:17+08:00</lastmod>
-  </url><url>
     <loc>https://www.yewen.us/blog/tag/daisydisk/</loc>
     <lastmod>2022-02-10T10:41:59+08:00</lastmod>
   </url><url>
@@ -390,9 +411,6 @@
     <lastmod>2022-02-10T10:41:59+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/2022/02/macos-utils-tools/</loc>
-    <lastmod>2022-02-10T10:41:59+08:00</lastmod>
-  </url><url>
-    <loc>https://www.yewen.us/blog/tag/rectangle/</loc>
     <lastmod>2022-02-10T10:41:59+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/tag/snipaste/</loc>

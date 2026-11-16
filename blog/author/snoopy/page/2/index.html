@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,39 @@
     
     
     <section aria-label="snoopy文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2026/04/bugs-caused-by-multiple-jquery-versions-on-the-same-page/">同一网页引入两个不同版本jQuery引发的问题</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2026-04-08T09:18:31&#43;08:00" data-pagefind-meta="date">2026年4月8日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>昨天在前端工程遇到一个以前没有想到过的问题</p>
+<p>在维护了十多年的主项目上，最近完成了把 Knockout.js 从用户侧前端子工程 acorn 完全移除的工作，原来的要么迁移成 React 实现，要么把自家运营运维侧的工作移到 staff 子工程。在 staff 子工程里目前还有 Knockout.js 的前端页面逻辑和组件，以及一些以前仿照 bootstrap 写的样式和 js 组件，以及基于 jQuery 的日期选择器 datepicker 和时间选择器 timepicker</p>
+<p>但昨天发现某个页面一个封了 datepicker 的 input，通过 data-bind=&ldquo;textInput&rdquo; 跟 knockout.js 绑定有奇怪的行为。鼠标点选，input 输入框内文本改变，用 $(el).val() 取的值也正常，但 ko 绑定的值不变。如果直接在 input 框里输入，ko 绑定的值就能正常更新</p>
+<p>直接 input 输入可以改变 ko 绑定值，说明 ko 绑定没出问题，鼠标点选后 ko 绑定值不变，说明监听机制哪里有问题。因为这一波迁移里把原来多个版本混用的 ko 统一到了 3.x，先查是不是 ko 跨版本有监听事件的变化，ko 官网没说，某 AI 说 ko 3.x 开始还是现代浏览器有啥啥啥事件不再绑定，但尝试手工验证， <code>$(el).trigger(&quot;input&quot;)</code> 和 <code>$(element).trigger(&quot;change&quot;)</code> 这些明确说应该有效的，也不能让 ko.observable 的值更新</p>
+<p>自己看业务代码和 datepicker 的代码（都是十年前自己写的），git 记录都显示没变啊，调试过程该有的事件都正常触发。把问题代码涉及的链路和表现丢给 Codex GPT-5.4 xhigh，一开始还说需要检查 ko 绑定机制和 vm 初始化顺序，但这些跟之前正常工作时都没变化。后面揪出来在 jinja2 模板层，渲染 HTML 时引入了两次不同版本的 jQuery，在 ko 绑定时用的第一版，后续 datepicker 初始化时关联到第二版，两边 $.event 不通？两套 jQuery 各自维护了自己的事件缓存和 handler 列表，所以 datepicker 库通过第二套 jQuery 发出的事件到不了 ko 在第一套 jQuery 上注册的 handler，而人肉改 input 里的内容走的浏览器原生 DOM 事件，ko 用的那一版 jQuery 有正常监听能生效。最终移除没必要多引入了一次的 jQuery 后，确保 Knockout.js 和 datepicker 使用的是同一版 jQuery 后恢复正常</p>
+<p>前端这些诡异的大坑啊，以前为了弥补浏览器能力不足而需要 jQuery 去封装的各种基础能力，现代浏览器都原生支持（主要是选择器和事件触发监听），未来能走原生都走原生吧</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/jquery/">jQuery</a>、<a href="/blog/tag/knockout.js/">Knockout.js</a>、<a href="/blog/tag/ko/">ko</a>、<a href="/blog/tag/%E5%89%8D%E7%AB%AF/">前端</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -409,52 +442,6 @@ ThinkPad X1 Carbon 2024, U5-125H, 32G RAM, 512G SSD, 2.8K120Hz OLED, LTE</p>
     
     
       <span>标签：<a href="/blog/tag/macbook-pro/">MacBook Pro</a>、<a href="/blog/tag/thinkpad/">ThinkPad</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2024/11/fractured-child/">骨折的小孩</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2024-11-28T17:48:47&#43;08:00" data-pagefind-meta="date">2024年11月28日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>如题，莫莫同学左手小臂骨折了，用更准确的说法，桡骨尺骨远端骨折，就是左手手腕往手肘方向去一点的骨头断了</p>
-<p>据莫莫自述是当天吃过午饭后，午休时跟同学们一起在操场上玩单杆，他荡下来时看地上有一块垫子，想落到垫子上，但自己下落方向并不在垫子那边，落地时没落稳，手撑了一下，后面太疼叫同学送去学校医务室，校医看过说手都扭曲了，估计是骨折了，联系班主任叫家长赶紧带去医院</p>
-<p>我那天本来答应了奥奥下午去参加奥奥幼儿园班上的家长开放日，刚吃完饭快一点钟准备回去，接到莫莫班主任打来的电话。第一反应是不太好，因为老师平时有事情都是钉钉上说，最多打个钉钉语音，老师说莫莫在学校摔了，需要家长带去医院看一下。前面我还没意识到问题的严重性，哪怕看校医拍的照片说手上用了冰敷加夹板，以为只是扭伤的程度，因为校医说他还挺坚强的都没有哭</p>
-<p>赶忙开车到学校，直接打双跳停学校门口，拿钉钉上班主任的消息问保安医务室在哪边，径直去到医务室，我还想是不是社区医院就可以拍片搞定的，校医说建议去大一点的医院，讨论了下附近同德的口碑一直不太好，要么去浙一余杭。去浙一路上看时间莫莫妈在单位应该午休结束，还是应该先说一下，结果喵说为啥去浙一不直接去省儿保，浙一可能弄不了的，我说我都在路上了，校医说应该也可以的</p>
-<p>到浙一余杭，停车找半天，去急诊，还要先分诊才给挂号，跟分诊台确认这里能不能看，不行的话我就直接去省儿保了，得到分诊台可以的答复后挂号等，那边喵赶紧请了假往这边过来。急诊医生看说小臂都变形了，里面骨头估计是骨折了，他们这边没有十二岁以下儿童的夹具，不一定弄得了，不过去拍片先。拍片回来等医生电脑上能看到片子，小臂两根骨头桡骨和尺骨都断了，本来 180 度直线过去的变 150 度左右的断掉折弯。这时候紧张炸了，娃太坚强也不见得都是好事，之前看他没哭没咋的，真没意识到有这么严重</p>
-<figure class="wp-caption alignnone" style="max-width: 640px">
-<a href="/blog/wp-content/uploads/2024/11/p1all.png"><img src="/blog/wp-content/uploads/2024/11/p1all-1024x683.png" alt="骨折X片" width="640" height="427" class="size-large wp-image-4192" /></a> 骨折X片
-</figure>
-<p>浙一的急诊医生说他们这弄不了，让把电脑上的片子用手机拍照（因为医院的小程序里还不能自己查看到），直接去省儿保滨江吧。那边喵快到浙一余杭附近的地铁站，约好直接去地铁出口带上她往滨江去。到省儿保已经下午三点多，医院地下车库有空位，停好车一起上到急诊。急诊医生估计是见得多了，看过片子后说建议手工大致复位，然后打石膏固定，不过还是有没法完全康复的风险，需要家长签字确认后实施。解释说这个断法还到不了要手术的程度，而且手术也不能保证完全康复，流程麻烦娃也受罪</p>
-<p>都这样了那还能怎么办呢，抱紧莫莫，让医生给拉直复位，到这时候终于是痛得不行了嗷嗷大哭，让人心疼。复位后打石膏，先是铺在棉纱布上像果冻或橡皮泥一样的材料，手拉直后敷上去包裹住，外面用纱布再缠成像木乃伊一样，最后用缠的纱布尽头做了个挂绳挂在脖子上辅助定位，再等石膏发热变硬后再拍片确认固定的情况。石膏跟我印象中的不太一样，最终挂脖子的从缠的纱布出来也出乎意料</p>
-<figure class="wp-caption alignnone" style="max-width: 640px">
-<a href="/blog/wp-content/uploads/2024/11/p2-scaled.jpg"><img src="/blog/wp-content/uploads/2024/11/p2-768x1024.jpg" alt="石膏固定" width="640" height="853" class="size-large wp-image-4193" /></a> 石膏固定
-</figure>
-<p>拍片的结果医生说还行，能有八九十分，但外行看起来还是心惊胆战，纵向基本对齐对直，横向一根骨头有一点点错位，另一根骨头断开处还有差不多三分之一的错位，呈「与」字去掉两横一样形状。问是否要吃药或补钙，说都不用，最多按正常剂量保持维生素D摄入，三天后来复查。既然都这样了，那就遵医嘱，谢过医生后准备回家。走之前按莫莫的惯例，必然要吃一顿麦当劳，有过鸡翅薯条什么的再走，原话是「我都来儿童医院了还不吃顿麦当劳那我不是白来了」，娃你也真的心大，让人无语，好好关心下你的手怎么好吧</p>
-<figure class="wp-caption alignnone" style="max-width: 640px">
-<a href="/blog/wp-content/uploads/2024/11/p3all.png"><img src="/blog/wp-content/uploads/2024/11/p3all-1024x791.png" alt="复位打石膏后X片" width="640" height="494" class="size-large wp-image-4194" /></a> 复位打石膏后X片
-</figure>
-<p>衣服是不好穿的了，回家用爸妈的T恤，趁袖筒大穿过左手，穿个马甲背心，再外面就只能穿着右手，左边披着。脖子上挂的纱布绳，感觉会勒得慌，找隔汗巾叠一下垫上。睡觉老实跟着睡大床，好帮忙照看下，自己小床别磕到床沿啥的造成二次伤害。上厕所、吃饭、洗漱什么的回到全程照顾的模式，慢慢自己能做一点。上学就别去了，一不好活动自理二怕再磕碰到，衣服都不好穿别叠加冻病了。在家学习等前一两天适应好能左手打着石膏贴近桌子后也还好，写字什么的左手压不住就潦草就潦草吧。在网上看到有袖子能魔术贴包起来的，赶紧下单给准备上，到了后和预期的差不多，石膏外面能有一层衣服，往外的马甲就临时托着打着石膏的手穿一下，再往外就只穿右手，左手披着了</p>
-<p>后面就是按期复查，没有更好，也没有明显变差。按医生和喵咨询同学朋友的说法，骨头对上一半以上就还行的，后面慢慢恢复吧。我们问那种挂脖子上的辅助带是否有需要，医生说你们石膏都没拆想那么多干嘛，估计也要一个半月后再说</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blabla/momo-and-aoao/">莫莫和奥奥</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E8%8E%AB%E8%8E%AB/">莫莫</a>、<a href="/blog/tag/%E9%AA%A8%E6%8A%98/">骨折</a></span>
     
   </footer>
 

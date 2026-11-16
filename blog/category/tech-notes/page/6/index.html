@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,70 @@
     
     
     <section aria-label="技术手记文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2015/11/view-file-history-in-git/">git 查看文件修改记录</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2015-11-01T20:24:23&#43;08:00" data-pagefind-meta="date">2015年11月1日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>今天追了个几年前留下来的坑, 在 git 里追溯修改过程坑死个爹, 具体方法估计没多久又会忘, 还是记下来以后有的参考</p>
+<p>大部分教程都会告诉大家使用 <code>git log</code> 来查看对应文件的修改记录, 就像这样</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git log ./foo/bar.py</span></span></code></pre></div>
+<p>但是这样默认是只显示提交信息摘要, 你也不知道具体哪里改了, 所以需要加上 <code>-p</code> 参数来显示具体修改内容. 如果这个文件改动频繁, 那么可能只想看最近几次的修改, 再加上一个 <code>-[Num]</code> 的参数来显示最近几次. 要想指定从某个版本往前, 直接指定版本号</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git log -p ./foo/bar.py
+</span></span><span style="display:flex;"><span>git log -p -2 ./foo/bar.py
+</span></span><span style="display:flex;"><span>git log -p -2 74f6c40c ./foo/bar.py</span></span></code></pre></div>
+<p>但是如果是追一个不知道什么时候埋下的坑, 可能更需要知道某一行到底是啥时候改的, 这时候应该用 <code>git blame</code> 来看每一行的最后提交是哪一个, 像这样</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git blame ./foo/bar.py</span></span></code></pre></div>
+<p>执行后进入像 <code>less</code> 一样的操作环境, 类 VIM 的翻页操作, 也可以用 <code>/</code> 或 <code>?</code> 来查找, 不过这么看还是有点乱, 整个文件都标出来了, 如果我们只是想知道确定的某几行的历史呢? 祭出 <code>-L n,m</code> 参数</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git blame -L 5,10 ./foo/bar.py
+</span></span><span style="display:flex;"><span>git blame -L 5,+5 ./foo/bar.py</span></span></code></pre></div>
+<p>这样可以定位到某一行最后一次修改是哪个提交, 如果还要想继续往前找? 那么找到上一次修改的提交, 看在上次提交里的行数, 以上一次修改的提交号, 加上上一次修改对应的行数去继续往前</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>&gt; git blame -L 8,+1 ./foo/bar.py
+</span></span><span style="display:flex;"><span>74f6c40c (Wen YE    2015-06-17 12:17:55 +0800    8) import StringIO
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>&gt; git blame 74f6c40c ./foo/bar.py
+</span></span><span style="display:flex;"><span>74f6c40c (Wen YE    2015-06-17 12:17:55 +0800    1) # coding: utf8
+</span></span><span style="display:flex;"><span>74f6c40c (Wen YE    2015-06-17 12:17:55 +0800    2)
+</span></span><span style="display:flex;"><span>74f6c40c (Wen YE    2015-06-17 12:17:55 +0800    3) from bson import ObjectId
+</span></span><span style="display:flex;"><span>8b569399 (Wen YE    2015-06-17 12:17:32 +0800    4) import collections
+</span></span><span style="display:flex;"><span>be417d12 (Wen YE    2012-09-25 15:03:00 +0800    5) from datetime import datetime, timedelta
+</span></span><span style="display:flex;"><span>299e78b7 (Wen YE    2013-08-26 20:11:59 +0800    6) import json
+</span></span><span style="display:flex;"><span>74f6c40c (Wen YE    2015-06-17 12:17:55 +0800    7) import logging
+</span></span><span style="display:flex;"><span>8b569399 (Wen YE    2015-06-17 12:17:32 +0800    8) import os
+</span></span><span style="display:flex;"><span>74f6c40c (Wen YE    2015-06-17 12:17:55 +0800    9) import StringIO
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span># 到头了, 那就是这个提交引入的, 看看改了什么
+</span></span><span style="display:flex;"><span>&gt; git log -p -1 74f6c40c ./foo/bar.py
+</span></span></code></pre></div>
+<p>当然, 期间配合 <a href="https://www.sourcetreeapp.com/" target="_blank">Source Tree</a> 之类的图形化工具来对比提交的 diff 比用 <code>git log</code> 这样的命令行查看更方便, <code>git blame</code> 也只是看某行的最后修改, 并不能很直观的看出来那一次提交到底修改了什么, 而且没有代码高亮和对比</p>
+<p>我用的 <code>git blame</code> 定位到上一次提交, 在 Source Tree 里去看那个提交的具体修改内容, 如果还要往前追溯, 按 Source Tree 里看到的上一次提交里的行号, 带版本号继续 <code>git blame</code>, 再到 Source Tree 里看对应版本的修改, 直到尽头</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/git/">git</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -600,39 +664,6 @@ c) 12306 各种暗处的验证码. 昨天看了一下, 还是变了不少地方,
     
     
       <span>标签：<a href="/blog/tag/%E5%8F%8C%E5%8D%81%E4%B8%80/">双十一</a>、<a href="/blog/tag/%E5%B3%B0%E5%80%BC%E7%B3%BB%E7%BB%9F/">峰值系统</a>、<a href="/blog/tag/%E9%98%BF%E9%87%8C%E4%BA%91/">阿里云</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2014/11/baidu-the-bitch/">百度这贱人</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2014-11-05T20:45:07&#43;08:00" data-pagefind-meta="date">2014年11月5日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>前阵子家喵在笔记本上装了个什么考试题库, 莫名其妙被装上了个百度卫士, 也不知道是题库自带的, 还是喵没事点软件自动更新被别的东西带上的, 反正我看到后很快卸载掉, 当时也没发现有什么特别的, 只是感慨最近百度这种捆绑太厉害了, 公司有几台客服机也莫名其妙的被装上过</p>
-<p>又 Mac OS X 下不能用招行专业版, 虚拟机也容易出问题, 有时候要在网络上转钱只能用家喵跑 Windows 7 的笔记本插着招行的 U 盾操作, 但发现 IE 很诡异的打开就变成了 hao123, 应该还是被哪强奸了. 按常规检查思路, 先查看 Internet 选项, 里面设的是空白页, 除了第一次开 IE 后面开新 Tab 也是空白页. 然后看快捷方式是不是被加了小尾巴, 不过看了半天也没发现啥不对, 倒是我把 IE 图标从任务栏解锁后开始菜单和桌面上的 IE 图标都出错了, 用腾讯电脑管家修复掉</p>
-<p>怀疑是之前的考试题库软件在搞鬼, 确认喵考过暂时不用了就把一堆无用的都卸掉并清理, 重启后还是一样. 仔细观察 IE 发现在打开的一瞬间地址栏是 ***.paoba.com*** 一串, 然后瞬间跳到 hao123, 放 Google 搜 &ldquo;<code>IE paoba</code>&rdquo; 发现果然是有人在里面搞鬼</p>
-<p>按 <a href="http://www.youweitao.com/baidubitch.html" title="IE主页被恶意篡改为hao123的解决办法" target="_blank">IE主页被恶意篡改为hao123的解决办法</a> 这里面提到的, 就是百度卫士在搞鬼, 写了个注册表键值在 <code>baidu/baiduprotect/lockiestartpage</code> 锁定 IE 主页为 <code>http://www.paoba.com.cn/tn.php?k=2</code>, 啧啧, 就这还好意思叫卫士, 而且干这事的软件躲在 <code>C:\Program Files (x86)\Common Files\Baidu\</code> 下, 注意中间那层目录是 <code>Common Files</code>, 不算在正常的已安装软件里, 难怪常规卸载都卸不到他, 上次明明也记得卸载了, 但是后来清文件的时候提示正在使用就没管他以为重启后就会好的</p>
-<p>找到问题根源了就好办, 开机按 F8 引导 Windows 进安全模式, 百度还算没有彻底良心泯灭, 留了个卸载程序, 在安全模式下卸载, 并把整个目录都删除, 这下没提示文件还在使用了, 重启后正常</p>
-<p>很少公开骂人, 但是度厂最近的捆绑安装流氓驻留死不让卸载做的有点过分了, 而且这种强奸浏览器首页的手段贱的简直不可理喻, hao123 现在都要这么导流了? 再一个那个所谓的安全卫士, 人家都明确不要了就不要死赖在那了吧, 居然藏了起来, 还能自动更新. 一直远离 360, 没见过 360 怎么耍流氓, 现在倒是看到前东家 &ldquo;放下身段接地气&rdquo; 的行为, 啧啧, 唉</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blabla/">碎碎念</a>、<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/hao123/">hao123</a>、<a href="/blog/tag/ie/">IE</a>、<a href="/blog/tag/%E6%B5%81%E6%B0%93%E8%BD%AF%E4%BB%B6/">流氓软件</a>、<a href="/blog/tag/%E7%99%BE%E5%BA%A6/">百度</a>、<a href="/blog/tag/%E9%A6%96%E9%A1%B5%E5%8A%AB%E6%8C%81/">首页劫持</a></span>
     
   </footer>
 

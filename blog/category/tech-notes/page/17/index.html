@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,94 @@
     
     
     <section aria-label="技术手记文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2006/07/kmp/">KMP</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2006-07-24T20:49:00&#43;08:00" data-pagefind-meta="date">2006年7月24日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>直接抄的武大李春葆老师的数据结构上的改进KMP</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">// return the first matching string2 in the string1
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;stdio.h&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;string.h&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#define MaxSize 1000
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">struct</span>
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">char</span> ch[MaxSize];
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> len;
+</span></span><span style="display:flex;"><span>} SqString;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">GetNextval</span>(SqString t,<span style="color:#66d9ef">int</span> nextval[])
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> j<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>,k<span style="color:#f92672">=-</span><span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>    nextval[<span style="color:#ae81ff">0</span>]<span style="color:#f92672">=-</span><span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span>(j<span style="color:#f92672">&lt;</span>t.len)
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span>((k<span style="color:#f92672">==-</span><span style="color:#ae81ff">1</span>)<span style="color:#f92672">||</span>(t.ch[j]<span style="color:#f92672">==</span>t.ch[k]))
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            j<span style="color:#f92672">++</span>;
+</span></span><span style="display:flex;"><span>            k<span style="color:#f92672">++</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span>(t.ch[j]<span style="color:#f92672">!=</span>t.ch[k]) nextval[j]<span style="color:#f92672">=</span>k;
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span> nextval[j]<span style="color:#f92672">=</span>nextval[k];
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span> k<span style="color:#f92672">=</span>nextval[k];
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">KMP</span>(SqString s,SqString t)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> nextval[MaxSize],i<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>,j<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>,v;
+</span></span><span style="display:flex;"><span>    GetNextval(t,nextval);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span>((i<span style="color:#f92672">&lt;</span>s.len)<span style="color:#f92672">&amp;&amp;</span>(j<span style="color:#f92672">&lt;</span>t.len))
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span>((j<span style="color:#f92672">==-</span><span style="color:#ae81ff">1</span>)<span style="color:#f92672">||</span>(s.ch[i]<span style="color:#f92672">==</span>t.ch[j]))
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            i<span style="color:#f92672">++</span>;
+</span></span><span style="display:flex;"><span>            j<span style="color:#f92672">++</span>;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span> j<span style="color:#f92672">=</span>nextval[j];
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span>(j<span style="color:#f92672">&gt;=</span>t.len) v<span style="color:#f92672">=</span>i<span style="color:#f92672">-</span>t.len;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span> v<span style="color:#f92672">=-</span><span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>(v);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">main</span>()
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span><span style="color:#75715e">//    freopen(&#34;kmp.in&#34;,&#34;r&#34;,stdin);
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">//    freopen(&#34;kmp.out&#34;,&#34;w&#34;,stdout);
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    SqString str1,str2;
+</span></span><span style="display:flex;"><span>    gets(str1.ch);
+</span></span><span style="display:flex;"><span>    str1.len<span style="color:#f92672">=</span>strlen(str1.ch);
+</span></span><span style="display:flex;"><span>    gets(str2.ch);
+</span></span><span style="display:flex;"><span>    str2.len<span style="color:#f92672">=</span>strlen(str2.ch);
+</span></span><span style="display:flex;"><span>    printf(<span style="color:#e6db74">&#34;%d</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>,KMP(str1,str2));
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>(<span style="color:#ae81ff">0</span>);
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/student/contests/">竞赛生涯</a>、<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/kmp/">KMP</a>、<a href="/blog/tag/%E6%A0%87%E7%A8%8B/">标程</a>、<a href="/blog/tag/%E9%9B%86%E8%AE%AD/">集训</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">

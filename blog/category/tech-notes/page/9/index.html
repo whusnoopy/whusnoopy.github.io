@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,47 @@
     
     
     <section aria-label="技术手记文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2012/11/why-js-lost-logs/">为什么通过前端 .js 记用户日志会丢数据</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2012-11-01T21:54:07&#43;08:00" data-pagefind-meta="date">2012年11月1日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>在这个数据驱动的时代, 做什么事情没有数据光凭感觉是不可能了, 今年夏天开始接手新鲜事的策略, 先推日志的丰富化和标准化, 关于点击日志, 解决方法无外乎这么三种:</p>
+<ol>
+<li>在点击 url 串上带上丰富信息, 然后在后续处理的前端 (比如 nginx 或 apache) 上打印请求日志, 把请求日志汇总过滤得到想要的</li>
+<li>做点击跳转, 用户点击后先跳到自己服务器上, 然后由自己的服务器做重定向, 并记录这一次请求</li>
+<li>前端 JavaScript 监控用户鼠标行为, 并及时上报到服务器</li>
+</ol>
+<p>这三种方法也分别有各自的优缺点, 当时分析的是</p>
+<ol>
+<li>这个必须要保证点击后还是跳到自己的服务器上, 否则跳出去的点击无法跟踪. 不太可能丢日志, 只是过滤会多道工序. 目测 Facebook 曾经是这样干的</li>
+<li>绝对完整的记录. 不过需要新增服务器响应跳转请求, 并且如果跳转服务挂了会让用户压根到不了 url 指向的地方. 目前所有的广告服务都是这样 (而且点击串加密), Google 的网页搜索很早就是这样, 百度跟 360 干上后也换成了这种. 根据度厂员工在新浪微博上跟别人的讨论, 即使是百度网页搜索那么大的量, 算上灾备最多 50 台跳转服务器可以搞定 (根据公开资料, 百度每天网页搜索量在十亿这个量级, 按搜索引擎页面点击率 30% 算, 每天至少三亿次点击跳转请求)</li>
+<li>可记录的东西非常多, 不仅仅是点击, 而且还有一些页面上的其他 js 行为 (如悬浮, js 展开元素等), 但是会丢 15%~20% 的数据. 跟 360 干架前百度的网页搜索用的这种方式, 刚看了下 FB 也是这种了</li>
+</ol>
+<p>其他的优缺点都比较容易明白, 但是 js 模式会丢 15%~20% 的数据这个非常难理解, 之前我只听到 20% 这个比例, 但是没人告诉我为什么, 昨天跟死猫君说日志的时候他也提到他们那边用 js 记的日志也有 15% 的丢失率, 但是他也只是听说这个比例而不明白原理.</p>
+<p>今天跟前端同学讨论, 终于搞懂了为什么是这样. 后端的思维是每发生一次事件就打一条日志, 所以极难发生日志丢失的问题. 而前端不能每发生一次事件就向服务器发请求打一次日志, 这样会带来很大的网络开销并拖慢用户的浏览器, 所以前端都是把要纪录的行为在用户端先缓存, 等积累够若干条或过了若干秒后才向服务器汇总上报, 如果在这个上报条件触发前浏览器崩溃掉, 那日志就没了, 或者用户关掉浏览器也会丢掉这部分数据 (据说有一些方式可以响应关闭事件并上报日志, 但具体方式不了解, 另外前端同学反馈 IE6 下丢数据现象更严重). 所以丢数据这事其实是用户流畅度体验和数据完备性的一个平衡, 如果让用户卡一点那丢失比例就低一点. 另外接 js 汇报日志的服务器压力也是一个要考虑的点, 因为如果真用 js 汇报, 那一定就不止点击这点数据了, 鼠标滚轮, 悬停等事件显然是能有都有, 服务器不一定扛的过来.</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a>、<a href="/blog/category/work-life/">工作点滴</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/javascript/">JavaScript</a>、<a href="/blog/tag/js/">js</a>、<a href="/blog/tag/%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8/">数据驱动</a>、<a href="/blog/tag/%E6%97%A5%E5%BF%97/">日志</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -483,110 +524,6 @@ C:\Users\snoopy\AppData\Local\Google\Chrome\Application\chrome.exe <span style="
     
     
       <span>标签：<a href="/blog/tag/class/">class</a>、<a href="/blog/tag/dict/">dict</a>、<a href="/blog/tag/python/">python</a>、<a href="/blog/tag/tricky/">tricky</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2012/04/not-a-master/">杂而不精</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2012-04-14T00:13:09&#43;08:00" data-pagefind-meta="date">2012年4月14日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>今晚调模型调郁闷了, 发现没个顺手的工具确实不行, 于是把拖了很久, 本来指派给别人但一直没完成的 debug 工具给完成了大半.</p>
-<p>很早写过一个 python 脚本, 在命令行下调用, 但是不方便输入和构造数据, 看起来也不是很方便, 但一直也有别的事情, 觉得这事优先级不高就一直搁着. 后来要做不同数据下的对比, 除了自己还是没人写这个, 于是把 python 脚本完善了下, 支持多输入, 多输出带对比, 还是没去写界面或数据构造. 再后来在做别的事情的时候, 顺便把这个 python 脚本也做了一次简单重构, 使其兼容线上配置, 逻辑也保持完全一致, 并将其作为一个 daemon, 用 php 写了个界面, 一堆参数可以简单的用 html 表单 (选择框, 下拉菜单什么的) 来生成, 默认值也好指定, 输出还是把原 python 输出到命令行的东西原封不动输出到网页, 但是不支持多输入. 最后就是今天实在忍不了土鳖的开两个窗口去调试对比 (顺带吐槽下其实是某从的显示器不够大, 开两个窗口并排放不开), 把那个 daemon 改的支持多输入, 并将输出做了一些简单的格式化, 还是裸文本但是看起来有条理多了, 并且把模型/数据/配置等支持在线重载, 免得换个数据就去 kill daemon 然后重启时又提示端口号还没释放.</p>
-<p>晚上回来的时候看到汤永程在写他去参加天天向上的事, 说到语言学习, 就突然想回忆下, 自己到底一天都在用哪些语言, 好像我也会挺多, 但是都杂而不精. (前面那句话里两个语言指代不一样, 显然笨狗只会程序设计语言&hellip;) 按接触/学习的时间排序如下, 记录兼娱乐, 其中一些自己觉得好的书和资料给了链接, 希望对别人有帮助. 写完回头看, 怎么看都是一部扭曲的非主流码农成长史, 而且发现这都能当简历了 -.-|</p>
-<h4 id="pascal">PASCAL</h4>
-<ul>
-<li>第一个正式去学的语言, 高中玩 OI 竞赛时学的, 也仅仅用于竞赛而已</li>
-<li>可以应对 03 年 NOIp 高中组级别的题, 没做过实用化工作, 竞赛中用过两年多, 现在应该忘的差不多了</li>
-</ul>
-<h4 id="c">C</h4>
-<ul>
-<li>大学入学前跟着去玩 ACM 开始去学, 一直到现在还在学, 大一作为必修课马马虎虎学过去了, 到大三大四时通读 <a href="http://book.douban.com/subject/1139336/" target="_blank">C 程序设计语言</a> 并完成所有例题和习题, 很薄的一本真的认真看完花了好久, 这本书真的非常赞, 后面就在工作中一直作为主力高级语言在用了</li>
-<li>可以应对一般的 ACM 水题, 能独立完成计算机专业 C 语言大作业, 看过/实现过一些简单库函数, 结合 <a href="http://book.douban.com/subject/1788421/" target="_blank">APUE (Unix 环境高级编程)</a> 将其和 *nix 底层对接学习了下, 学习/实习/工作中将其混着一点点 C++ 用了几年, 参考别人的开源项目完成过一个 Online Judge 的内核, 这些年代码量加起来我猜应该够十万行了, 但是大部分还是在已有框架下写策略细节, 没做过大项目整体框架比较遗憾</li>
-</ul>
-<h4 id="c-1">C++</h4>
-<ul>
-<li>单独从 C 里列出来是想说明我真的不会 C++&hellip; 曾经在玩 ACM 的时候用过一点点 vector 什么的, 但是这种应该不叫去学 C++ 吧, 大四实习时因为工作需要时翻了下 <a href="http://book.douban.com/subject/1319751/" target="_blank">C++ Primer Plus</a>, 翻了几章后发现买错书了, 本来应该是买 <a href="http://book.douban.com/subject/1767741/" target="_blank">C++ Primer</a> 的&hellip; 刚好那段时间的实习也都在做偏策略的东西, 一直没去看工程细节, 结果就一直不会工程了</li>
-<li>能看懂简单的 C++ 代码, 能将简单的 C++ 写成 C, 剩下的, 我真的不会 C++&hellip;</li>
-</ul>
-<h4 id="html">HTML</h4>
-<ul>
-<li>忘了啥时候开始学的了, 反正成天看网页, 看人源代码, 抄抄改改, 从学校图书馆借过很土鳖的类似 xx 天入门的书学过下后就再没系统的学习过, 倒是折腾过很多地方, WHUACM 那现在还有不少页面是我写的或是基于我写的改的, 后来做 RA 和工作时发现很多需要可视化的结果还是用 HTML 来的爽, 零零碎碎写过一些在行家眼里看来就是三岁小孩折腾的小站</li>
-<li>能看懂简单的 HTML 框架, 能写简单的 HTML, 比如 <a href="/" target="_blank">yewen.us</a> 这样的 (blog 是 WordPress, 特此说明)</li>
-</ul>
-<h4 id="css">CSS</h4>
-<ul>
-<li>这算语言么? 经历/水平同 HTML</li>
-</ul>
-<h4 id="java">Java</h4>
-<ul>
-<li>大学的选修课, 也仅仅到大学的选修课, 考试过后就没再写过了, 买过 <a href="http://book.douban.com/subject/2130190/" target="_blank">Thinking in Java</a> 但是从来没看完过</li>
-<li>能完成几年前 Java 1.4 时代的课程大作业水平, 仅此而已, 我真的也不会 Java (猎头问你是 Java 程序员还是 C++ 程序员的时候是最伤人的时候, 我回答都不会后对面口气立马就变的很鄙夷, 连猎头都 bs&hellip; 这码农当的太失败了)</li>
-</ul>
-<h4 id="jsp">JSP</h4>
-<ul>
-<li>本来是想去接手第一版的 woj 然后做第二版的, 后来还没开始正儿八经学就发现不如推倒换 php 重来</li>
-<li>不会, 曾经还会在 Eclipse 里开个新工程的, 也仅仅会开个新工程, 现在啥也不会了</li>
-</ul>
-<h4 id="linux-shell">Linux Shell</h4>
-<ul>
-<li>ACM 比赛会用到, 同时本着 &ldquo;一个合格的计算机专业学生应该会 Linux&rdquo; 这样的想法自己去折腾过, 选修课上迷迷糊糊学过, 实习的时候开始天天用, 一直都在抄别人的来改, 到现在还是三脚猫功夫, 一直没去找系统学习的方法, 也懒得去系统的学, 觉得是工具用的时候能捡起来就行了, 目前计划在可预见的未来系统的去学学 <a href="http://book.douban.com/subject/3519360/" target="_blank">Shell 脚本学习指南</a></li>
-<li>日常工作使用语言, 能写简单的控制脚本, 有若干脚本还在线上系统应用</li>
-</ul>
-<h4 id="awk">awk</h4>
-<ul>
-<li>第一次实习的时候因工作关系开始用, 也是从那个时候开始领悟 Linux 的设计哲学, 就是用一堆合适的工具去干一件超酷的事情, 而不要想着为了做一件大事情而去发明一个万能工具 (所以我不是 Emacs 党么?), 一直也还是抄抄改改, 没去系统去学, 有 <a href="http://book.douban.com/subject/1236944/" target="_blank">sed 与 awk</a> 这本书, 但还是只想当工具书用不想系统去学</li>
-<li>日常工作使用的简单脚本, 能写比较简单的文件级 awk</li>
-</ul>
-<h4 id="sed">sed</h4>
-<ul>
-<li>同 awk, 用的更少, 几乎忘光了, 用的时候查 Google/Baidu/参考书</li>
-</ul>
-<h4 id="c-2">C#</h4>
-<ul>
-<li>某年为了贪一次微软夏令营的机会答应了别人的坑蒙拐骗去当武大微软技术俱乐部主席 (结果那年居然没办夏令营, 真是&hellip; 动机不纯必无善果), 一看自己会都跟微软特色没关系, 还是学点啥吧. 瞄上 C#, 从 MSDN 上下了个视频教程对着写完过, 然后, 然后就没有然后了. 在 MSRA 的时候修改的那个原型到底用的 C# 还是 C++ 都忘记了</li>
-<li>不会, 但是真心觉得比 Java 优美, 特别是现在还在持续改进中</li>
-</ul>
-<h4 id="python">Python</h4>
-<ul>
-<li>好奇心强显然会对各种东西感兴趣, 从研究生开始将 python 作为主力思考/原型实现语言, 写起来确实快, 而且喜欢用缩进来控制语法, 从根本上杜绝了把代码写的很难看或读到很难看的代码 (当然, 有人炫技也还是可以很变态的&hellip;). 从 <a href="http://www.swaroopch.org/notes/Python" target="_blank">A Byte of Python</a> (<a href="http://linux.chinaitlab.com/manual/Python_chinese/" target="_blank">中文版</a>) 入门, 再通过 <a href="http://www.diveintopython.net/" target="_blank">Dive into Python</a> (<a href="http://woodpecker.org.cn/diveintopython/" target="_blank">中文版</a>) 略提高, 再又是抄抄改改了, 成天拿来做系统原型和算法/策略调研和实现, 压根没做 Web 框架什么的 (Django 什么的继续不会). 手头有一本 <a href="http://book.douban.com/subject/4828875/" target="_blank">Python Cookbook</a>, 无奈此书奇技淫巧过多, 只敢将其当工具书偶尔翻看</li>
-<li>日常工作使用的主力语言, 若干自己的小系统, 若干系统原型 (还有一些一直懒得改和没人改的在线上用)</li>
-</ul>
-<h4 id="php">PHP</h4>
-<ul>
-<li>既然会 HTML 了总该会门动态语言来做交互吧, JSP 看起来就很重那就玩比较好上手的 PHP 咯, 又是一门通过抄抄改改入门的语言, 到现在还是抄抄改改的水平, 手里常备<a href="http://www.php.net/manual/zh/" target="_blank">PHP官方手册</a>做参考, 反正也不是项目必须语言, 做点调试工具什么的还是够了</li>
-<li>菜鸟入门水平, 有一些小原型和调试工具</li>
-</ul>
-<h4 id="javascript">JavaScript</h4>
-<ul>
-<li>没学过, 不会, 会抄简单的样例连蒙带猜的改, 还是比如 <a href="/" target="_blank">yewen.us</a> 的导航栏效果, 比如会知道怎么改参数用 <a href="https://www.highcharts.com" target="_blank">HighCharts</a> 的简单功能</li>
-</ul>
-<h4 id="perl">Perl</h4>
-<ul>
-<li>一直觉得 Perl 是很神奇很牛逼的语言, 但是由于此语言装逼者众多, 且语言本身设计初衷很大一部分就是为了装逼, 而且本来很多不想装逼的因为语言特性又很容易将代码写的巨扭曲, 所以一直没能像别的那样连蒙带猜拆拆改改的去入门乃至提高. 为了使用和改动迪生大神的某 perl 脚本时下决心去学学, 去年换工作前利用平常和周末不加班省出来的时间完整的学了一遍 <a href="http://book.douban.com/subject/4088038/" target="_blank">Perl 语言入门</a> (小骆驼书), 感觉确实很精妙很方便, 但一直没实际用过, 有需要的时候大部分时间都顺手用 python 解决了, 现在恐怕又忘光了, 但是要捡起来应该比较快, 但要估计这辈子都不打算达到装逼级的熟悉和精通了, 打酱油的 3P 党就好 (Perl/PHP/Python)</li>
-<li>系统入门过的语言, 从来没实战过的语言</li>
-</ul>
-<p>果然都是杂而不精, 同笨狗一贯性格, 甚至现在都还有兴趣去看看 Go 和 Lua, 前者是因为 Google 和设计者名身在外想看看是不是能从中看出点什么未来趋势, 同时悟点以前没悟出来的本质性东西, 后者是听说游戏领域用的很多 (这个应该是受云风影响), 而且很方便实现 robots 做模拟测试, 想看看以后工作中是不是能用的上 (实在不知道 robots 翻译成什么好, 总感觉用 机器人 这个词怪怪的). 如果闲的蛋疼, 还想去看看 ruby 和 lisp, 一个是经常拿来跟 python 对比的语言, 自己一直用 python, 也想看看他山之石, 另一个好歹也活了这么久, 是跟计算机科学和人工智能一起萌芽发展起来的东西, 膜拜下也好, 而且随着多核架构和并行架构越来越普遍, 据说会更有优势?</p>
-<p>不过, 要专注, 要做事, 要带人, 而且参考一贯的光说不练的风格, 估计也就这样了&hellip; 偶尔打酱油插科打诨还可以.</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a>、<a href="/blog/category/work-life/">工作点滴</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/awk/">awk</a>、<a href="/blog/tag/c/">C</a>、<a href="/blog/tag/html/">HTML</a>、<a href="/blog/tag/pascal/">Pascal</a>、<a href="/blog/tag/perl/">Perl</a>、<a href="/blog/tag/php/">PHP</a>、<a href="/blog/tag/python/">python</a>、<a href="/blog/tag/shell/">Shell</a>、<a href="/blog/tag/%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E8%AF%AD%E8%A8%80/">程序设计语言</a></span>
     
   </footer>
 

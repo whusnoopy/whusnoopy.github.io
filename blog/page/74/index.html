@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -43,6 +43,64 @@
   
   
   <section aria-label="文章列表">
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2006/10/vim%E7%9A%84%E9%85%8D%E7%BD%AE%E6%9C%89%E5%85%B3_vimrc/">VIM的配置,有关_vimrc</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2006-10-03T13:24:00&#43;08:00" data-pagefind-meta="date">2006年10月3日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>自己用的vimrc配置文件, 这篇文章随时可能会更新以符合最新的使用习惯 :P<br>
+vimrc使用&quot;来注释到行末, 类似C++里面的//, 我能理解的选项我都会添加部分中文注释的</p>
+<p>我觉得比较有用的有以下几个:</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-vim" data-lang="vim"><span style="display:flex;"><span><span style="color:#66d9ef">autocmd</span> <span style="color:#a6e22e">GUIEnter</span> * :<span style="color:#a6e22e">simalt</span> ~<span style="color:#a6e22e">x</span> <span style="color:#75715e">&#34; 启动时全屏</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">nocompatible</span> <span style="color:#75715e">&#34; 不使用vi兼容模式</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">helplang</span>=<span style="color:#a6e22e">Cn</span> <span style="color:#75715e">&#34; 帮助语言为中文</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">background</span>=dark <span style="color:#75715e">&#34; 黑色背景(我喜欢的)</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">syntax</span> <span style="color:#a6e22e">on</span> <span style="color:#75715e">&#34; 语法高亮显示</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">colorscheme</span> <span style="color:#a6e22e">torte</span> <span style="color:#75715e">&#34; torte颜色主题(我喜欢的)</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">ruler</span> <span style="color:#75715e">&#34; 显示按钮位置(一个我不是很明白的配置,但是一般都加上)</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">number</span> <span style="color:#75715e">&#34; 显示行号</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">backspace</span>=<span style="color:#ae81ff">2</span> <span style="color:#75715e">&#34; 退格键工作模式, 2为一般</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">showmatch</span> <span style="color:#75715e">&#34; 显示匹配的括号</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">so</span>=<span style="color:#ae81ff">5</span> <span style="color:#75715e">&#34; 翻页时屏幕上下各留5行缓冲区</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">ai</span> <span style="color:#75715e">&#34; 自动缩进</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">si</span> <span style="color:#75715e">&#34; 智能缩进 </span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">cindent</span> <span style="color:#75715e">&#34; 使用C的语法模式缩进</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">tabstop</span>=<span style="color:#ae81ff">4</span> <span style="color:#75715e">&#34; tab键宽度</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">softtabstop</span>=<span style="color:#ae81ff">4</span> <span style="color:#75715e">&#34; 同上</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">shiftwidth</span>=<span style="color:#ae81ff">4</span> <span style="color:#75715e">&#34; 同上 </span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">expandtab</span> <span style="color:#75715e">&#34; 使用tab, 一个tab键产生一个真实的/t</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">nowrap</span> <span style="color:#75715e">&#34; 不要跨行</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">set</span> <span style="color:#a6e22e">smarttab</span> <span style="color:#75715e">&#34; 智能tab</span></span></span></code></pre></div>
+<p>一个非常好的vimrc文件样例,有英文注释,上面一个是彩色高亮的,下面一个是纯文本的:<br>
+<a href="http://www.vi-improved.org/vimrc.php" target="_blank">http://www.vi-improved.org/vimrc.php</a><br>
+<a href="http://www.vi-improved.org/_vimrc" target="_blank">http://www.vi-improved.org/_vimrc</a></p>
+<p>我的_vimrc文件,有修改,基于Windows下的gVIM7.0(前一小部分)和上面提到的那个. 添加了几个快捷键, F2保存, F3保存退出, F10编译, F11运行. 同时注意要使用此文件请在VIM的安装目录下的vimfiles目录下建立backup和temp两个临时文件夹. 有很多冗余的, 因为不知道具体规则, 还没敢删. 本blog系统只能上传.rar文件, 大家自己解压到原来的目录吧.</p>
+<blockquote>
+<p><a href="http://whusnoopy.blog.edu.cn/2006/UploadFiles/2006-10/1015736379.rar">UploadFiles/2006-10/1015736379.rar</a></p>
+</blockquote>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/vim/">vim</a>、<a href="/blog/tag/vimrc/">vimrc</a></span>
+    
+  </footer>
+
+
+</article>
+
     
       <article class="article article--summary h-entry">
   <header class="article-header">
@@ -292,35 +350,6 @@
     
       <span>分类：<a href="/blog/category/student/english-practise/">英文练习</a></span>
     
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2006/09/we-are-out-of-order-recently/">We Are Out of Order Recently</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2006-09-24T12:39:41&#43;08:00" data-pagefind-meta="date">2006年9月24日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>We Moonmist did a series bad work in the warm up contests, it seems that we are out of order recently. We can&rsquo;t be the best one, and not the best one in our history, the result is not as good as we want to get. We have to find the reason, so we had a meeting to solve the problem, but nothing very available.</p>
-<p>We need more hard work to be a strong team, fighting for the future~</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/student/contests/">竞赛生涯</a>、<a href="/blog/category/student/english-practise/">英文练习</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/acm/">ACM</a>、<a href="/blog/tag/moonmist/">Moonmist</a></span>
     
   </footer>
 

@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -46,6 +46,42 @@
   </header>
   
   <section aria-label="posts文章列表">
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/08/renren-backup-tool/">做了个人人网的备份工具</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2018-08-01T13:45:04&#43;08:00" data-pagefind-meta="date">2018年8月1日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>总感觉哪天人人可能就不运营了，趁还能抓，先把能抓的抓到本地来，那些不管是牛逼还是傻逼抑或二逼的的过往，留着吧，偶尔看看也挺有意思的</p>
+<p>项目在 GitHub 上：<a href="https://github.com/whusnoopy/renrenBackup" rel="noopener" target="_blank">https://github.com/whusnoopy/renrenBackup</a>，有问题可以在这里留言，或直接在 GitHub 上发 Issue 或 Pull Request</p>
+<p>抓了状态、留言、相册和日志，以及对应的评论、点赞</p>
+<p>其中点赞只有总数和最近的 8 个人的名单，受限没找到拿全量的接口，只能这样，翻状态发现 2014 年的时候就吐槽过只能看 8 个人点赞，当时还说有改版计划会看到全部，后来随着人人慢慢没落转型，应该也没人提这事了</p>
+<p>评论看起来是人人本身就丢了一些，或者奇怪的隐私策略或怎样，总感觉漏掉一点，不过也尽力把人人按 API 给的对应评论和全站评论都保存了下来</p>
+<p>状态应该漏掉早期的一部分，我只能抓到 2008 年左右的，更早的忘了是没有状态这个产品，还是就是数据丢了。状态有些是带图或带地理信息的，这部分都没抓，通过对于的 API 似乎也没拿到这些信息</p>
+<p>分享的类型太杂，没有 json 接口，裸解析页面太伤了，暂时不打算做，后期如果有人一起或想起来再说</p>
+<p>人人的图片大部分不允许跨域调，索性也爬到本地来，主要是照片和头像，然后照片的失真度比较大，有 EXIF 信息什么的也懒得爬了，毕竟这些不是重点</p>
+<p>我的数据量应该只算一般，爬起来还没太大问题，那些量大类杂的，可能还会遇到新的坑，只能遇坑填坑</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/python/">python</a>、<a href="/blog/tag/spider/">spider</a>、<a href="/blog/tag/%E4%BA%BA%E4%BA%BA/">人人</a>、<a href="/blog/tag/%E5%A4%87%E4%BB%BD/">备份</a>、<a href="/blog/tag/%E6%A0%A1%E5%86%85/">校内</a>、<a href="/blog/tag/%E7%88%AC%E8%99%AB/">爬虫</a></span>
+    
+  </footer>
+
+
+</article>
+
     
       <article class="article article--summary h-entry">
   <header class="article-header">
@@ -607,36 +643,6 @@ $ sudo echo &#34;yourname ALL=(root) NOPASSWD: /bin/mount&#34; &gt;&gt; /etc/sud
     
     
       <span>标签：<a href="/blog/tag/hp/">HP</a>、<a href="/blog/tag/win10/">Win10</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/01/2018-happy-new-year/">2018 新年快乐</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2018-01-01T22:56:38&#43;08:00" data-pagefind-meta="date">2018年1月1日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>给自己看的 2017 个人总结并没有写，连提纲都没有，一年比一年懒</p>
-<p>2017-2018 在日本大阪跨年，其实是睡过去的。2018 第一天在大阪环球影城，本来打算老年观光游，结果浪到飞起</p>
-<p>新的一年，新的开始，新的征程，加油</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blabla/">碎碎念</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/2017/">2017</a>、<a href="/blog/tag/2018/">2018</a>、<a href="/blog/tag/%E5%A4%A7%E9%98%AA/">大阪</a>、<a href="/blog/tag/%E6%97%A5%E6%9C%AC/">日本</a></span>
     
   </footer>
 

@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,56 @@
     
     
     <section aria-label="技术手记文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/11/renrenbackup-active-on-github/">人人网备份工具终于算个活跃的 GitHub 项目了</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2018-11-19T18:04:11&#43;08:00" data-pagefind-meta="date">2018年11月19日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>拜<a href="http://www.donews.com/news/detail/1/3027483.html" rel="noopener" target="_blank">人人网社交资产真的卖给了多牛</a>所致，<a href="https://github.com/whusnoopy/renrenBackup" rel="noopener" target="_blank">renrenBackup</a> 这个项目在 GitHub 上很快多了好多 star（也是自己跑到人人和 v2ex 上安利了一波），也有人提 issue 和 PR，这样也挺好，项目有人用有人吐槽，才算一个合适的项目</p>
+<p>开心的是</p>
+<ol>
+<li>自己做的东西有人用，能帮到人，这是做技术的人最开心的吧</li>
+<li>有更多奇怪的边界条件被挖掘到，从而增强项目健壮性</li>
+<li>有人帮忙提 PR，主动帮忙处理边界条件</li>
+</ol>
+<p>好气也好笑的有</p>
+<ol>
+<li>各种无脑提需求或试图引入各种第三方库来实现某些功能的，我都各种努力把 BeautifulSoup 和 pyquery 给从依赖去掉，你还要我加回去？目标还是能尽可能的简单的运行起来，我还想做 .exe 的版本给 Windows 用呢</li>
+<li>人人改过登录逻辑，不用每次都取加密 key 了，在撞上验证码时无法正常工作。修复前还跟人争了半天，不过之前那个取验证码的逻辑也写的有问题，多取了一次</li>
+<li>真的是各种意想不到的脏数据
+<ul>
+<li>评论里有用户已经销号，有字段缺值，返回的 json 都是不合法的</li>
+<li>相册加密，能看到里面的张数但是打不开</li>
+<li>抓别人的留言板遇上留言板不公开，第一页都打不开</li>
+</ul>
+</li>
+</ol>
+<p>比较不高兴的有</p>
+<ol>
+<li>提问题像大爷一般，好像欠着他什么一样的口气，我做这个又没收你钱，做着玩的东西，大家有问题一起好好分析，能解决去解决，不能解决把问题复现步骤更明确的给出来让有能力的人去解决就好，谁也不欠谁</li>
+</ol>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/github/">GitHub</a>、<a href="/blog/tag/renrenbackup/">renrenBackup</a>、<a href="/blog/tag/%E4%BA%BA%E4%BA%BA/">人人</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -582,39 +632,6 @@ $ sudo echo &#34;yourname ALL=(root) NOPASSWD: /bin/mount&#34; &gt;&gt; /etc/sud
 完成</p>
 </blockquote>
 <p>另一种方式是创建一个快捷方式，快捷方式的对象位置写 <code>%windir%\system32\rundll32.exe user32.dll, LockWorkStation</code>，然后把这个快捷方式复制到开始菜单的 <code>启动</code> 里。原理类似，参数也一样，不过笨狗担心这个存在时序和可能被干掉的可能，还是选的上一种</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/win10/">Win10</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2017/10/update-manufacturer-info-in-windows-10/">修改 Windows 10 系统信息里制造商信息</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2017-10-08T11:10:22&#43;08:00" data-pagefind-meta="date">2017年10月8日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>在 Windows 的在线设备管理器里看自己账号登录了哪些机器，有一些品牌机是能正常显示型号或序列号的，但是自己装的机器会显示成 <code>To Be Filled by O.E.M.</code></p>
-<p>查了一下有几个解决办法</p>
-<p>一是在 <code>$Windows$/System32</code> 目录下添加 <code>oeminfo.ini</code> 和 <code>OEMLOGO.bmp</code>，参考 <a href="https://www.neowin.net/forum/topic/79809-how-to-change-to-be-filled-by-oem/?do=findComment&comment=871161" rel="noopener" target="_blank">https://www.neowin.net/forum/topic/79809-how-to-change-to-be-filled-by-oem/?do=findComment&amp;comment=871161</a></p>
-<p>另一个是直接改注册表，参考 <a href="http://www.thewindowsclub.com/add-change-oem-information-windows" rel="noopener" target="_blank">http://www.thewindowsclub.com/add-change-oem-information-windows</a>，在注册表 <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation</code> 下新建一个字符串值，名字叫 <code>Manufacturer</code>，值填自己想要的，弄完后在本地计算机属性里就可以看到</p>
-<p>目前还不确定是否可以在微软的账号管理里看到这个改变，根据之前经验，改了计算机名什么的都需要过一小段时间才能生效</p>
-<p>另如果需要在 dxdiag 里也看到正确的系统制造商和系统型号，参考 <a href="https://www.reddit.com/r/techsupport/comments/3f6gyo/upgraded_to_windows_10_and_now_getting_to_be/" rel="noopener" target="_blank">https://www.reddit.com/r/techsupport/comments/3f6gyo/upgraded_to_windows_10_and_now_getting_to_be/</a>，在注册表 <code>HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\Bios</code> 目录下检查 <code>SystemManufacture</code> 和 <code>SystemProductName</code> 这两个键是否存在，以及值是否跟 <code>BaseBoardManufacturer</code> 和 <code>BaseBoardProduct</code> 一样</p>
 
   </div>
   

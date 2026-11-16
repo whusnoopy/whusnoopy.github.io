@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,40 @@
     
     
     <section aria-label="技术手记文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2021/10/install-windows-on-macbook-pro-via-bootcamp-and-unlink-onedrive-on-office365/">MacBook Pro 通过 BootCamp 安装 Windows 10 及取消 Office365 链接 OneDrive</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2021-10-25T09:59:42&#43;08:00" data-pagefind-meta="date">2021年10月25日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>公司有一批换旧下来的 MacBook Pro，同时因为一些调试需求，又需要 Windows 设备，看了下公司买的 Windows 10 Pro 授权是有多的，可以通过 BootCamp 在这些机器上装 Win10 来当测试机用</p>
+<p>BootCamp 在 macOS 里自带</p>
+<p>准备好 Win10 的安装文件，因为我们有买企业授权，直接去批量许可服务中心去下载对应 ISO 文件</p>
+<p>这里有踩一个坑，在 macOS Catalina (10.15) 之前版本，BootCamp 可能提示复制 ISO 文件失败，这里需要使用一个叫 Boot Camp ISO Convert 的工具，将原版 ISO 做一下转换。简单说原因就是 FAT32 文件系统不支持单个文件超过 4GiB，转换工具可以将 ISO 里的 install.wim 转成更小的文件，工具下载链接在 <a href="https://twocanoes-software-updates.s3.amazonaws.com/Boot%20Camp%20ISO%20Converter1_6.dmg" rel="noopener" target="_blank">https://twocanoes-software-updates.s3.amazonaws.com/Boot%20Camp%20ISO%20Converter1_6.dmg</a></p>
+<p>按 BootCamp 提示，选择转换好后的 ISO 文件，确定分区大小，直接下一步就好了。重启进入 Windows 安装流程可能发现没有网络，先跳过，等完成安装后在资源管理器里看有一个虚拟光驱，里面是 Win10 安装文件，进入发现里面相比原版安装镜像多了个 Boot Camp 工具包文件夹，进去 setup.exe 安装好各种驱动，再重启一次就完成安装</p>
+<p>目前看 Win10 对 MacBook Pro 的高分屏支持也还不错，除了安装过程一开始只能 100% DPI，后面的安装流程和系统内，200% DPI 下显示效果很棒</p>
+<p>因为是测试机，登录企业 Office 365 后不希望跟账户绑定的 OneDrive 和 OneDrive for Business 打通，先在系统设置里卸载 OneDrive，然后在注册表里到 <code>计算机\HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Internet</code> 路径下，新增一个名为 <code>OnlineStorage</code> 的 DWORD 键值，数值写 <code>3</code>，关闭所有 Office 应用再重新打开，在个人账户页和打开页就都没有 OneDrive 在线内容了</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/boot-camp/">Boot Camp</a>、<a href="/blog/tag/macbook-pro/">MacBook Pro</a>、<a href="/blog/tag/office-365/">Office 365</a>、<a href="/blog/tag/onedrive/">OneDrive</a>、<a href="/blog/tag/windows-10/">Windows 10</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -622,56 +656,6 @@
     
     
       <span>标签：<a href="/blog/tag/%E4%BA%BA%E7%94%9F%E6%84%9F%E6%82%9F/">人生感悟</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/11/renrenbackup-active-on-github/">人人网备份工具终于算个活跃的 GitHub 项目了</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2018-11-19T18:04:11&#43;08:00" data-pagefind-meta="date">2018年11月19日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>拜<a href="http://www.donews.com/news/detail/1/3027483.html" rel="noopener" target="_blank">人人网社交资产真的卖给了多牛</a>所致，<a href="https://github.com/whusnoopy/renrenBackup" rel="noopener" target="_blank">renrenBackup</a> 这个项目在 GitHub 上很快多了好多 star（也是自己跑到人人和 v2ex 上安利了一波），也有人提 issue 和 PR，这样也挺好，项目有人用有人吐槽，才算一个合适的项目</p>
-<p>开心的是</p>
-<ol>
-<li>自己做的东西有人用，能帮到人，这是做技术的人最开心的吧</li>
-<li>有更多奇怪的边界条件被挖掘到，从而增强项目健壮性</li>
-<li>有人帮忙提 PR，主动帮忙处理边界条件</li>
-</ol>
-<p>好气也好笑的有</p>
-<ol>
-<li>各种无脑提需求或试图引入各种第三方库来实现某些功能的，我都各种努力把 BeautifulSoup 和 pyquery 给从依赖去掉，你还要我加回去？目标还是能尽可能的简单的运行起来，我还想做 .exe 的版本给 Windows 用呢</li>
-<li>人人改过登录逻辑，不用每次都取加密 key 了，在撞上验证码时无法正常工作。修复前还跟人争了半天，不过之前那个取验证码的逻辑也写的有问题，多取了一次</li>
-<li>真的是各种意想不到的脏数据
-<ul>
-<li>评论里有用户已经销号，有字段缺值，返回的 json 都是不合法的</li>
-<li>相册加密，能看到里面的张数但是打不开</li>
-<li>抓别人的留言板遇上留言板不公开，第一页都打不开</li>
-</ul>
-</li>
-</ol>
-<p>比较不高兴的有</p>
-<ol>
-<li>提问题像大爷一般，好像欠着他什么一样的口气，我做这个又没收你钱，做着玩的东西，大家有问题一起好好分析，能解决去解决，不能解决把问题复现步骤更明确的给出来让有能力的人去解决就好，谁也不欠谁</li>
-</ol>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/github/">GitHub</a>、<a href="/blog/tag/renrenbackup/">renrenBackup</a>、<a href="/blog/tag/%E4%BA%BA%E4%BA%BA/">人人</a></span>
     
   </footer>
 

@@ -16,7 +16,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-04 10:01 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +49,44 @@
     
     
     <section aria-label="snoopy文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2009/07/%E4%BF%AE%E6%94%B9-ubuntu-server-%E7%9A%84%E5%88%86%E8%BE%A8%E7%8E%87/">修改 Ubuntu-Server 的分辨率</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2009-07-07T16:04:23&#43;08:00" data-pagefind-meta="date">2009年7月7日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#use hwinfo to find out the mode number for your choice of resolution </span>
+</span></span><span style="display:flex;"><span>sudo apt-get install hwinfo 
+</span></span><span style="display:flex;"><span>sudo hwinfo --framebuffer | grep 1440x900
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#scroll to the end of /boot/grub/menu.lst</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#add &#39;vga=SOME_MODE_NUMBER&#39; to the end of the &#39;kernel&#39; line</span>
+</span></span><span style="display:flex;"><span>kernel /boot/vmlinuz-2.6.15-26-server root<span style="color:#f92672">=</span>/dev/hda1 ro quiet splash vga<span style="color:#f92672">=</span>0x0336
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#reboot into new config</span>
+</span></span><span style="display:flex;"><span>sudo shutdown -r now</span></span></code></pre></div>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/ubuntu/">Ubuntu</a>、<a href="/blog/tag/%E5%88%86%E8%BE%A8%E7%8E%87/">分辨率</a>、<a href="/blog/tag/%E8%BD%AC%E8%BD%BD/">转载</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -482,38 +520,6 @@ d. 开始菜单的那几个常用程序, 莫名其妙的无法更新顺序和添
     
     
       <span>标签：<a href="/blog/tag/win7/">win7</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2009/06/hk-21day/">HK -21day</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2009-06-20T14:44:00&#43;08:00" data-pagefind-meta="date">2009年6月20日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>日子已经开始可以用天来倒数了, 没心没肺的继续对这个地方没有留恋, 只有对前方的期望.</p>
-<p>感觉还是自己的脾气越来越不好了, 很容易动怒, 虽然很多时候是别人小白, 但是, 似乎我原来都能看的更淡, 一笑而过, 现在却总还是要在心里生气很久. 看来和现在远离人群还是有很大关系, 封闭自己后, 就会使得自己的思维模式越来越自我化, 所有的猜测和思维基础都是从自己的角度出发, 难免会跟别人不一致, 而有时候觉得别人太过小白, 从而会抓狂. 其实我有啥好抓狂的? 不甩别人不就完了? 那些不得不面对的&hellip; 抓狂就抓狂吧, 也不会太频繁.</p>
-<p>最后一月, 反倒事情重新紧张, 其实也只能说原来做的也不甚完美, 所以现在还是必须去弥补的. 是不是我还是太完美主义了, 特别是工程上的, 对于所谓的学术&hellip; 我才懒得管啥是学术&hellip; 就我这样的, 就算做学术也撑死是伪科学, 回头去做砖家叫兽? 牢骚牢骚, 研究研究怎么把事情做好才是王道, 不喜欢用很 dirty 的方法去完成, 无法复现的过程不是个好过程.</p>
-<p>看麦兜, 更喜欢那样没有压力没有期望的生活, 麦兜妈从一开始的那么大期望, 到后来很朴实无华的少病少灾, 遇事顺畅, 其实已经是最高境界了, 想不明白为啥这个世界大家都在那么辛苦的追求虚空的东西. 马尔代夫其实未必有多好, 只是能作为一个天堂, 让人有所期盼, 这就够了. 没有鱼丸, 没有粗面, 去不成马尔代夫, 拿不到奥运金牌, 其实都没啥, 只要我们都能健康快乐.</p>
-<p>现在越来越没有写东西的心情, 估计天天都在跟自己和别人生气去了 :(</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/student/hk/">HK</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/hk/">HK</a></span>
     
   </footer>
 
