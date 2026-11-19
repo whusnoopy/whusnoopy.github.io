@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="/mirror.59f3bbab4eb7cc14f6b0e74279b3ae692c57f76776748aef99c4c556f192f1bc.css">
+<script src="/mirror.da386f8164e35faddde9e965c2d2f4ed12f1c93ce1abefc8135db86025b9f22f.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>snoopy – 笨狗又一窝</title>
@@ -16,7 +17,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像<span data-mirror-updated hidden> · 内容更新于 <time></time></span> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +50,76 @@
     
     
     <section aria-label="snoopy文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2011/09/build-index-on-nginx-and-php/">nginx/php/检索折腾记</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2011-09-07T17:22:22&#43;08:00" data-pagefind-meta="date">2011年9月7日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>仅仅是想实现一个查询接口, 后台每天凌晨更新一份数据, 按存储. web 端可以查询所有 key1 对应的记录, 或者 key1 + key3 的记录, key2 不管, 但是也是个 key, 而且结果要按 key1, key2, key3 来排序. 这里有个问题是只按 key1+key3 查, value 有多个</p>
+<p>只会很土鳖的 php 和 python, 于是考虑 php 做 web, 后面用 python 来做查询</p>
+<p>机器上没有 web server 和 php, 于是先装. 没有 root 权限, 所以尽可能简单的搞, 把 nginx, pcre, php 都下到 /home/yewen/soft, 解压备用. pcre 是一个库, nginx 需要这个库的支持才能读取跟 php 连起来的部分配置</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 编译安装 nginx</span>
+</span></span><span style="display:flex;"><span>cd ~/soft/nginx-1.1.1
+</span></span><span style="display:flex;"><span>./configure --prefix<span style="color:#f92672">=</span>/home/yewen/nginx --with-pcre<span style="color:#f92672">=</span>/home/yewen/soft/pcre-8.13
+</span></span><span style="display:flex;"><span>make
+</span></span><span style="display:flex;"><span>make install
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 改配置</span>
+</span></span><span style="display:flex;"><span>cd ~/nginx
+</span></span><span style="display:flex;"><span>vim conf/nginx.conf
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 此处修改端口号 (http/server/listen)</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 修改 php 支持 (去掉 http/server/location ~.php 那一大段的注释, 不是 proxy)</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 修改 php 支持的路径fastcgi_param SCRIPT_FILENAME /home/yewen/nginx/html$fastcgi_script_name;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 直接启动</span>
+</span></span><span style="display:flex;"><span>./sbin/nginx
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 编译安装 php, 必须启用 fpm</span>
+</span></span><span style="display:flex;"><span>cd ~/soft/php-5.3.8
+</span></span><span style="display:flex;"><span>./configure --prefix<span style="color:#f92672">=</span>/home/yewen/php --enable-fastcgi --enable-fpm
+</span></span><span style="display:flex;"><span>make
+</span></span><span style="display:flex;"><span>make install
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 改配置</span>
+</span></span><span style="display:flex;"><span>cp php.ini-production ~/php/etc/php.ini
+</span></span><span style="display:flex;"><span>cd ~/php/etc
+</span></span><span style="display:flex;"><span>cp php-fpm.conf.default php-fpm.conf
+</span></span><span style="display:flex;"><span>vim etc/php-fpm.conf
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 将 user/group 改为本地用户</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 去掉 pm.min_spare_servers和 pm.max_spare_servers前面的注释并设置合理值</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 启动</span>
+</span></span><span style="display:flex;"><span>cd ..
+</span></span><span style="display:flex;"><span>./sbin/php-fpm</span></span></code></pre></div>
+<p>写了个很简单的 php, 就是接受一个输入 key, 然后把这个 key 作为参数, system 调用 python 处理, 输出到某临时文件, 然后 php 再读这个文件输出, python 处理是用的最土鳖的扫描文件的方式, 而且由于文件里是按 key1, key2, key3 的顺序排序, 我们的查找有按 key1+key3 来的, 所以必须扫描整个文件, 后来发现这么搞实在不靠谱, 一次检索太慢了, 要数据规模稍微大点, 并发多点, 那就崩溃了</p>
+<p>于是考虑把所有数据都加载到内存里来, 用 python 做一个 daemon, 然后 php 通过本机 socket 跟这个 daemon 互动. 不会搞 socket, 于是先学 php 和 python 的 socket 使用, 很简单, 只是因为我为了省事 php 编译的太简单, 居然不支持 socket 方法, 问了下 felix021, 改用fsockopen搞定.</p>
+<p>这时候 python 是把所有数据 load 到内存, 用一个以 key1 为 key 的 dict 存储, dict 的每条记录是一个 list, 存储了所有 key1 对应的记录. 如果查询是只有 key1 的, 把这个 list 做下格式化返回就行了, 如果是 key1 + key3 的查询, 则把 key1 的 list 取出来, 做一次遍历, 看 key3 是否就是我们要的, 如果是, 加入结果 list, 最后把这个结果 list 做格式化返回. 因为每个 key1 对应的记录撑死也就几万条, 查询速度完全没有问题, 内存占用 3.2G.</p>
+<p>后来发现这台机器没法提供对外服务 (这么坑爹的事情这么晚才得到确认), 换用一台台式机来处理, 这时候内存显然不能这么乱搞, 优化一下, 开始写人肉索引. 内存里还是一个以 key1 为 key 的 dict, 只是 value 改成 key1 在原始文件里的偏移量. 查询的时候, 打开文件跳到 key1 对应的偏移量挨条扫描, 直到到达 key1 结束的地方. 速度还是很好, 因为文件操作毕竟不算多, 至少人肉感觉不出来有迟钝, 内存占用 10M.</p>
+<p>把这个问题泛化下, 貌似就可以做面试题了, 一个简单的查询系统. 只要按某个 key 有序, 一开始可以全内存搞, 扩大数据规模后就必须内存索引 + 磁盘文件, 再大就要多级索引, 再大就分库. (我决定今年面试我一定要问这个问题, 如果看过我 blog 的, 那就现场写实现, 如果不考虑做 list 格式化, 整个程序不超过 50 行)</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/nginx/">nginx</a>、<a href="/blog/tag/php/">php</a>、<a href="/blog/tag/python/">python</a>、<a href="/blog/tag/%E6%8A%80%E6%9C%AF%E5%AE%85/">技术宅</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -482,41 +553,8 @@ b) 刘志军同志的生活作风等方面有多种传闻, 未知可信度如何
 </article>
 
       
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2011/07/%E5%85%B6%E5%AE%9E%E4%B8%8D%E5%BA%94%E8%AF%A5%E8%BF%99%E4%B9%88%E8%80%81%E6%8A%B1%E6%80%A8/">其实不应该这么老抱怨</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2011-07-07T00:12:00&#43;08:00" data-pagefind-meta="date">2011年7月7日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>似乎很久都没有在这边说点开心的事情, 实际上, 生活不应该是这样的. 好好想想, 自己的生活过的虽然没有特别好, 但是至少不坏.</p>
-<p>在帝都, 买不起房, 租不安心, 至少, 自己还没有去睡地下室, 也还没有远到每天必须挤密不透风的公交或地铁上下班.<br>
-没多少钱, 但是至少也不穷, 就算自己突然想出去玩半年, 这么点钱也还是有的.<br>
-没有搞定家里来谈婚论嫁, 但是至少还是有 MM 的, 偶尔吵吵闹闹, 心都还是好的.<br>
-不在父母身边, 但是家里人身体都还比较健康, 无需自己过多操心, 也不用他们为我操心什么.<br>
-工作上是总有各种烦恼, 但是至少还没失业, 还有糊口的事, 有各种不爽, 但是至少大方向还是符合自己的理想的, 用自己的能力去改变世界.</p>
-<p>现在虽然还是会很擅长记各种琐事, 但是明显不如以前了, 或者说, 有很多事情我确实不再上心, 或是刻意淡忘. 忘记了去年是哪天正式入职的, 也不想再去查, 反正, 前后在寨厂的日子快两年了, 就这样吧, 在组里不是最老的, 也是很老的那一拨人了, 但能力和阅历还很有待长进.</p>
-<p>好好工作, 好好生活. 爱世界, 改变世界.</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blabla/">碎碎念</a></span>
-    
-    
-  </footer>
-
-
-</article>
-
-      
     </section>
-    <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/author/snoopy/page/34/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/author/snoopy/" aria-label="第 1 页">1</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/author/snoopy/page/33/" aria-label="第 33 页">33</a><a class="pagination__page" href="/blog/author/snoopy/page/34/" aria-label="第 34 页">34</a><span class="pagination__page" aria-current="page" aria-label="第 35 页">35</span><a class="pagination__page" href="/blog/author/snoopy/page/36/" aria-label="第 36 页">36</a><a class="pagination__page" href="/blog/author/snoopy/page/37/" aria-label="第 37 页">37</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/author/snoopy/page/85/" aria-label="第 85 页">85</a><a class="pagination__page pagination__direction" rel="next" href="/blog/author/snoopy/page/36/" aria-label="下一页" title="下一页">›</a></span></nav>
+    <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/author/snoopy/page/34/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/author/snoopy/" aria-label="第 1 页">1</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/author/snoopy/page/33/" aria-label="第 33 页">33</a><a class="pagination__page" href="/blog/author/snoopy/page/34/" aria-label="第 34 页">34</a><span class="pagination__page" aria-current="page" aria-label="第 35 页">35</span><a class="pagination__page" href="/blog/author/snoopy/page/36/" aria-label="第 36 页">36</a><a class="pagination__page" href="/blog/author/snoopy/page/37/" aria-label="第 37 页">37</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/author/snoopy/page/86/" aria-label="第 86 页">86</a><a class="pagination__page pagination__direction" rel="next" href="/blog/author/snoopy/page/36/" aria-label="下一页" title="下一页">›</a></span></nav>
   
 
     </main>

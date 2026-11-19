@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="/mirror.59f3bbab4eb7cc14f6b0e74279b3ae692c57f76776748aef99c4c556f192f1bc.css">
+<script src="/mirror.da386f8164e35faddde9e965c2d2f4ed12f1c93ce1abefc8135db86025b9f22f.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blog – 笨狗又一窝</title>
@@ -16,7 +17,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像<span data-mirror-updated hidden> · 内容更新于 <time></time></span> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -43,6 +44,53 @@
   
   
   <section aria-label="文章列表">
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2023/07/do-not-upgrade-to-macos-14-beta4/">不要更新 macOS 14 beta4</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2023-07-31T13:30:55&#43;08:00" data-pagefind-meta="date">2023年7月31日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>在我的 MacBook Pro 13 (2020, Intel i5) 上带来了 SMC 固件问题，导致插电或拔电就会死机，自行修复失败，去苹果店天才吧本地刷固件解决，且按天才吧工作人员描述，问题出现概率不低，不管是 Intel 芯片还是 M 芯片都有</p>
+<p>记录下我的处理过程</p>
+<h3 id="2023726-前">2023.7.26 前</h3>
+<p>一切正常，主系统为 13.4.1(c)，通过划分磁盘分区的方式另外装了一个 14.0 beta</p>
+<h3 id="2023726">2023.7.26</h3>
+<p>主系统升级 13.5</p>
+<p>在第二分区上尝试升级 14.0 beta4，多次在重启后提示升级失败</p>
+<h3 id="2023727">2023.7.27</h3>
+<p>第二分区 14.0 beta4 在某次重启后升级成功，问题开始出现，如果是在非插电模式下使用，只要插电立马死机，三五秒后自动关机</p>
+<h3 id="2023728">2023.7.28</h3>
+<p>尝试关机，长按电源键 10 秒后再开机，故障依旧</p>
+<p>切换启动磁盘到主系统 13.5，故障依旧</p>
+<p>按 <a href="https://support.apple.com/zh-cn/HT204063" rel="noopener" target="_blank">https://support.apple.com/zh-cn/HT204063</a> 重置 NVRAM 和按 <a href="https://support.apple.com/zh-cn/HT201295" rel="noopener" target="_blank">https://support.apple.com/zh-cn/HT201295</a> 重置 SMC，不管是 13.5 还是 14.0 beta4，故障依旧</p>
+<h3 id="2023729">2023.7.29</h3>
+<p>新尝试，在非插电模式下正常关机后，插电，系统自动开机，可正常使用，在开机状态下拔掉电源，立马死机，三五秒后自动关机，故障现象同不插电开机后再插电的表现</p>
+<p>联系苹果电话技术支持，建议进诊断模式看自检结果，以及尝试降级到机器出厂系统版本，案例代码 1**3</p>
+<p>使用诊断模式（按 <a href="https://support.apple.com/zh-cn/HT202731" rel="noopener" target="_blank">https://support.apple.com/zh-cn/HT202731</a> 开机按 D），诊断结果为 ADP000 没有发现问题（按 <a href="https://support.apple.com/zh-cn/HT203747" rel="noopener" target="_blank">https://support.apple.com/zh-cn/HT203747</a>）</p>
+<p>使用在线恢复模式安装出厂版本系统（按 <a href="https://support.apple.com/zh-cn/HT204904" rel="noopener" target="_blank">https://support.apple.com/zh-cn/HT204904</a> 开机按 Shift-Opt-Cmd-R），删除所有原宗卷，新建宗卷后不插电安装 macOS Catalina 10.15.7，故障依旧</p>
+<h3 id="2023731">2023.7.31</h3>
+<p>到苹果西湖店，联系预约的 Genius Bar 工作人员，表示的确是 macOS 14.0 beta4 引入的问题，需要刷个固件，他们机器连线刷完就好了</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/macbook-pro/">MacBook Pro</a>、<a href="/blog/tag/macos/">macOS</a></span>
+    
+  </footer>
+
+
+</article>
+
     
       <article class="article article--summary h-entry">
   <header class="article-header">
@@ -391,41 +439,8 @@
 </article>
 
     
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2022/06/thinking-about-labor-problems-1/">企业用工困境两例（一）</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2022-06-08T13:48:59&#43;08:00" data-pagefind-meta="date">2022年6月8日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>站在万恶的资本家角度来组织管理工作和思考后，目前遇到的两个无解的问题，记录下，看看未来会不会有更好的解决</p>
-<p>一是女性员工因怀孕生子，引发的职场女性在招聘和用工过程中的被区别对待的问题</p>
-<p>首先我们不质疑任何涉及政治正确的话题，不管是站个体还是国家，都应该鼓励和支持生育，保障员工利益。怎么保障？一是对生产的女性在怀孕期、产假期和哺乳期提供必要合理的假期和薪资保障，以及孕产妇丈夫在三期内因陪同照顾等需要的假期和薪资保障，保障的钱怎么出？我认为作为国家政策，应该由国家统一调配，对所有人以某种方式收取一个基金池来保障，可以是强制全员生育保险，可以是企业、社会或个人税收中的一个组成部分，或者是印钞、国家公共开支里预留的一部分，否则都由当事人所在的企业方负担，那企业作为盈利机构，必然会趋利避害少招或不招育龄女性，惩罚少招不招女性和奖励多招女性的政策本质上还是纳入统一调配</p>
-<p>然后是在政策保障外，女性的职位持续问题。对于类似简单培训交接就可以上手，且量大可互换性高，如生产线工人这样的岗位，女性生产前和生产后都可以快速放下或拾起，只要做好工作时长和安全防护等保障，对孕产妇个人说影响不大，对企业方来说也就是阶段性人手安排的调整。而对于某些专业岗位，需要长期的专业学习或对业务的了解，且岗位数量单一，如公司的财务经理，产假期带来的岗位空缺就非常麻烦，不可能强迫或引导产后女性员工在产假期来工作，这个违背基本道德，且在产假期对新生儿的照顾培育也不会有足够精力还去工作，如果用合格的其他人来补充，因为岗位数量单一，企业不太可能有现成的备岗人员，另行招聘并适应岗位工作的话，等休产假员工回来上班后，两个人一个岗，谁去谁留？让休产假的员工转岗，这样跟支持和鼓励生育完全违背，女性会不敢生育，让另行招聘的员工离岗，不说另外带来的招聘和用工成本，如果来顶替的人知道只是临时顶班，事后必被放弃，还会有多少人愿意来接手</p>
-<p>更深层次的问题，是整个职业成长和企业的业务规划持续性。女性员工为了生育，孕期加产假加哺乳期，生理上的变化对专注度和情绪波动都还是有不可忽视的客观影响，以及，在需要持续学习成长的岗位上，脱岗半年后回来要跟上新节奏就需要花额外精力。从企业角度，如果准备生育的员工是业务线上的关键人物，缺席会导致业务线无法推进甚至无法维系，怎么办。孩子出生后还会有更多体检疫苗或生病照料的请假，这个对男女员工都一样，所谓 35 岁危机也是从万恶资本家角度看，时不时需要顾家的大龄同事，显然不如能专注投入甚至可以任意加班加点的牛马好驱使，要不是看在经验的份上，巴不得都优化毕业掉</p>
-<p>二是大城市生活成本持续升高，年轻人留不下来，企业面临招工难，流失率高，又不得不维系高强度招聘的问题。拖拖拉拉写不完，回头另开一贴</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/work-life/">工作点滴</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E4%BC%81%E4%B8%9A/">企业</a>、<a href="/blog/tag/%E7%94%9F%E8%82%B2/">生育</a>、<a href="/blog/tag/%E7%AE%A1%E7%90%86/">管理</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
   </section>
-  <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/page/3/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/" aria-label="第 1 页">1</a><a class="pagination__page" href="/blog/page/2/" aria-label="第 2 页">2</a><a class="pagination__page" href="/blog/page/3/" aria-label="第 3 页">3</a><span class="pagination__page" aria-current="page" aria-label="第 4 页">4</span><a class="pagination__page" href="/blog/page/5/" aria-label="第 5 页">5</a><a class="pagination__page" href="/blog/page/6/" aria-label="第 6 页">6</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/85/" aria-label="第 85 页">85</a><a class="pagination__page pagination__direction" rel="next" href="/blog/page/5/" aria-label="下一页" title="下一页">›</a></span></nav>
+  <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/page/3/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/" aria-label="第 1 页">1</a><a class="pagination__page" href="/blog/page/2/" aria-label="第 2 页">2</a><a class="pagination__page" href="/blog/page/3/" aria-label="第 3 页">3</a><span class="pagination__page" aria-current="page" aria-label="第 4 页">4</span><a class="pagination__page" href="/blog/page/5/" aria-label="第 5 页">5</a><a class="pagination__page" href="/blog/page/6/" aria-label="第 6 页">6</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/86/" aria-label="第 86 页">86</a><a class="pagination__page pagination__direction" rel="next" href="/blog/page/5/" aria-label="下一页" title="下一页">›</a></span></nav>
 
     </main>
     <aside class="site-sidebar" aria-label="辅助信息" data-sidebar-index="/sidebar-index.json">

@@ -3,12 +3,39 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.yewen.us/blog/author/</loc>
-    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
   </url><url>
-    <loc>https://www.yewen.us/blog/tag/betterdisplay/</loc>
-    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
+    <loc>https://www.yewen.us/blog/tag/blog/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/category/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/markdown/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/posts/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/author/snoopy/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/%E6%A0%87%E7%82%B9%E7%AC%A6%E5%8F%B7/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/2026/11/blog-punctuation-evolution/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/%E6%8E%92%E7%89%88/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/category/blabla/</loc>
+    <lastmod>2026-11-19T12:37:13+08:00</lastmod>
+  </url><url>
+    <loc>https://www.yewen.us/blog/tag/betterdisplay/</loc>
     <lastmod>2026-11-16T17:37:30+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/tag/finetune/</loc>
@@ -29,16 +56,7 @@
     <loc>https://www.yewen.us/blog/tag/pixpin/</loc>
     <lastmod>2026-11-16T17:37:30+08:00</lastmod>
   </url><url>
-    <loc>https://www.yewen.us/posts/</loc>
-    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
-  </url><url>
     <loc>https://www.yewen.us/blog/tag/rectangle/</loc>
-    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
-  </url><url>
-    <loc>https://www.yewen.us/blog/author/snoopy/</loc>
-    <lastmod>2026-11-16T17:37:30+08:00</lastmod>
-  </url><url>
-    <loc>https://www.yewen.us/blog/tag/</loc>
     <lastmod>2026-11-16T17:37:30+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/category/tech-notes/</loc>
@@ -98,9 +116,6 @@
     <loc>https://www.yewen.us/blog/tag/%E7%BB%B4%E4%BF%AE/</loc>
     <lastmod>2026-09-24T09:34:22+08:00</lastmod>
   </url><url>
-    <loc>https://www.yewen.us/blog/tag/markdown/</loc>
-    <lastmod>2026-09-03T17:20:23+08:00</lastmod>
-  </url><url>
     <loc>https://www.yewen.us/blog/2026/09/formatted-blog-posts/</loc>
     <lastmod>2026-09-03T17:20:23+08:00</lastmod>
   </url><url>
@@ -109,9 +124,6 @@
   </url><url>
     <loc>https://www.yewen.us/blog/2026/09/mapping-globe-key-for-macos/</loc>
     <lastmod>2026-09-01T16:09:58+08:00</lastmod>
-  </url><url>
-    <loc>https://www.yewen.us/blog/tag/blog/</loc>
-    <lastmod>2026-08-27T18:26:10+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/2026/08/migration-to-hugo/</loc>
     <lastmod>2026-08-27T18:26:10+08:00</lastmod>
@@ -225,9 +237,6 @@
     <lastmod>2026-02-05T15:10:11+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/tag/%E4%B8%89%E5%B9%B4/</loc>
-    <lastmod>2026-02-05T15:10:11+08:00</lastmod>
-  </url><url>
-    <loc>https://www.yewen.us/blog/category/blabla/</loc>
     <lastmod>2026-02-05T15:10:11+08:00</lastmod>
   </url><url>
     <loc>https://www.yewen.us/blog/tag/macbook-pro/</loc>

@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="/mirror.59f3bbab4eb7cc14f6b0e74279b3ae692c57f76776748aef99c4c556f192f1bc.css">
+<script src="/mirror.da386f8164e35faddde9e965c2d2f4ed12f1c93ce1abefc8135db86025b9f22f.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blog – 笨狗又一窝</title>
@@ -16,7 +17,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像<span data-mirror-updated hidden> · 内容更新于 <time></time></span> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -43,6 +44,113 @@
   
   
   <section aria-label="文章列表">
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2019/03/playing-with-python-logging/">折腾 Python logging 的一些记录</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2019-03-21T17:28:00&#43;08:00" data-pagefind-meta="date">2019年3月21日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>Python 自己有成熟的日志模块 logging，使用中遇到一些原生组件无法满足的功能，或有一些使用方式上的坑，记录一下</p>
+<h2 id="0-复习一下-logging-的实现">0. 复习一下 logging 的实现</h2>
+<p>Python 官网对 logger flow 的定义如下图（来源 <a href="https://docs.python.org/3/howto/logging.html" rel="noopener noreferrer" target="_blank">https://docs.python.org/3/howto/logging.html</a>）</p>
+<img src="/blog/wp-content/uploads/2019/03/python-logging-flow.svg" alt="Python logging flow（来源：Python 官方文档）" />
+<p>源码在 python 自己的 <code>lib/logging/</code> 下，主要内容都在 <code>__init__.py</code> 里，先注意下几个定义</p>
+<ul>
+<li><code>Logger</code>，可以挂载若干个 <code>Handler</code>，可以挂载若干个 <code>Filter</code>，定义要响应的命名空间，和日志级别 (1)</li>
+<li><code>Handler</code>，可以挂载一个 <code>Formatter</code>，可以挂载若干个 <code>Filter</code>，定义了要响应日志级别 (2)，和输出方式（流、文件等）</li>
+<li><code>Filter</code>，过滤器（其实也可以在里面搞更多事情）</li>
+<li><code>Formatter</code>，最终日志的格式化字符串</li>
+<li><code>LogRecord</code>，单条日志的结构体，所有信息都会存在这里</li>
+</ul>
+<p>然后对着流程图来说，主流程如下</p>
+<ol>
+<li>日志打印请求到 <code>Logger</code> 后，先判当前 <code>Logger</code> 是否要处理这个级别，不处理的直接扔掉（级别控制 1）</li>
+<li>生成一条 <code>LogRecord</code>，会把包括调用来源等信息都一起打包好，传给 <code>Logger</code> 挂载的 <code>Filter</code> 挨个过滤</li>
+<li>如果有 <code>Filter</code> 返回是 <code>False</code>，则丢弃这条日志</li>
+<li>否则传给 <code>Logger</code> 挂载的 <code>Handler</code> 挨个处理（右上角子图）</li>
+<li>如果开启了日志往上传递（<code>propagate</code>，不知道怎么翻译更精准），则判断当前 <code>Logger</code> 是否有父 <code>Logger</code>，如果有的话，直接将当前 <code>LogRecord</code> 传给父 <code>Logger</code> 从 4 开始处理（跳过 1/2/3，注意此处级别控制 1 会不生效，绑定在父 <code>Logger</code> 上的 <code>Filter</code> 也不执行）</li>
+</ol>
+<p>右上角的子图是 <code>Handler</code> 内部的流程</p>
+<ol>
+<li>判当前 <code>Handler</code> 是否要处理这个级别，不处理的直接扔掉（级别控制 2）</li>
+<li>把收到的 <code>LogRecord</code> 交给挂载的 <code>Filter</code> 挨个过滤</li>
+<li>如果 <code>Filter</code> 没有阻止，按挂载的 <code>Formatter</code> 格式化输出</li>
+</ol>
+<p>这里面有一些比较好玩的地方</p>
+<h3 id="01-logrecord-的生成">0.1 <code>LogRecord</code> 的生成</h3>
+<p>在生成之前其实 <code>Logger</code> 先干了两件事，一是找到原始的调用源（文件名 <code>filename</code>，方法名 <code>funcName</code>，行号 <code>lineno</code>），二是根据参数决定是否需要获取运行信息 <code>exc_info</code></p>
+<p>找原始调用源就是在 Python 的调用栈里一层一层往上找，直到找到调用文件不是当前文件（<code>**/lib/logging/__init__.py</code>）退出。印象中 C/C++ 的日志是直接编译时把当前的 <code>__line__</code> 什么的展开得到，在 Python 里这么做应该还是因为 Python 是解析性语言。另外可能要注意的是这里的 <code>filename</code> 其实是文件绝对路径，传到 <code>LogRecord</code> 里后会变成 <code>pathname</code>，再分割得到文件名 <code>filename</code> 和模块名 <code>module</code>（这个就是 <code>filename</code> 去掉后缀）</p>
+<p>生成好 <code>LogRecord</code> 后还会把传入的 <code>extra</code> 字典也挂上去，这里会限制 <code>extra</code> 里的字段不能和 <code>LogRecord</code> 原生字段冲突，否则会直接报错</p>
+<h3 id="02-不要被名字骗了的-filter">0.2 不要被名字骗了的 <code>Filter</code></h3>
+<p>从名字上看，<code>Filter</code> 应该就是一个过滤器，对输入的 <code>LogRecord</code> 做判断，返回 <code>True</code>/<code>False</code> 来决定挂载的 <code>Logger</code> 或 <code>Handler</code> 是否要处理当前日志，但是，这个东西不仅可以读 <code>LogRecord</code>，还可以改写，这里就有很多好玩的事情发生了（后面的很多事情都是在这里做的），而且只要被 <code>Filter</code> 改过的 <code>LogRecord</code>，都还会继续往后传递给其他的 <code>Filter</code>/<code>Handler</code>/<code>Logger</code></p>
+<h3 id="03-没有被提到过的-adapter">0.3 没有被提到过的 adapter</h3>
+<p>在 Python 官方的 logging Cookbook 里，提到加上下文信息已开始推荐的是用 <code>logging.LoggerAdapter</code> 来做，这个东西其实是对 <code>Logger</code> 多了层封装，多包了一个 <code>extra</code> 字典进去，并且接管了 <code>Logger</code> 的 <code>process</code> 方法，实际用起来这个东西并不好用，所以在前面定义部分没说这个，官方的图也没提这块</p>
+<h3 id="04-为什么-log-还是要用--来格式化">0.4 为什么 log 还是要用 % 来格式化</h3>
+<p>Python 新一点的版本都支持 <code>{}</code> 格式化字符串，到 Python3.6 里更是有 literal template 这种不要太方便的字符串输出，那为什么 log 里还是坚持要用 % 加 args 的方式来处理呢？而且 pylint 等也都会对其他格式化方法报警告</p>
+<p>没有太细究，大概想了下可能是因为这一整套 Logger 机制其实不仅仅是 Python 在用，其他语言也有在用，那么保持一致性是一个原因。另外还有查到说法是如果这条日志的等级不需要被处理，或者 <code>Filter</code> 直接就拦掉了，那么就不会走到 <code>Formatter</code> 那一步，可以减少格式化开销，不过这个原因也有站不住脚的地方，如果某条日志确定要被多个 <code>Handler</code> 处理，在用户端格式化就只用做一次，在 <code>Formatter</code> 里格式化就每个 <code>Handler</code> 都要重复做一次了</p>
+<h2 id="1-对-logging-增加功能">1. 对 logging 增加功能</h2>
+<h3 id="11-增加相对路径">1.1 增加相对路径</h3>
+<p>原生 <code>LogRecord</code> 里只有 <code>filename</code> （文件名）和 <code>pathname</code> （绝对路径），然而 <code>filename</code> 太短，我们可能在不同的目录下都有同名文件，而绝对路径又太长，把一堆有的没的都带上来，所以我们想打印出相对于项目的相对路径</p>
+<p>一开始用了各种人肉魔改，包括接管整个 <code>Logger</code> 来自己做，后来发现可以简单加一个 <code>logging.Filter</code> 来解决。前面提到过 <code>Filter</code> 不仅可以过滤决定是否要输出日志，还可以改传入的 <code>LogRecord</code>，这样就很简单了，在我们的 <code>Filter</code> 里，记录下项目的根路径（这个很容易通过当前文件的 <code>__file__</code> 往上指定层推出来），然后在 <code>LogRecord</code> 添加一个 <code>relpath</code> 的属性，取 <code>LogRecord.pathname</code> 截断掉前面非项目的部分就行了</p>
+<h3 id="12-自定义的-filter-进配置">1.2 自定义的 <code>Filter</code> 进配置</h3>
+<p>有了自定义 <code>Filter</code> 后，还需要能挂载到对应的 <code>Handler</code> 或 <code>Logger</code> 上</p>
+<p>这里略坑的是 <code>logging.config.fileConfig</code> 这样的文件配置并不支持自定义 <code>Filter</code>，只能用 <code>dictConfig</code>。那么配置要么写 Python 变成原生 dict，要么用 json 写，在初始化配置的地方 <code>json.load</code> 读进来变成 dict。从「配置文件归配置文件」的角度说，用 json 会更合适，如果考虑到不同的环境用不同配置，用基类加继承微调的方式，可能写 Python 原生字典会更方便</p>
+<h3 id="13-保证-formatter-匹配-filter">1.3 保证 <code>Formatter</code> 匹配 <code>Filter</code></h3>
+<p>增加的 <code>relpath</code> 可以直接在 <code>Formatter</code> 里用 <code>%(relpath)s</code> 的方式输出，但是这里也得保证，有 <code>relpath</code> 的 <code>Formatter</code> 拿到的一定是被处理过的 <code>LogRecord</code>，不然就崩了</p>
+<p>考虑到 <code>Formatter</code> 是一一绑定在 <code>Handler</code> 上的，所以我个人认为比较好的方法是在 <code>Handler</code> 里配置 <code>Filter</code>，保证如果用了自定义字段的 <code>Formatter</code>，一定要加上对应的 <code>Filter</code>，就算这个 <code>Filter</code> 在多个 <code>Handler</code> 上被多次执行，最多增加点性能开销，并不会对结果产生改变</p>
+<h3 id="14-打印-flask-请求-id">1.4 打印 Flask 请求 ID</h3>
+<p>对于 Flask 应用，我们希望对一次请求所打的日志能有一个统一的 <code>request_id</code> 把所有日志串起来，方便追查。那么在 Web 请求的 <code>app.before_request</code> 里先加了个 <code>g.request_id</code>，把 <code>request.path</code> 拼上一个随机串记到上下文 <code>g</code> 里，然后在 <code>logging.Filter</code> 里判断是否有 app 上下文，有的话去取这个字段，并追加到 <code>LogRecord</code> 里，后面在 <code>Formatter</code> 里直接写 <code>%(request_id)s</code> 就可以输出了</p>
+<h3 id="5-打印-celery-task-id">5. 打印 celery task id</h3>
+<p>同上，对于异步任务，celery task 自己就有个 <code>request.id</code> 字段，直接判断是否存在上下文，摸出来挂到 <code>LogRecord</code> 上就行了</p>
+<h2 id="2-增加易用性">2. 增加易用性</h2>
+<h3 id="21-log_decorator">2.1 <code>log_decorator</code></h3>
+<p>很多时候我们希望知道一个方法的入参和返回值，如果在每个需要处理的方法前后都人肉写，未免太不 Pythonic，很自然就想到对方法调用加上装饰器，自动打调用参数和返回结果</p>
+<p>对于怎么写装饰器，怎么摸被修饰方法的参数名和值等，之前写的几篇关于 Python 装饰器的 blog 已经写的很详细了，此处不重复</p>
+<p>唯一需要注意的是如果不做特殊处理，打印的日志里，文件名、行号、方法都是 <code>log_decorator</code> 里打日志的那行，而不是原始方法。所以在这里需要先摸到原始方法的文件路径、方法名、行号，写到 log 的参数 <code>extra</code> 里用于构建 <code>LogRecord</code>，这里还特别注意因为 <code>MakeRecord</code> 的时候限制了不允许覆盖 <code>LogRecord</code> 已有的字段，所以这里必须改个名字，等到 <code>Filter</code> 里再去尝试看有没有自己加的字段，如果有则替换已有的</p>
+<p>我们在实际工程中还对这里做了一些优化，支持传入方法来对入参和返回做处理后输出，特别是对复杂结构很有必要，另外对过长的 tuple/list/set/dict 也做了截断处理</p>
+<h3 id="22-before_request--after_request">2.2 <code>before_request</code> / <code>after_request</code></h3>
+<p>有了 <code>log_decorator</code> 可以对方法的入参和返回很容易记录，那么对于 Web 请求，应该也可以更容易的做调用参数和返回值的记录。对于 Flask 应用，可以在 <code>app</code> 或 <code>blueprint</code> 上往 <code>before_request</code> 和 <code>after_request</code> 里增加打日志的方法来记录入参和返回</p>
+<p>此处暂时没有很好解决的是文件路径、方法名和行号还是记录的打日志这个方法里调 log 语句时的数据，并不是最终处理 route 的方法，暂时还没去研究是否有办法可以实现，有 <code>request.path</code> 可以根据路由表去查，其实也还好</p>
+<h3 id="23-sentryhandler">2.3 sentryHandler</h3>
+<p>对于用了 sentry 的项目，除了抛异常，某些时候也希望有一些错误信息能被记录到 sentry 上。最土的方法就是生成一个 raven_client 实例，然后 <code>captureMessage</code> 或 <code>captureException</code></p>
+<p>其实 sentry 有提供 <code>sentryHandler</code>，就是一个 <code>logging.Handler</code>，直接配到 logging 的配置里，挂载到 <code>rootLogger</code> 上，初始化的时候就可以自动挂载上去，后面要用的时候直接 <code>logger.error</code> 打日志就是（什么？你需要只打 sentry 不打 log？你都打 sentry 了这么大的事情都不打条日志？也不是不可以，单独配个 logger 只挂 sentryHandler 就是，但还是不建议这么做）</p>
+<p>如果需要打调用信息，在 log 时加上参数 <code>exc_info=True</code>，需要打堆栈就加 <code>extra={&quot;stack&quot;: True}</code>，比自己人肉搞不知道高到哪里去了</p>
+<p>更详细的请见官方文档：<a href="https://docs.sentry.io/clients/python/integrations/logging/" rel="noopener noreferrer" target="_blank">https://docs.sentry.io/clients/python/integrations/logging/</a></p>
+<h2 id="3-关于-sentry-的补充">3. 关于 Sentry 的补充</h2>
+<h3 id="31-flask-to-sentry">3.1 flask to sentry</h3>
+<p>在 Flask 应用里用 Sentry 可以参考官方文档 <a href="https://docs.sentry.io/clients/python/integrations/flask/" rel="noopener noreferrer" target="_blank">https://docs.sentry.io/clients/python/integrations/flask/</a> ，从 <code>raven.contrib.flask</code> 里 import 一个 <code>Sentry</code> 过来就行，实例化后在 <code>init_app</code> 的时候指定上对应的 sentry_dsn，这样就可以用这个 sentry 实例来 <code>captureMessage</code> 或 <code>captureException</code></p>
+<p>其实这里配置好了更大的意义是在 Flask 应用抛了没有人接的异常时能往 sentry 打异常报告，这个地方一开始我配置好 <code>sentryHandler</code> 到 <code>logging.rootLogger</code> 后得意忘形的把初始化 Sentry 给去掉了，然后就捕获不到异常了，弄明白怎么回事后老老实实加回来，最后异常捕获走 <code>raven.contrib.flask.Sentry</code>，日志走 <code>rootLogger.sentryHandler</code>，各行其是</p>
+<p>这里还发现了个特别浪的操作，既然我们在 <code>logging.rootLogger</code> 上已经配好了 sentry_dsn，那是不是就有现成的 raven_client 可以用呢？实际上是可以的… 参考下方代码，初始化的时候直接写 <code>Sentry(app, client)</code> 就行，里面会自动完成 <code>init_app</code> 的操作的</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">getRavenClient</span>():
+</span></span><span style="display:flex;"><span>    _logger <span style="color:#f92672">=</span> logging<span style="color:#f92672">.</span>getLogger()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> handler <span style="color:#f92672">in</span> _logger<span style="color:#f92672">.</span>handlers:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> isinstance(handler, SentryHandler) <span style="color:#f92672">and</span> handler<span style="color:#f92672">.</span>client<span style="color:#f92672">.</span>is_enabled():
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> handler<span style="color:#f92672">.</span>client
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">None</span></span></span></code></pre></div>
+<h3 id="32-celery-to-sentry">3.2 celery to sentry</h3>
+<p>同样，对于 celery 异步任务，也可以参考官方文档 <a href="https://docs.sentry.io/clients/python/integrations/celery/" rel="noopener noreferrer" target="_blank">https://docs.sentry.io/clients/python/integrations/celery/</a> 来配置往 Sentry 打日志或捕获异常，因为我们已经在 <code>logging.rootLogger</code> 上配过 <code>sentryHandler</code>，所以官方文档里的 <code>register_logger_signal</code> 可以忽略，只要从 <code>ravan.contrib.celery</code> 里 import 这个 <code>register_signal</code> 方法并初始化就行，初始化 client 一样可以参考上面从 <code>rootLogger</code> 里去摸</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/celery/">celery</a>、<a href="/blog/tag/flask/">flask</a>、<a href="/blog/tag/logging/">logging</a>、<a href="/blog/tag/python/">python</a>、<a href="/blog/tag/sentry/">sentry</a></span>
+    
+  </footer>
+
+
+</article>
+
     
       <article class="article article--summary h-entry">
   <header class="article-header">
@@ -418,58 +526,8 @@
 </article>
 
     
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/11/renrenbackup-active-on-github/">人人网备份工具终于算个活跃的 GitHub 项目了</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2018-11-19T18:04:11&#43;08:00" data-pagefind-meta="date">2018年11月19日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>拜<a href="http://www.donews.com/news/detail/1/3027483.html" rel="noopener" target="_blank">人人网社交资产真的卖给了多牛</a>所致，<a href="https://github.com/whusnoopy/renrenBackup" rel="noopener" target="_blank">renrenBackup</a> 这个项目在 GitHub 上很快多了好多 star（也是自己跑到人人和 v2ex 上安利了一波），也有人提 issue 和 PR，这样也挺好，项目有人用有人吐槽，才算一个合适的项目</p>
-<p>开心的是</p>
-<ol>
-<li>自己做的东西有人用，能帮到人，这是做技术的人最开心的吧</li>
-<li>有更多奇怪的边界条件被挖掘到，从而增强项目健壮性</li>
-<li>有人帮忙提 PR，主动帮忙处理边界条件</li>
-</ol>
-<p>好气也好笑的有</p>
-<ol>
-<li>各种无脑提需求或试图引入各种第三方库来实现某些功能的，我都各种努力把 BeautifulSoup 和 pyquery 给从依赖去掉，你还要我加回去？目标还是能尽可能的简单的运行起来，我还想做 .exe 的版本给 Windows 用呢</li>
-<li>人人改过登录逻辑，不用每次都取加密 key 了，在撞上验证码时无法正常工作。修复前还跟人争了半天，不过之前那个取验证码的逻辑也写的有问题，多取了一次</li>
-<li>真的是各种意想不到的脏数据
-<ul>
-<li>评论里有用户已经销号，有字段缺值，返回的 json 都是不合法的</li>
-<li>相册加密，能看到里面的张数但是打不开</li>
-<li>抓别人的留言板遇上留言板不公开，第一页都打不开</li>
-</ul>
-</li>
-</ol>
-<p>比较不高兴的有</p>
-<ol>
-<li>提问题像大爷一般，好像欠着他什么一样的口气，我做这个又没收你钱，做着玩的东西，大家有问题一起好好分析，能解决去解决，不能解决把问题复现步骤更明确的给出来让有能力的人去解决就好，谁也不欠谁</li>
-</ol>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/github/">GitHub</a>、<a href="/blog/tag/renrenbackup/">renrenBackup</a>、<a href="/blog/tag/%E4%BA%BA%E4%BA%BA/">人人</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
   </section>
-  <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/page/9/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/" aria-label="第 1 页">1</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/8/" aria-label="第 8 页">8</a><a class="pagination__page" href="/blog/page/9/" aria-label="第 9 页">9</a><span class="pagination__page" aria-current="page" aria-label="第 10 页">10</span><a class="pagination__page" href="/blog/page/11/" aria-label="第 11 页">11</a><a class="pagination__page" href="/blog/page/12/" aria-label="第 12 页">12</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/85/" aria-label="第 85 页">85</a><a class="pagination__page pagination__direction" rel="next" href="/blog/page/11/" aria-label="下一页" title="下一页">›</a></span></nav>
+  <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/page/9/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/" aria-label="第 1 页">1</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/8/" aria-label="第 8 页">8</a><a class="pagination__page" href="/blog/page/9/" aria-label="第 9 页">9</a><span class="pagination__page" aria-current="page" aria-label="第 10 页">10</span><a class="pagination__page" href="/blog/page/11/" aria-label="第 11 页">11</a><a class="pagination__page" href="/blog/page/12/" aria-label="第 12 页">12</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/86/" aria-label="第 86 页">86</a><a class="pagination__page pagination__direction" rel="next" href="/blog/page/11/" aria-label="下一页" title="下一页">›</a></span></nav>
 
     </main>
     <aside class="site-sidebar" aria-label="辅助信息" data-sidebar-index="/sidebar-index.json">

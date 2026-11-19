@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="/mirror.59f3bbab4eb7cc14f6b0e74279b3ae692c57f76776748aef99c4c556f192f1bc.css">
+<script src="/mirror.da386f8164e35faddde9e965c2d2f4ed12f1c93ce1abefc8135db86025b9f22f.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blog – 笨狗又一窝</title>
@@ -16,7 +17,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像<span data-mirror-updated hidden> · 内容更新于 <time></time></span> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -43,6 +44,56 @@
   
   
   <section aria-label="文章列表">
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2012/09/win7-desktop-icon-error/">Win7 图标异常解决</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2012-09-24T23:37:43&#43;08:00" data-pagefind-meta="date">2012年9月24日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>上周某次有程序运行到一半挂了, 强制退出终止进程后屏幕颜色异常, 继续杀 explorer 并重启后恢复正常, 但是有程序图标挂了, 类似这样:</p>
+<aside class="legacy-script-notice">
+<p>原图标示例图片已经不可用，且无法从本地备份中找回。</p>
+<p><a href="http://b.hiphotos.baidu.com/zhidao/wh%3D450%2C600/sign=2b1ddcb71e178a82ce6977a4c3335fbb/d0c8a786c9177f3ece32da7670cf3bc79f3d5642.jpg" rel="nofollow noopener">http://b.hiphotos.baidu.com/zhidao/wh%3D450%2C600/sign=2b1ddcb71e178a82ce6977a4c3335fbb/d0c8a786c9177f3ece32da7670cf3bc79f3d5642.jpg</a></p>
+</aside>
+<p>(图片来自百度知道, 后续答案也来自百度知道: <a href="http://zhidao.baidu.com/question/197765345.html">http://zhidao.baidu.com/question/197765345.html</a>)</p>
+<p>百思不得其解, 最后在上面那个知道问答的非最佳答案里找到解决方法:</p>
+<blockquote>
+<ol start="0">
+<li>先关掉其他的东西避免误伤</li>
+<li>打开一个命令行窗口</li>
+<li>在任务管理器里杀掉 explorer 进程</li>
+<li>在命令行里干掉 iconcache.db<br>
+* 注: cd 的 /d 参数可以改变驱动器, del 的 /a 参数可删除隐藏文件</li>
+</ol>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-posh" data-lang="posh"><span style="display:flex;"><span>    cd /d <span style="color:#66d9ef">%</span>userprofile<span style="color:#66d9ef">%</span>AppDataLocal
+</span></span><span style="display:flex;"><span>    del IconCache.db /a
+</span></span><span style="display:flex;"><span>    exit</span></span></code></pre></div>
+<ol start="4">
+<li>重启 explorer 进程, 恢复正常</li>
+</ol>
+</blockquote>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/win7/">win7</a>、<a href="/blog/tag/%E6%A1%8C%E9%9D%A2%E5%9B%BE%E6%A0%87/">桌面图标</a></span>
+    
+  </footer>
+
+
+</article>
+
     
       <article class="article article--summary h-entry">
   <header class="article-header">
@@ -500,105 +551,8 @@ C:\Users\snoopy\AppData\Local\Google\Chrome\Application\chrome.exe <span style="
 </article>
 
     
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2012/06/machine-learning-2-offline-evaluation/">机器学习手记系列 2: 离线效果评估</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2012-06-03T14:14:58&#43;08:00" data-pagefind-meta="date">2012年6月3日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>上一次说到选特征的一个简单方法, 但是如果真的要评估一个方法或者一类特征的效果, 简单的相似度计算是不够的, 在上线实验之前, 还是需要有一些别的方式来做验证.</p>
-<p>我遇到过的大部分机器学习问题, 最终都转成了二分类问题 (概率问题). 最直白的比如 A 是否属于集合 S (某照片中的人脸是否是人物 Z), 排序问题也可以转换为二分类问题, 比如广告点击率或推荐的相关度, 把候选集分为点击/不点击或接受推荐/不接受推荐的二分类概率. 那在上线之前, 可以用过一些分类器性能评估的方法来做离线评估.</p>
-<h2 id="分类器的正确率和召回率">分类器的正确率和召回率</h2>
-<p>前几天在无觅上看到有人分享了一篇 <a href="http://www.jiangfeng.me/blog/200" title="数据不平衡时分类器性能评价之ROC曲线分析" target="_blank">数据不平衡时分类器性能评价之ROC曲线分析</a>, 把这个问题已经讲差不多了, 我这复述一下.</p>
-<p>先说混淆矩阵 (confusion matrix). 混淆矩阵是评估分类器可信度的一个基本工具, 设实际的所有正样本为 P (real-Positive), 负样本为 N (real-Negative), 分类器分到的正样本标为 pre-Positive&rsquo;, 负样本标为 pre-Negetive&rsquo;, 则可以用下面的混淆矩阵表示所有情况:</p>
-
-  <pre tabindex="0"><code>              | real-positive       | real-negative
-pre-positive&#39; | TP (true positive)  | FP (false positive)
-pre-negative&#39; | FN (false negative) | TN (true negative)</code></pre>
-<p>通过这个矩阵, 可以得到很多评估指标:</p>
-
-  <pre tabindex="0"><code>FP rate = FP / N
-TP rate = TP / P
-Accuracy = (TP + TN) / (P + N)    # 一般称之为准确性或正确性
-Precision = TP / (TP + FP)        # 另一些领域的准确性或正确性, 经常需要看上下文来判断
-Recall = TP / P                   # 一般称之为召回率
-F-score = Precision * Recall</code></pre>
-<p>在我接触过的大部分工作中, 大家都在关注 Precision 和 Recall. 同引用原文中提到的, 这样的分类评估性能只在数据比较平衡时比较好用 (正负例比例接近), 在很多特定情况下正负例是明显有偏的 (比如万分之几点击率的显示广告), 那就只能作为一定的参考指标.</p>
-<h2 id="分类器的排序能力评估">分类器的排序能力评估</h2>
-<p>很多情况下我们除了希望分类器按某个阈值将正负样本完全分开, 同时还想知道候选集中不同条目的序关系. 比如广告和推荐, 首先需要一个基础阈值来保证召回的内容都满足基本相关度, 比如我一大老爷们去搜笔记本维修代理你给我出一少女睫毛膏的广告或推荐关注, 我绝对飙一句你大爷的然后开 <a href="https://www.google.com/search?q=adblock" title="Google 搜索 AdBlock" target="_blank">AdBlock</a> 屏蔽之. 在保证了基础相关性 (即分类器的正负例分开) 后, 则需要比较同样是正例的集合里, 哪些更正点 (其实说白了就是怎样才收益最大化). 一般来说, 如果分类器的输出是一个正例概率, 则直接按这个概率来排序就行了. 如果最终收益还要通过评估函数转换, 比如广告的 eCPM = CTR*Price, 或推荐里 rev = f(CTR), (f(x) 是一个不同条目的获益权重函数), 那么为了评估序是否好, 一般会再引入 ROC 曲线和 AUC 面积两个指标.</p>
-<p>ROC 曲线全称是 Receiver Operating Characteristic (ROC curve), 详细的解释可以见维基百科上的英文词条 <a href="http://en.wikipedia.org/wiki/Receiver_operating_characteristic" title="维基百科 ROC 词条 (英文)" target="_blank">Receiver_operating_characteristic</a> 或中文词条 <a href="http://zh.wikipedia.org/wiki/ROC%E6%9B%B2%E7%BA%BF" title="维基百科 ROC 词条 (中文)" target="_blank">ROC曲线</a>. 我对 ROC 曲线的理解是, 对某个样本集, 当前分类器对其分类结果的 FPR 在 x 时, TPR 能到 y. 如果分类器完全准确, 则在 x = 0 时 y 就能到 1, 如果分类器完全不靠谱, 则在 x = 1 时 y 还是为 0, 如果 x = y, 那说明这个分类器在随机分类. 因为两个都是 Rate, 是 [0, 1] 之间的取值, 所以按此方法描的点都在一个 (0, 0), (1, 1) 的矩形内, 拉一条直线从 (0, 0) 到 (1, 1), 如果描点在这条直线上, 说明分类器对当前样本就是随机分的 (做分类最悲催的事), 如果描点在左上方, 说明当前分类器对此样本分类效果好过随机, 如果在右下方, 那说明分类器在做比随机还坑爹的反向分类. 引用维基百科上的一个图来说明:</p>
-<center><img src="/blog/wp-content/uploads/2012/06/roc-space.png" alt="ROC 曲线示例（来源：Wikimedia Commons）" /></center>
-其中 C' 好于 A (都是正向的), B 是随机, C 是一个反效果 (跟 C' 沿红线轴对称, 就是说把 C 的结果反过来就得到 C').
-<p>如果我们有足够多的样本, 则对一个分类器可以在 ROC 曲线图上画出若干个点, 把这些点和 (0, 0), (1, 1) 连起来求凸包, 就得到了 AUC 面积 (Area Under Curve, 曲线下面积). 非常明显, 这个凸包的最小下面积是 0.5 (从 (0, 0) 到 (1, 1) 的这条线), 最大是 1.0 (整个矩形面积), AUC 值越大, 说明分类效果越好.</p>
-<p>用 ROC 曲线定义的方式来描点计算面积会很麻烦, 不过还好前人给了我们一个近似公式, 我找到的最原始出处是 Hand, Till 在 Machine Learning 2001 上的一篇文章给出 [<a href="http://scholar.google.com/scholar?cluster=16359546109726099784" title="Google Scholar 结果: A simple generalisation of the area under the ROC curve for multiple class classification problems" target="_blank">文章链接</a>]. 中间的推导过程比较繁琐, 直接说我对这个计算方法的理解: 将所有样本按预估概率从小到大排序, 然后从 (0, 0) 点开始描点, 每个新的点是在前一个点的基础上, 横坐标加上当前样本的正例在总正例数中的占比, 纵坐标加上当前样本的负例在总负例数中的占比, 最终的终点一定是 (1, 1), 对这个曲线求面积, 即得到 AUC. 其物理意义也非常直观, 如果我们把负例都排在正例前面, 则曲线一定是先往上再往右, 得到的面积大于 0.5, 说明分类器效果比随机好, 最极端的情况就是所有负例都在正例前, 则曲线就是 (0, 0) -&gt; (0, 1) -&gt; (1, 1) 这样的形状, 面积为 1.0.</p>
-<p>同样给一份 C 代码实现:</p>
-
-  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">struct</span> SampleNode {
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">double</span> predict_value;
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">int</span> pos_num;
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">int</span> neg_num;
-</span></span><span style="display:flex;"><span>};
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">cmp</span>(<span style="color:#66d9ef">const</span> <span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>a, <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>b)
-</span></span><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>   SampleNode <span style="color:#f92672">*</span>aa <span style="color:#f92672">=</span> (SampleNode <span style="color:#f92672">*</span>)a;
-</span></span><span style="display:flex;"><span>   SampleNode <span style="color:#f92672">*</span>bb <span style="color:#f92672">=</span> (SampleNode <span style="color:#f92672">*</span>)b;
-</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">return</span>(((aa<span style="color:#f92672">-&gt;</span>predict_value)<span style="color:#f92672">-</span>(bb<span style="color:#f92672">-&gt;</span>predict_value)<span style="color:#f92672">&gt;</span><span style="color:#ae81ff">0</span>)<span style="color:#f92672">?</span><span style="color:#ae81ff">1</span><span style="color:#f92672">:-</span><span style="color:#ae81ff">1</span>);
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">double</span> <span style="color:#a6e22e">calcAuc</span>(SampleNode samples[], <span style="color:#66d9ef">int</span> sample_num) {
-</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">qsort</span>(samples, sample_num, <span style="color:#66d9ef">sizeof</span>(SampleNode), cmp);
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// init all counters
-</span></span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">double</span> sum_pos <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">double</span> sum_neg <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">double</span> new_neg <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">double</span> rp <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>; i <span style="color:#f92672">&lt;</span> sample_num; <span style="color:#f92672">++</span>i) {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (samples[i].neg_num <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0</span>) {
-</span></span><span style="display:flex;"><span>      new_neg <span style="color:#f92672">+=</span> samples[i].neg_num;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (samples[i].pos_num <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0</span>) {
-</span></span><span style="display:flex;"><span>      <span style="color:#75715e">// calc as trapezium, not rectangle
-</span></span></span><span style="display:flex;"><span>      rp <span style="color:#f92672">+=</span> samples[i].pos_num <span style="color:#f92672">*</span> (sum_neg <span style="color:#f92672">+</span> new_neg)<span style="color:#f92672">/</span><span style="color:#ae81ff">2</span>;
-</span></span><span style="display:flex;"><span>      sum_pos <span style="color:#f92672">+=</span> samples[i].pos_num;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    sum_neg <span style="color:#f92672">=</span> new_neg;
-</span></span><span style="display:flex;"><span>  }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> rp<span style="color:#f92672">/</span>(sum_pos<span style="color:#f92672">*</span>sum_neg);
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div>
-<h2 id="分类器的一致性">分类器的一致性</h2>
-<p>如果分类器的概率结果就是最终结果序, 那 AUC 值基本可以当作最终效果来用. 但是实际应用中分类器的结果都要再做函数转换才是最终序, 则评估的时候需要将转换函数也带上去做 AUC 评估才行. 某些应用中这个转换函数是不确定的, 比如广告的价格随时会变, 推荐条目的重要性或收益可能也是另一个计算模型的结果. 在这种情况下, 如果我们可以保证分类器概率和实际概率一致, 让后续的转换函数拿到一个正确的输入, 那么在实际应用中才能达到最优性能.</p>
-<p>为了评估分类器概率和实际概率的一致性, 引入 MAE (Mean Absolute Error, 平均绝对误差) 这个指标, 维基百科对应的词条是 <a href="http://en.wikipedia.org/wiki/Mean_absolute_error" title="维基百科 MAE 词条" target="_blank">Mean_absolute_error</a>. 最终的计算方法很简单, 对样本 i, f<sub>i</sub> 是预估概率, y<sub>i</sub> 是实际概率, 则 i 上绝对误差是 e<sub>i</sub>, 累加求平均就是 MAE:</p>
-<center><img src="/blog/wp-content/uploads/2012/06/mae-formula.png" alt="MAE 公式（来源：Wikipedia）" /></center>
-<p>MAE 的值域是 [0, +∞), 值越小说明分类器输出和实际值的一致性越好. 我个人认为如果 MAE 和实际概率一样大, 那这个分类器的波动效果也大到让预估近似随机了.</p>
-<p>MAE 看起来和标准差有点像, 类似标准差和方差的关系, MAE 也有一个对应的 MSE (Mean Squared Error, 均方差?), 这个指标更多考虑的是极坏情况的影响, 计算比较麻烦, 一般用的也不多, 有兴趣的可以看维基百科上的词条 <a href="http://en.wikipedia.org/wiki/Mean_squared_error" title="维基百科 MSE 词条" target="_blank">Mean_squared_error</a>.</p>
-<p>MAE 计算太简单, MSE 计算太纠结, 所以都不在这给出代码实现.</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/machine-learning/">机器学习手记</a>、<a href="/blog/category/work-life/">工作点滴</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/auc/">AUC</a>、<a href="/blog/tag/mae/">MAE</a>、<a href="/blog/tag/%E5%8F%AC%E5%9B%9E%E7%8E%87/">召回率</a>、<a href="/blog/tag/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">机器学习</a>、<a href="/blog/tag/%E6%AD%A3%E7%A1%AE%E7%8E%87/">正确率</a>、<a href="/blog/tag/%E8%AF%84%E4%BC%B0%E6%8C%87%E6%A0%87/">评估指标</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
   </section>
-  <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/page/30/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/" aria-label="第 1 页">1</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/29/" aria-label="第 29 页">29</a><a class="pagination__page" href="/blog/page/30/" aria-label="第 30 页">30</a><span class="pagination__page" aria-current="page" aria-label="第 31 页">31</span><a class="pagination__page" href="/blog/page/32/" aria-label="第 32 页">32</a><a class="pagination__page" href="/blog/page/33/" aria-label="第 33 页">33</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/85/" aria-label="第 85 页">85</a><a class="pagination__page pagination__direction" rel="next" href="/blog/page/32/" aria-label="下一页" title="下一页">›</a></span></nav>
+  <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/page/30/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/" aria-label="第 1 页">1</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/29/" aria-label="第 29 页">29</a><a class="pagination__page" href="/blog/page/30/" aria-label="第 30 页">30</a><span class="pagination__page" aria-current="page" aria-label="第 31 页">31</span><a class="pagination__page" href="/blog/page/32/" aria-label="第 32 页">32</a><a class="pagination__page" href="/blog/page/33/" aria-label="第 33 页">33</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/page/86/" aria-label="第 86 页">86</a><a class="pagination__page pagination__direction" rel="next" href="/blog/page/32/" aria-label="下一页" title="下一页">›</a></span></nav>
 
     </main>
     <aside class="site-sidebar" aria-label="辅助信息" data-sidebar-index="/sidebar-index.json">

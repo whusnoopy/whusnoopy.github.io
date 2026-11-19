@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="/mirror.59f3bbab4eb7cc14f6b0e74279b3ae692c57f76776748aef99c4c556f192f1bc.css">
+<script src="/mirror.da386f8164e35faddde9e965c2d2f4ed12f1c93ce1abefc8135db86025b9f22f.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>snoopy – 笨狗又一窝</title>
@@ -16,7 +17,7 @@
   
   
 </head><body>
-<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像 · 内容更新于 <time>2026-11-16 17:38 CST</time> · <a href="https://www.yewen.us/">前往主站</a></aside>
+<aside class="mirror-notice" data-pagefind-ignore>本站为备用镜像<span data-mirror-updated hidden> · 内容更新于 <time></time></span> · <a href="https://www.yewen.us/">前往主站</a></aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,6 +50,56 @@
     
     
     <section aria-label="snoopy文章列表">
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/11/renrenbackup-active-on-github/">人人网备份工具终于算个活跃的 GitHub 项目了</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2018-11-19T18:04:11&#43;08:00" data-pagefind-meta="date">2018年11月19日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>拜<a href="http://www.donews.com/news/detail/1/3027483.html" rel="noopener" target="_blank">人人网社交资产真的卖给了多牛</a>所致，<a href="https://github.com/whusnoopy/renrenBackup" rel="noopener" target="_blank">renrenBackup</a> 这个项目在 GitHub 上很快多了好多 star（也是自己跑到人人和 v2ex 上安利了一波），也有人提 issue 和 PR，这样也挺好，项目有人用有人吐槽，才算一个合适的项目</p>
+<p>开心的是</p>
+<ol>
+<li>自己做的东西有人用，能帮到人，这是做技术的人最开心的吧</li>
+<li>有更多奇怪的边界条件被挖掘到，从而增强项目健壮性</li>
+<li>有人帮忙提 PR，主动帮忙处理边界条件</li>
+</ol>
+<p>好气也好笑的有</p>
+<ol>
+<li>各种无脑提需求或试图引入各种第三方库来实现某些功能的，我都各种努力把 BeautifulSoup 和 pyquery 给从依赖去掉，你还要我加回去？目标还是能尽可能的简单的运行起来，我还想做 .exe 的版本给 Windows 用呢</li>
+<li>人人改过登录逻辑，不用每次都取加密 key 了，在撞上验证码时无法正常工作。修复前还跟人争了半天，不过之前那个取验证码的逻辑也写的有问题，多取了一次</li>
+<li>真的是各种意想不到的脏数据
+<ul>
+<li>评论里有用户已经销号，有字段缺值，返回的 json 都是不合法的</li>
+<li>相册加密，能看到里面的张数但是打不开</li>
+<li>抓别人的留言板遇上留言板不公开，第一页都打不开</li>
+</ul>
+</li>
+</ol>
+<p>比较不高兴的有</p>
+<ol>
+<li>提问题像大爷一般，好像欠着他什么一样的口气，我做这个又没收你钱，做着玩的东西，大家有问题一起好好分析，能解决去解决，不能解决把问题复现步骤更明确的给出来让有能力的人去解决就好，谁也不欠谁</li>
+</ol>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/github/">GitHub</a>、<a href="/blog/tag/renrenbackup/">renrenBackup</a>、<a href="/blog/tag/%E4%BA%BA%E4%BA%BA/">人人</a></span>
+    
+  </footer>
+
+
+</article>
+
       
         <article class="article article--summary h-entry">
   <header class="article-header">
@@ -619,58 +670,8 @@
 </article>
 
       
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/08/tips-for-upgrade-mongodb/">MongoDB 升级注意事项</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2018-08-08T17:49:59&#43;08:00" data-pagefind-meta="date">2018年8月8日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>最近在 WSL 和 macOS 下都遇到了 MongoDB 升级时报错的问题，记录一下踩的坑</p>
-<h3 id="1-确认已经兼容新的版本">1. 确认已经兼容新的版本</h3>
-<p>参考 <a href="https://docs.mongodb.com/manual/release-notes/4.0/#feature-compatibility" target="_blank" rel="noopener">https://docs.mongodb.com/manual/release-notes/4.0/#feature-compatibility</a> 看一下当前设置的是多少</p>
-<pre><code>db.adminCommand( { getParameter: 1, featureCompatibilityVersion: 1 } )
-</code></pre>
-<p>如果还不够新版本的，参考 <a href="https://docs.mongodb.com/manual/reference/command/setFeatureCompatibilityVersion/" target="_blank" rel="noopener">https://docs.mongodb.com/manual/reference/command/setFeatureCompatibilityVersion/</a> 设置一下</p>
-<pre><code>db.adminCommand( { setFeatureCompatibilityVersion: &quot;version&quot; } )
-</code></pre>
-<p>注意版本跳太多了可能会失败，则需要启一个老版本把版本一步一步设上去（我的 WSL 就是从 2.6 跳 3.6 直接失败了，想 apt 退回去都不行，只能人肉下了个单独运行的 3.2 还是 3.4 做跳板，设完了才放弃）</p>
-<h3 id="2-确认已经使用新的-yaml-格式配置文件">2. 确认已经使用新的 YAML 格式配置文件</h3>
-<p>参考 <a href="https://docs.mongodb.com/manual/reference/configuration-options/" target="_blank" rel="noopener">https://docs.mongodb.com/manual/reference/configuration-options/</a>，配置文件 Linux 一般是在 <code>/etc/mongod.conf</code>，macOS 如果是 brew 装的，一般是在 <code>/usr/local/etc/mongod.conf</code></p>
-<p>如果不是 YAML 的可以参考 <a href="https://github.com/mongodb/mongo/blob/master/debian/mongod.conf" target="_blank" rel="noopener">https://github.com/mongodb/mongo/blob/master/debian/mongod.conf</a> 新写一个，对着原来的文件把相关参数改一下就好（主要是 <code>dbPath</code> 和 <code>systemLog.path</code>，还有就是 <code>processManagement</code> 下要不要加 <code>fork: true</code>）</p>
-<h3 id="3-改用-wiredtiger-引擎">3. 改用 wiredTiger 引擎</h3>
-<p>从 4.x 开始 MongoDB 就要放弃 mmapv1 引擎，尽快改成 wiredTiger</p>
-<p>参考 <a href="https://docs.mongodb.com/manual/tutorial/change-standalone-wiredtiger/" target="_blank" rel="noopener">https://docs.mongodb.com/manual/tutorial/change-standalone-wiredtiger/</a> 来做改动，大致步骤是</p>
-<ol>
-<li>先在当前启动的 mongo 下做 <code>mongodump</code>，备份已有数据</li>
-<li>停掉当前 mongo（注意 macOS 下 <code>brew services stop</code> 可能没有真的停，再 <code>ps -el | grep mongo</code> 看看还有没有进程）</li>
-<li>修改配置文件，把 <code>storage.engine</code> 的注释去掉并改为 <code>engine: wiredTiger</code></li>
-<li>移除以前的 <code>dbPath</code> 下的所有文件（安全起见可以 <code>mv</code> 走而不是 <code>rm -rf</code>）</li>
-<li>按新配置文件启动 mongo</li>
-<li>用 <code>mongorestore</code> 来恢复之前的备份</li>
-</ol>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/mongo/">mongo</a>、<a href="/blog/tag/mongodb/">MongoDB</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
     </section>
-    <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/author/snoopy/page/10/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/author/snoopy/" aria-label="第 1 页">1</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/author/snoopy/page/9/" aria-label="第 9 页">9</a><a class="pagination__page" href="/blog/author/snoopy/page/10/" aria-label="第 10 页">10</a><span class="pagination__page" aria-current="page" aria-label="第 11 页">11</span><a class="pagination__page" href="/blog/author/snoopy/page/12/" aria-label="第 12 页">12</a><a class="pagination__page" href="/blog/author/snoopy/page/13/" aria-label="第 13 页">13</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/author/snoopy/page/85/" aria-label="第 85 页">85</a><a class="pagination__page pagination__direction" rel="next" href="/blog/author/snoopy/page/12/" aria-label="下一页" title="下一页">›</a></span></nav>
+    <nav class="pagination" aria-label="分页"><span class="pagination__pages" aria-label="页码"><a class="pagination__page pagination__direction" rel="prev" href="/blog/author/snoopy/page/10/" aria-label="上一页" title="上一页">‹</a><a class="pagination__page" href="/blog/author/snoopy/" aria-label="第 1 页">1</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/author/snoopy/page/9/" aria-label="第 9 页">9</a><a class="pagination__page" href="/blog/author/snoopy/page/10/" aria-label="第 10 页">10</a><span class="pagination__page" aria-current="page" aria-label="第 11 页">11</span><a class="pagination__page" href="/blog/author/snoopy/page/12/" aria-label="第 12 页">12</a><a class="pagination__page" href="/blog/author/snoopy/page/13/" aria-label="第 13 页">13</a><span class="pagination__ellipsis" aria-hidden="true">…</span><a class="pagination__page" href="/blog/author/snoopy/page/86/" aria-label="第 86 页">86</a><a class="pagination__page pagination__direction" rel="next" href="/blog/author/snoopy/page/12/" aria-label="下一页" title="下一页">›</a></span></nav>
   
 
     </main>
