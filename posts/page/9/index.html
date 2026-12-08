@@ -50,6 +50,36 @@
     
       <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2019/06/sakura-of-luojia/">珞樱十五年</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2019-06-24T23:13:17&#43;08:00" data-pagefind-meta="date">2019年6月24日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>珞樱，武大原创音乐的第一张结集，晚上在小区溜达时突然想起来，然后发现虾米里还有全集： <a href="https://www.xiami.com/album/4NdC39fd1" rel="noopener noreferrer" target="_blank">https://www.xiami.com/album/4NdC39fd1</a></p>
+<p>看虾米的信息，是 2004 年发布的专辑，实际的时间，应该不是 2003 就是 2004 吧，刚好是自己进入珞珈的前一年，到校后也入手 CD 一张如今在家珍藏。如今十五年过去，又是一年高考完了填报志愿和毕业季，初闻不知曲中意，再听已是曲中人</p>
+<p>就说之前一定贴过歌词什么的，找到了 <a href="/blog/2005/06/%e7%8f%9e%e6%a8%b1/">珞樱</a></p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/blabla/music/">音乐</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/music/">Music</a>、<a href="/blog/tag/%E6%AD%A6%E5%A4%A7/">武大</a>、<a href="/blog/tag/%E7%8F%9E%E6%A8%B1/">珞樱</a>、<a href="/blog/tag/%E7%8F%9E%E7%8F%88/">珞珈</a></span>
+    
+  </footer>
+
+
+</article>
+
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2019/06/new-mobile-phone-redmi-k20-pro/">换了个手机，红米 K20 Pro</a></h2>
     
 <p class="post-meta">
@@ -561,214 +591,6 @@
     
     
       <span>标签：<a href="/blog/tag/music/">Music</a>、<a href="/blog/tag/%E6%B4%BB%E7%9D%80/">活着</a>、<a href="/blog/tag/%E9%83%9D%E4%BA%91/">郝云</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2019/05/flask-celery-logging-problems/">flask celery logging 翻车记</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2019-05-13T18:16:00&#43;08:00" data-pagefind-meta="date">2019年5月13日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>虽然前面自己写过一个 Python Logging 的各种玩法（<a href="/blog/2019/03/playing-with-python-logging/" rel="noopener noreferrer" target="_blank">折腾 Python logging 的一些记录</a>），结果没两个月，自己就在之前特意叮嘱过的地方翻了车</p>
-<p>事情是这样的，我们的项目使用 Flask 作为业务框架，用 Celery 作为异步任务框架，按上篇里提到的，我们加了个 Filter 来加入 <code>request_id</code> 用于跟踪同一个 Web 请求或同一个 Task。所以，我们的 <code>logging.conf</code> 一开始是这样的，在 <code>logfile</code> 这个 Handler 里加入 <code>request_id</code> 并打印到日志文件，我们用阿里云的 logtail 把所有部署实例的日志文件都收集到一起，这一层 <code>app</code> Logger 往上抛是让终端都打印所有的日志，并且用 <code>sentry</code> 这个 Handler 在最上面收集各种异常报错</p>
-
-  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>logging_conf <span style="color:#f92672">=</span> {
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;version&#34;</span>: <span style="color:#ae81ff">1</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;disable_existing_loggers&#34;</span>: <span style="color:#66d9ef">True</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;filters&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;addRequestId&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;()&#34;</span>: <span style="color:#e6db74">&#34;app.utils.logging.request_filter.ContextFilter&#34;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;formatters&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;standard&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;[</span><span style="color:#e6db74">%(asctime)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(levelname)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(pathname)s</span><span style="color:#e6db74">:</span><span style="color:#e6db74">%(lineno)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(funcName)s</span><span style="color:#e6db74">]: </span><span style="color:#e6db74">%(message)s</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>        },
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;withRequestId&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;[</span><span style="color:#e6db74">%(asctime)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(levelname)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(relpath)s</span><span style="color:#e6db74">:</span><span style="color:#e6db74">%(lineno)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(funcName)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(request_id)s</span><span style="color:#e6db74">]: </span><span style="color:#e6db74">%(message)s</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;handlers&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;console&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;logging.StreamHandler&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;formatter&#34;</span>: <span style="color:#e6db74">&#34;standard&#34;</span>
-</span></span><span style="display:flex;"><span>        },
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;logfile&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;logging.handlers.WatchedFileHandler&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;filters&#34;</span>: [<span style="color:#e6db74">&#34;addRequestId&#34;</span>],
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;formatter&#34;</span>: <span style="color:#e6db74">&#34;withRequestId&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;filename&#34;</span>: <span style="color:#e6db74">&#34;log/app.log&#34;</span>
-</span></span><span style="display:flex;"><span>        },
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;sentry&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;ERROR&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;raven.handlers.logging.SentryHandler&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;dsn&#34;</span>: <span style="color:#e6db74">&#34;DSN_URI&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string_max_length&#34;</span>: <span style="color:#ae81ff">512000</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;loggers&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;app&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;handlers&#34;</span>: [<span style="color:#e6db74">&#34;logfile&#34;</span>],
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;propagate&#34;</span>: <span style="color:#66d9ef">True</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;root&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;handlers&#34;</span>: [<span style="color:#e6db74">&#34;console&#34;</span>, <span style="color:#e6db74">&#34;sentry&#34;</span>]
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div>
-<p>后来，为了把 Celery 调度信息等也通过 logtail 收集到阿里云，我们就把 logtail 的源从日志文件改成了 stdout/stderr 输出，不同时收集日志文件是因为同样的日志在 <code>logfile</code> 和 <code>console</code> 里会出现两次，没有必要。但是只改 stdout/stderr 又会导致收集到的信息没有我们辛苦加进去的 <code>relpath</code> 和 <code>request_id</code>，一个很直接的思路就是，在 <code>app</code> 这层 Logger 上加一个 <code>consoleWithId</code> 的 <code>StreamHandler</code>，并且 formatter 用 <code>withRequestId</code> 不就好了，然后限制 <code>app</code> Logger 的 propagate 为 False 禁止上抛，问题应该完美解决？等会，这里有好几个问题</p>
-<p>第一个问题是，如果 <code>app</code> Logger 不往上抛，那万一异常了，<code>sentry</code> Handler 也收集不到错误？头疼医头脚疼医脚，那就给 <code>app</code> Logger 也挂上 <code>sentry</code> Handler 不就解决问题</p>
-<p>第二个问题是，handlers 的处理顺序是不是严格按我们配置的顺序来？如果不是的话，<code>consoleWithId</code> 进入的时候，可能 <code>addRequestId</code> 这个 Filter 还没执行，出现了输出时拿不到 <code>relpath</code> 和 <code>request_id</code> 那不就挂了？这个简单，把 Filter 移到 Logger 这一层不就解决了。至此，配置如下（只摘录改动部分）</p>
-
-  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># ...</span>
-</span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;handlers&#34;</span>: {
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ...</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;logfile&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;logging.handlers.WatchedFileHandler&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;formatter&#34;</span>: <span style="color:#e6db74">&#34;withRequestId&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;filename&#34;</span>: <span style="color:#e6db74">&#34;log/app.log&#34;</span>
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;consoleWithId&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;logging.StreamHandler&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;formatter&#34;</span>: <span style="color:#e6db74">&#34;withRequestId&#34;</span>
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ...</span>
-</span></span><span style="display:flex;"><span>},
-</span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;loggers&#34;</span>: {
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;app&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;filters&#34;</span>: [<span style="color:#e6db74">&#34;addRequestId&#34;</span>],
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;handlers&#34;</span>: [<span style="color:#e6db74">&#34;logfile&#34;</span>, <span style="color:#e6db74">&#34;consoleWithId&#34;</span>, <span style="color:#e6db74">&#34;sentry&#34;</span>],
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;propagate&#34;</span>: <span style="color:#66d9ef">False</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>},
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># ...</span></span></span></code></pre></div>
-<p>翻车就翻在「这个简单」上，按这个思路配置后，跑起来还是在 <code>consoleWithId</code> 的 Handler 上输出报错，而且报的就是 <code>relpath</code> 和 <code>request_id</code> 字段不存在。怀疑自己的配置有问题，跑到代码里打日志的地方用 <code>logging.getLogger(__name__)</code> 看拿到的到底是哪个 Logger，以及上面挂了哪些 Handler，还有 Logger 和 Handler 的 Filters 都配的啥，发现除了 <code>app</code> 根上，如果是 <code>app.foo</code> 这样的路径，拿到的都是一个叫 <code>celery.utils.log.ProcessAwareLogger</code> 的 Logger，而且没有任何 Handler 和 Filter 挂在上面，所以，Celery 你这个坏人，到底对我的代码做了什么？</p>
-<p>跑去翻 <code>celery.utils.log.ProcessAwareLogger</code> 这个东西的源码都没看出个所以然，似乎只是为了保证 Flask 的 signal handler 机制正常，排查思路也断掉，再跑去看看我们那个 <code>app.utils.logging.request_filter</code> 的处理，有没有哪里不对的，在这个自定义的 filter 里裸用 print 打印，发现这个 filter 压根没被调用到？嗯？没被调用到？</p>
-<p>回去看自己的上一篇，果然里面自己就提到过这里有坑（主流程解释的第 5 步）</p>
-<blockquote>
-<p>如果开启了日志往上传递，则判断当前 Logger 是否有父 Logger，如果有的话，直接将当前 LogRecord 传给父 Logger 从 4 开始处理（跳过 1/2/3，注意此处级别控制 1 会不生效，绑定在父 Logger 上的 Filter 也不执行）</p>
-</blockquote>
-<p>WTF！果然坑都是自己不掉一遍，别人说千万遍也不会记得的，哪怕说的这个人是自己。那好咯，把 <code>addRequestId</code> 这个 Filter 还是从 <code>app</code> Logger 上移到 Handler 层面上好了，每个需要的 Handler 都给挂上，多点性能开销就多点吧</p>
-<p>不过这样配的感觉还是怪怪的，比如有些错误会被 sentry 收集两次，因为在 app 里一直往上抛会被 <code>app</code> Logger 里的 sentry 收集，如果这个错误还继续往上抛到了框架层面，框架的错误还会被 rootLogger 的 sentry 又收集一次。而且，既然 app 的里面和外面都有终端和 sentry，为啥不在最外面一次处理好，中间拦着不往上抛没有任何意义。调整了下，直接把 <code>standard</code> 这个 Formatter 和 <code>console</code> 这个 Handler 给去掉，在 rootLogger 上挂 <code>consoleWithId</code> 和 <code>sentry</code> 就好，最后完整的配置如下</p>
-
-  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>logging_conf <span style="color:#f92672">=</span> {
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;version&#34;</span>: <span style="color:#ae81ff">1</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;disable_existing_loggers&#34;</span>: <span style="color:#66d9ef">True</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;filters&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;addRequestId&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;()&#34;</span>: <span style="color:#e6db74">&#34;app.utils.logging.request_filter.ContextFilter&#34;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;formatters&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;request&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;[</span><span style="color:#e6db74">%(asctime)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(levelname)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(relpath)s</span><span style="color:#e6db74">:</span><span style="color:#e6db74">%(lineno)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(funcName)s</span><span style="color:#e6db74">][</span><span style="color:#e6db74">%(request_id)s</span><span style="color:#e6db74">]: </span><span style="color:#e6db74">%(message)s</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;handlers&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;logfile&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;logging.handlers.WatchedFileHandler&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;filters&#34;</span>: [<span style="color:#e6db74">&#34;addRequestId&#34;</span>],
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;formatter&#34;</span>: <span style="color:#e6db74">&#34;request&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;filename&#34;</span>: <span style="color:#e6db74">&#34;log/app.log&#34;</span>
-</span></span><span style="display:flex;"><span>        },
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;consoleWithId&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;logging.StreamHandler&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;filters&#34;</span>: [<span style="color:#e6db74">&#34;addRequestId&#34;</span>],
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;formatter&#34;</span>: <span style="color:#e6db74">&#34;request&#34;</span>
-</span></span><span style="display:flex;"><span>        },
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;sentry&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;ERROR&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;raven.handlers.logging.SentryHandler&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;dsn&#34;</span>: <span style="color:#e6db74">&#34;DSN_URI&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string_max_length&#34;</span>: <span style="color:#ae81ff">512000</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;loggers&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;app&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;handlers&#34;</span>: [<span style="color:#e6db74">&#34;logfile&#34;</span>],
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;root&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;level&#34;</span>: <span style="color:#e6db74">&#34;DEBUG&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;handlers&#34;</span>: [<span style="color:#e6db74">&#34;consoleWithId&#34;</span>, <span style="color:#e6db74">&#34;sentry&#34;</span>]
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div>
-<p>因为 Logger 的 <code>propagate</code> 默认就是 <code>True</code>，所以相对于第一版在 <code>app</code> 这个 Logger 上去掉了这条配置也没关系</p>
-<p>最后，因为 <code>addRequestId</code> 这个 Filter 还是会被调两次，想优化下性能，就在 Filter 做完后加一个标记，下次再进来如果看到有这个标记就直接跳过，以及，对于非项目内的日志就不要用项目内的相对路径而用绝对路径替代。代码如下</p>
-
-  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># coding: utf8</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> logging
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> os.path
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> celery <span style="color:#f92672">import</span> current_task
-</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> flask <span style="color:#f92672">import</span> g, has_app_context, has_request_context
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>_proj_root_path <span style="color:#f92672">=</span> os<span style="color:#f92672">.</span>path<span style="color:#f92672">.</span>abspath(os<span style="color:#f92672">.</span>path<span style="color:#f92672">.</span>join(__file__, <span style="color:#e6db74">&#39;./../../../../&#39;</span>))
-</span></span><span style="display:flex;"><span>_proj_root_length <span style="color:#f92672">=</span> len(_proj_root_path)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ContextFilter</span>(logging<span style="color:#f92672">.</span>Filter):
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">filter</span>(self, record):
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ignore duplicate filter</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> hasattr(record, <span style="color:#e6db74">&#39;filter_by_yewen&#39;</span>):
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">True</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># request_id for flask web or celery task</span>
-</span></span><span style="display:flex;"><span>        request_id <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;Standalone&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> has_app_context():
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> has_request_context():
-</span></span><span style="display:flex;"><span>                request_id <span style="color:#f92672">=</span> g<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#39;request_id&#39;</span>, <span style="color:#e6db74">&#39;UnknownRequest&#39;</span>)
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">elif</span> current_task:
-</span></span><span style="display:flex;"><span>                request_id <span style="color:#f92672">=</span> current_task<span style="color:#f92672">.</span>request<span style="color:#f92672">.</span>id <span style="color:#f92672">or</span> <span style="color:#e6db74">&#39;UnknownTask&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        record<span style="color:#f92672">.</span>request_id <span style="color:#f92672">=</span> request_id
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># handle log_decorator pass</span>
-</span></span><span style="display:flex;"><span>        record<span style="color:#f92672">.</span>funcName <span style="color:#f92672">=</span> getattr(record, <span style="color:#e6db74">&#39;orig_funcName&#39;</span>, record<span style="color:#f92672">.</span>funcName)
-</span></span><span style="display:flex;"><span>        record<span style="color:#f92672">.</span>pathname <span style="color:#f92672">=</span> getattr(record, <span style="color:#e6db74">&#39;orig_pathname&#39;</span>, record<span style="color:#f92672">.</span>pathname)
-</span></span><span style="display:flex;"><span>        record<span style="color:#f92672">.</span>lineno <span style="color:#f92672">=</span> getattr(record, <span style="color:#e6db74">&#39;orig_lineno&#39;</span>, record<span style="color:#f92672">.</span>lineno)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># relative path</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> record<span style="color:#f92672">.</span>pathname<span style="color:#f92672">.</span>startswith(_proj_root_path):
-</span></span><span style="display:flex;"><span>            record<span style="color:#f92672">.</span>relpath <span style="color:#f92672">=</span> record<span style="color:#f92672">.</span>pathname[_proj_root_length:]
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
-</span></span><span style="display:flex;"><span>            record<span style="color:#f92672">.</span>relpath <span style="color:#f92672">=</span> record<span style="color:#f92672">.</span>pathname
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        record<span style="color:#f92672">.</span>filter_by_yewen <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">True</span></span></span></code></pre></div>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/celery/">celery</a>、<a href="/blog/tag/flask/">flask</a>、<a href="/blog/tag/logging/">logging</a>、<a href="/blog/tag/python/">python</a></span>
     
   </footer>
 

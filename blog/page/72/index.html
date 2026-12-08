@@ -47,6 +47,34 @@
     
       <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2006/11/get-ready-for-the-regional-beijing/">Get Ready for the Regional Beijing</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2006-11-06T03:08:40&#43;08:00" data-pagefind-meta="date">2006年11月6日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>This Thursday evening we will travel to Beijing, then we need to do a extra work on this weekend. Tsinghua offered 10 Gold, 15 Silver, 20 Copper medals for the teams, more than Chengdu and Hangzhou last year, and less than Beijing last year, but I think that&rsquo;s enough, and we&rsquo;d better to win a Gold medal to prove us, and prove our Wuhan Univ. be strong. For Fudan Univ. got the qualification to the Final on Dhaka, Peking Univ. and Sun Yat-Sen(ZhongShan) Univ. got the qualification on Seoul, Shanghai Jiao Tong Univ. got the qualification on Yokohama, there is no more teams need to get the qualification, and according to the new rules, Tsinghua can&rsquo;t join in the contest on their own site, I agree that if a team can get a Gold on this weekend then they&rsquo;ll get the qualification, there is a chance for us, fighting for it~</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/student/contests/">竞赛生涯</a>、<a href="/blog/category/student/english-practise/">英文练习</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/2006/">2006</a>、<a href="/blog/tag/acm/">ACM</a>、<a href="/blog/tag/moonmist/">Moonmist</a>、<a href="/blog/tag/%E5%8C%97%E4%BA%AC/">北京</a></span>
+    
+  </footer>
+
+
+</article>
+
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2006/11/%E6%AD%A4%E9%97%B4%E7%9A%84%E5%B0%91%E5%B9%B4/">此间的少年</a></h2>
     
 <p class="post-meta">
@@ -312,62 +340,6 @@
     
     
       <span>标签：<a href="/blog/tag/2006/">2006</a>、<a href="/blog/tag/acm/">ACM</a>、<a href="/blog/tag/moonmist/">Moonmist</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2006/10/windows%E4%B8%8B%E4%BD%BF%E7%94%A8gvim%E5%B7%A5%E4%BD%9C/">Windows下使用gVIM工作</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2006-10-15T19:21:00&#43;08:00" data-pagefind-meta="date">2006年10月15日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>前面有一个_vimrc的文件说明, 用了几天还是有一些小修补更改了一些小细节使得使用更加顺手, 这次一起写一下gVIM的全部安装, 方便大众, 推广vim :P</p>
-<p>1.要使用的软件描叙<br>
-  1.1 环境为WindowsXP SP2 + <a href="http://ftp.vim.org/pub/vim/pc/gvim70.exe" target="_blank">gVIM7.0</a> + <a href="http://gro.clinux.org/frs/download.php/1735/vimcdoc-1.5.0-setup.exe" target="_blank">vimdoc1.5.0sc</a> + <a href="http://nchc.dl.sourceforge.net/sourceforge/mingw/MinGW-3.0.0-1.exe" target="_blank">MinGW3.0.0.1</a>, 各软件的下载直接点前面的链接.<br>
-  1.2 gVIM7.0就是我们要介绍的主角啦, 完美的编辑器, 任何赞美加在这个几十年历史并且还依然青春依旧的艺术品上都不为过的.<br>
-  1.3 vimdoc1.5.0sc是VIM中文帮助文档, 别以为跟Windows下那些无聊的软件帮助一样, 这个才叫帮助, 对不管新手还是老鸟的完美指导参考帮助, 感谢国内无私的译者让我们享用.<br>
-  1.4 MinGW3.0.0.1是GNU标准的各个编译器集合, 有更新的版本, 但是似乎这个版本更加通用, 我只是用这个编译C/C++文件.</p>
-<p>2.软件安装<br>
-  2.1 gVIM, 没什么好说的, 一路next就好了. 装好后需要对其进行必要的配置从而更符合我们的使用习惯, 配置方法在后面一部分详细介绍, 如果想在命令行下能直接唤出gVIM, 可以把安装目录下的vim70文件夹加入到系统环境变量中.<br>
-  2.2 vimdoc, 也没什么好说的, 一路next搞定. 如果嫌麻烦可以在安装时把 [安装完成后显示帮助] 的钩去掉.<br>
-  2.3 MinGW, 安装到默认目录下, 切记, 如果不这样会出问题, 对Eclipse可能会有影响. 安装完成后将MinGW下的bin目录添加到系统环境变量中, 如果没有一个g++.exe文件则将mingw32-g++.exe改名为g++.exe, 如果使用Eclipse, 推荐将mingw32-make.exe也改名为make.exe.<br>
-  2.4 环境变量配置. 桌面上打开[我的电脑], 选[属性], 选[高级]标签页, 点开下面的[环境变量], 双击下面系统变量中的Path, 要加入的就是在原始的后面加;和要添加的目录了, 比如我的在装了JDK和MinGW以及gVIM后(均为默认目录)的环境变量为</p>
-
-  <div class="highlight wrap-code"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>%SystemRoot\%system32;%SystemRoot%;%SystemRoot%\System32\Wbem;C:\Program Files\Java\jdk1.5.0_02\bin;C:\MinGW\bin;C:\Program Files\Vim\vim70</span></span></code></pre></div>
-<ol start="3">
-<li>
-<p>vim配置<br>
-  3.1 配置vim就是配置安装目录下的_vimrc文件(Windows下, Linux下是用户自己的根目录下的.vimrc), 有时候这个文件会出现在C:Documents and Settings当前用户名下, 很奇怪, 我在实验室和宿舍的机器位置就不一样.<br>
-  3.2 关于此配置文件, 网络上有很多样例, 比较推荐的有下面链接给的,有英文注释,上面一个是彩色高亮的,下面一个是纯文本的. 可以通过这个文件来学习一下vim的详细配置. 不过事实上能用到的远远没有这么多, 这个只是一个比较完全的, 我只是看懂了里面的一些直接用户界面有关的东西, 更详细的跟Windows的沟通部分没明白&hellip;<br>
-<a href="http://www.vi-improved.org/vimrc.php" target="_blank">http://www.vi-improved.org/vimrc.php</a><br>
-<a href="http://www.vi-improved.org/_vimrc" target="_blank">http://www.vi-improved.org/_vimrc</a><br>
-  3.3 vimrc里面注释是以 &quot; 开始到行末尾, 注意这一点, 其他的都没什么.<br>
-  3.4 点击<a href="http://whusnoopy.blog.edu.cn/2006/user1/5007/archives/2006/1516661.shtml" target="_blank">_vimrc</a>打开我给出的一个有详细解释的说明, 或点击<a href="http://whusnoopy.blog.edu.cn/2006/UploadFiles/2006-10/1015736379.rar" target="_blank">_vimrc.rar</a>下载我打包的配置文件, 可以根据自己喜好来改动, 如果不熟悉可以先拷贝到指定位置, 然后重新用gVIM打开来慢慢调整.</p>
-</li>
-<li>
-<p>使用<br>
-  4.1 使用没什么好说的, 如果需要VIM的使用指南, 看看安装后提供的新手入门就能在30分钟内被手把手教会常用的功能了, 然后就可以跟用一般的编辑器一样了, 只是注意, 你用的是gVIM, 你可以在使用中不断发现很多奇妙的地方的, 并且可以通过帮助文件来获得更高级的使用方法.<br>
-  4.2 快速编译. 安装MinGW就是为了编译C/C++, 我的配置文件里面加入了几个快捷键来快速实现, 均在命令模式下有效, 详细的可以看_vimrc文件里面的map部分, 简单来说F2是保存(w), F3是保存退出(wq), F10是编译(!g++ -o %&lt; %), F11是运行(!%&lt;).</p>
-</li>
-</ol>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/vim/">vim</a>、<a href="/blog/tag/vimrc/">vimrc</a></span>
     
   </footer>
 

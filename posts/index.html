@@ -50,6 +50,53 @@
     
       <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2026/12/keychron-k8-pro-fn-keys-on-macos/">Keychron K8 Pro 在 macOS 下修改 F1~F12 默认功能</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2026-12-08T15:43:40&#43;08:00" data-pagefind-meta="date">2026年12月8日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <blockquote>
+<p>本文由 Gemini 4 Neon 完成</p>
+</blockquote>
+<p>手头这把 Keychron K8 Pro 键盘在 macOS 模式下，顶部 F1~F12 功能键默认是 macOS 的媒体与系统快捷键（如亮度调节、音量控制等），而不是标准功能键</p>
+<p>如果在 macOS 的「系统设置 → 键盘 → 键盘快捷键 → 功能键」中修改「将 F1、F2 等键用作标准功能键」，这个设置只能控制 MacBook Air/Pro 机身自带键盘的行为，对 Keychron K8 Pro 这类外接键盘不起作用</p>
+<h2 id="通过-keychron-launcher-修改键位">通过 Keychron Launcher 修改键位</h2>
+<p>参考 Reddit 上的讨论 <a href="https://www.reddit.com/r/Keychron/comments/1dl0z3o/k8_pro_fn_keys_and_macos/">K8 Pro Fn Keys and MacOS</a>，Keychron K8 Pro 在 macOS 模式下使用的是键盘固件中的 <code>Layer 0</code>（默认层）和 <code>Layer 1</code>（按住 <code>Fn</code> 触发层）。想要把 F1~F12 改成默认输出标准功能键、按住 <code>Fn</code> 再触发媒体快捷键，需要到网页改键工具 <a href="https://launcher.keychron.com/#/keymap">Keychron Launcher</a> 中直接修改键盘键位层</p>
+<p>连接键盘打开改键页面后，有两种方式可以完成调整</p>
+<h3 id="方式一通过改键页面的-ai-或手动修改">方式一：通过改键页面的 AI 或手动修改</h3>
+<ol>
+<li>在 <code>Layer 0</code> 中，将 F1~F12 键位改为标准的 <code>F1</code>~<code>F12</code> 功能键</li>
+<li>在 <code>Layer 1</code> 中，将对应的 F1~F12 键位设为原本的 macOS 媒体与系统快捷键</li>
+<li>也可以直接让 Keychron 改键页面的 AI 协助操作，省去逐个按键手动点选的麻烦</li>
+</ol>
+<h3 id="方式二导入已导出的配置文件">方式二：导入已导出的配置文件</h3>
+<p>如果不想手动或用 AI 重新配置，也可以在 Keychron Launcher 中直接导入我已经改好并导出的配置文件</p>
+<ul>
+<li><a href="/media/posts/keychron-k8-pro-fn-keys-on-macos/keychron-k8-pro-keymap.json">下载 Keychron K8 Pro 键位配置文件</a></li>
+</ul>
+<p>修改完成后配置会写入键盘板载存储，切回无线连接或更换其他 Mac 时也会直接生效</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/macos/">macOS</a>、<a href="/blog/tag/keychron/">Keychron</a>、<a href="/blog/tag/%E9%94%AE%E7%9B%98/">键盘</a></span>
+    
+  </footer>
+
+
+</article>
+
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2026/11/blog-punctuation-evolution/">二十多年博客里的标点符号演变</a></h2>
     
 <p class="post-meta">
@@ -639,57 +686,6 @@
     
     
       <span>标签：<a href="/blog/tag/macos/">macOS</a>、<a href="/blog/tag/karabiner/">Karabiner</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2026/08/migration-to-hugo/">将博客迁移到用 Hugo 驱动</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2026-08-27T18:26:10&#43;08:00" data-pagefind-meta="date">2026年8月27日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>过去这些年一直用 WordPress 做博客的后端，其实也没什么不好的，任何一个浏览器打开就能写和管理，虽然后端重了点，但一次配置好也不用怎么折腾，现在的 VPS 跑个 PHP 和 MySQL 还是够的</p>
-<p>前两年考虑要不要彻底使用 Markdown 来做内容管理，同时把整站变成不用那么多依赖的情况，比如挂 GitHub Pages 上用 Jekyll 直接生成。后面找了下发现 Hugo 这个基于 go-lang 的本地生成服务，当时还尝试看看要不要迁移，不过文档写得总是容易，对我这个历经二十多年，里面糅合了好多历史平台的内容，跑完第一步后就懒得将其往前推进到一个明确可用状态</p>
-<p>今年各种 AI 能力突飞猛进到真的可以干活了，于是找 Codex，在 GPT 5.6 Sol 的帮助下，先确认是可以迁移的，需要备份保留哪些数据，怎么转移和验证，并逐步算完成了迁移和整理吧</p>
-<p>既有数据迁移倒是还快的，毕竟想要啥我都能给出来，不管是 WordPress 所在目录和之前各种静态文件所在的 <code>wp-content</code>，还是 MySQL 数据库表，或者是 WordPress 导出的 wxr，还包括用作评论的 Disqus 的所有导出数据</p>
-<p>接下来的验证整合，确实验证了各种历史沉淀，光是博文，就从最早的教育网博客，到 Live Space、百度空间、QQ 空间、人人网、Blogspot、自建 WordPress 等等</p>
-<p>评论早年很多平台的应该都被丢失了，最早接的第三方评论系统应该是<code>多说</code>，这个没了后应该一直用的 Disqus，在整理过程中还把 Disqus 历史迁移没匹配上的好些内容也给匹配上了，AI 真强大</p>
-<p>再就是把历史的外链图片都想办法补到本地，包括之前用新浪微博当图床的，还好现在微博还在把相册下载到本地能匹配上，还有用人人当图床的，从我几年前备份的人人网数据里匹配到一些，但也有之前备份就有遗漏的找不到，还好从我自己的照片库，再把当年发文时配的原图人肉找到，在 Live Space 阶段的图，通过 OneDrive 的日志图片找到绝大部分，很诡异的有一张图不在这个目录，还好通过 OneDrive 按日期的照片墙，最终也找到了那张，在 Google Photo 的图现在还能访问，AI 就直接帮忙下载备份到本地了，有两张曾经传在教育网博客的无关紧要的示意图，找不到就算了，还有之前用 163 相册的图，就从自己的照片库里去匹配上，最终还有曾经在水木的一张图也不可能找到，就算了吧</p>
-<p>在样式比对时，修复了部分代码块和引用块的问题，同时还发现历史一些应该是通过 Live Writer 发的旧文，是一个单行超大的 HTML 语法，曾经在 WordPress 上转 Markdown 应该也是转到懒得转，这次先把和引用块的临时处理下，后面应该可以借助 AI 的能力可以快速批量处理</p>
-<p>不过，加上本地搜索功能后，开发环境需要的依赖还是不少的，从 AI 帮项目生成维护的 <code>README</code> 里就能看到</p>
-<blockquote>
-<p>必须工具</p>
-<ul>
-<li>Git；</li>
-<li>GNU Make 或兼容的 <code>make</code>；</li>
-<li>Python 3.11 或更高版本；脚本只使用标准库，不需要 pip/virtualenv；</li>
-<li>Node.js 20 或更高版本及 npm；只用于按 <code>package-lock.json</code> 安装和运行 Pagefind；</li>
-<li>Hugo Extended；当前验收版本为 0.165.0，建议其他机器使用相同版本，至少必须在<br>
-<code>hugo version</code> 输出中包含 <code>extended</code>；</li>
-<li>部署机器还需要 OpenSSH client，以及包含安全更新并支持 <code>--link-dest</code> 的 rsync。</li>
-</ul>
-<p>可选工具：Docker 或本机 nginx，用于正式切换前的 nginx 配置和 HTTP 冒烟测试。</p>
-</blockquote>
-<p><code>git</code> 作为版本管理没有什么好解释的，AI 用 <code>make</code> 来串起各种动作，拿 <code>python</code> 运行各种转换和校验脚本，<code>node</code> 是为了安装运行本地搜索支持工具 <code>Pagefind</code>，<code>hugo</code> 是本次核心迁移组件，另外用 <code>ssh</code> 和 <code>rsync</code> 是为了推送发布到 VPS</p>
-<p>大头基本完成，后面应该就是把单页目录样式小组件做下样式和功能优化，把整站的主题做做美化，再把历史文章都想办法转成 Markdown 格式，就安心写东西吧</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blog-manage/">博客管理</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/hugo/">Hugo</a>、<a href="/blog/tag/wordpress/">wordpress</a>、<a href="/blog/tag/blog/">Blog</a></span>
     
   </footer>
 

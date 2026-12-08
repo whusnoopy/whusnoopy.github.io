@@ -50,6 +50,62 @@
     
       <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2023/08/change-bracket-key-output-in-sogou-input/">搜狗输入法（Windows版）修改方括号输入直角引号</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2023-08-01T14:25:29&#43;08:00" data-pagefind-meta="date">2023年8月1日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>本文参考整理自 <a href="https://www.cnblogs.com/xiaohi/p/17399462.html" target="_blank" rel="noopener">https://www.cnblogs.com/xiaohi/p/17399462.html</a></p>
+<p>习惯了使用「」直角引号来在中文输入中表示引用，macOS 下的搜狗输入法有很简单的方式可以打开自定义符号，Windows 版的搜狗输入法在某个版本前也是可以自定义符号的，当前（2023.8）的最新版，还有自定义符号的入口，但只能从下拉框里选择，不能自定义，默认的是【】这两个符号</p>
+<p>搜了下解决办法，有说到可以在旧版里自己输入自定义符号，再更新到新版配置还在的，说明这个应该还有通过非设置界面直接修改配置文件的办法，见最上面的链接，此处简化整理</p>
+<ol>
+<li>
+<p>打开 <code>%USERPROFILE%\AppData\LocalLow\SogouPY.users\00000001\punctures.ini</code> 文件，若不存在此路径或此文件，参考 <code>C:\Program Files (x86)\SogouInput\13.2.0.6899</code> 这样的路径去找到 <code>punctures.ini</code> 这个文件</p>
+</li>
+<li>
+<p>找到 <code>[flaafl]</code> 和 <code>[fnaafn]</code> 两处设定，从命名看，分别是左右方括号在中文半角和中文全角下的字符输出，修改为</p>
+</li>
+</ol>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[flaafl]
+</span></span><span style="display:flex;"><span>Name=flaaaaaafl
+</span></span><span style="display:flex;"><span>ChHalf=amdaaaaadm
+</span></span><span style="display:flex;"><span>ChFull=badaaaaaca
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[fnaafn]
+</span></span><span style="display:flex;"><span>Name=fnaaaaaafn
+</span></span><span style="display:flex;"><span>ChHalf=andaaaaadn
+</span></span><span style="display:flex;"><span>ChFull=bbdaaaaacb</span></span></code></pre></div>
+<ol start="3">
+<li>
+<p>保存，并设定此文件只读（此处作用不详，且发现设过只读也会在搜狗输入法设置里被修改掉）</p>
+</li>
+<li>
+<p>注销当前用户并重新登录或关机重启生效</p>
+</li>
+</ol>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/%E6%90%9C%E7%8B%97/">搜狗</a>、<a href="/blog/tag/%E8%BE%93%E5%85%A5%E6%B3%95/">输入法</a></span>
+    
+  </footer>
+
+
+</article>
+
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2023/07/do-not-upgrade-to-macos-14-beta4/">不要更新 macOS 14 beta4</a></h2>
     
 <p class="post-meta">
@@ -398,43 +454,6 @@
     
     
       <span>标签：<a href="/blog/tag/%E4%B8%8A%E5%AD%A6/">上学</a>、<a href="/blog/tag/%E5%B0%8F%E5%AD%A6/">小学</a>、<a href="/blog/tag/%E8%8E%AB%E8%8E%AB/">莫莫</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2022/07/aoao-two-years-old/">奥奥都两岁了</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2022-07-25T15:34:54&#43;08:00" data-pagefind-meta="date">2022年7月25日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>最近这个分类下，开篇都是反思下太懒了。距离上一次对奥奥的记录已经过去大半年，转眼奥奥都两岁了</p>
-<p>家里人都焦虑的语言能力在逐步赶上来，跟哥哥早开始各种说个不停比是慢了点，但现在听和理解是很棒的，表达上也很积极啊，虽然还是口音很重的婴语，如果没理解到可能就不明白在说什么</p>
-<p>会自己抱奶瓶喝奶，晚上饿了会自己指着恒温水壶方向喊喝奶，在家天天找各种零食吃，吃饭也开始吊儿郎当，也跟着哥哥学的要一直看个电视或 iPad</p>
-<p>喝水总喜欢瞅着哥哥的杯子去喝，不管是吸管杯还是普通杯子</p>
-<p>撒尿拉臭倒是挺规律的，基本没有扒开来被滋一身的</p>
-<p>入睡困难户，晚上要嗨很久，熄灯准备睡了还会一直喊爸爸开灯，爸爸读书，中午也要折腾到两点后。规律性上还不错，睡着后只要不是太热，中间可能醒来喝一次奶，然后就到早上了，没啥起床气，晚上也挺省心</p>
-<p>早长出来十六颗牙，但后面四颗槽牙就一直有点迟到了。比哥哥和爸爸更厉害的招蚊子体质，又继承了妈妈的疤痕体质，身上的蚊子包就没断过</p>
-<p>两岁生日前没啥道理的发热一次，杭州那段时间也是真的热，天天都快四十度，擦个温水澡出来还整热惊厥一次，吓死全家人了，一两分钟两眼发直身体僵硬手在颤抖，叫和拍都没反应的，疫情期间跑儿童医院，发热门诊人多到爆，因为惊厥这个事没有结论，后面又去看神经内科还整急诊住院，最后也没查出个啥，发热间隔下来后出一身疹子就好了，感觉就是每个小朋友都要经历的一次幼儿急疹，只是这次烧厉害点搞到热惊厥。跟哥哥一样，两周岁前整住院一次，算是两岁前的劫么</p>
-<p>还在吃手指，对应侧门牙都歪一颗了，苦甲水指套啥的都用过，搞不定，发热出院那次奶奶吓唬了下有那么一会忍住了，但又困又可怜还是没坚持下去</p>
-<p>会跟爸爸发嗲，下班回家喊一声奥奥，飞奔过来揽脖子腿夹腰抱住，任何烦恼都可以先忘掉</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blabla/momo-and-aoao/">莫莫和奥奥</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E5%A5%A5%E5%A5%A5/">奥奥</a></span>
     
   </footer>
 

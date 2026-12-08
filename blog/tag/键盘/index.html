@@ -53,6 +53,53 @@
       
         <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2026/12/keychron-k8-pro-fn-keys-on-macos/">Keychron K8 Pro 在 macOS 下修改 F1~F12 默认功能</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2026-12-08T15:43:40&#43;08:00" data-pagefind-meta="date">2026年12月8日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <blockquote>
+<p>本文由 Gemini 4 Neon 完成</p>
+</blockquote>
+<p>手头这把 Keychron K8 Pro 键盘在 macOS 模式下，顶部 F1~F12 功能键默认是 macOS 的媒体与系统快捷键（如亮度调节、音量控制等），而不是标准功能键</p>
+<p>如果在 macOS 的「系统设置 → 键盘 → 键盘快捷键 → 功能键」中修改「将 F1、F2 等键用作标准功能键」，这个设置只能控制 MacBook Air/Pro 机身自带键盘的行为，对 Keychron K8 Pro 这类外接键盘不起作用</p>
+<h2 id="通过-keychron-launcher-修改键位">通过 Keychron Launcher 修改键位</h2>
+<p>参考 Reddit 上的讨论 <a href="https://www.reddit.com/r/Keychron/comments/1dl0z3o/k8_pro_fn_keys_and_macos/">K8 Pro Fn Keys and MacOS</a>，Keychron K8 Pro 在 macOS 模式下使用的是键盘固件中的 <code>Layer 0</code>（默认层）和 <code>Layer 1</code>（按住 <code>Fn</code> 触发层）。想要把 F1~F12 改成默认输出标准功能键、按住 <code>Fn</code> 再触发媒体快捷键，需要到网页改键工具 <a href="https://launcher.keychron.com/#/keymap">Keychron Launcher</a> 中直接修改键盘键位层</p>
+<p>连接键盘打开改键页面后，有两种方式可以完成调整</p>
+<h3 id="方式一通过改键页面的-ai-或手动修改">方式一：通过改键页面的 AI 或手动修改</h3>
+<ol>
+<li>在 <code>Layer 0</code> 中，将 F1~F12 键位改为标准的 <code>F1</code>~<code>F12</code> 功能键</li>
+<li>在 <code>Layer 1</code> 中，将对应的 F1~F12 键位设为原本的 macOS 媒体与系统快捷键</li>
+<li>也可以直接让 Keychron 改键页面的 AI 协助操作，省去逐个按键手动点选的麻烦</li>
+</ol>
+<h3 id="方式二导入已导出的配置文件">方式二：导入已导出的配置文件</h3>
+<p>如果不想手动或用 AI 重新配置，也可以在 Keychron Launcher 中直接导入我已经改好并导出的配置文件</p>
+<ul>
+<li><a href="/media/posts/keychron-k8-pro-fn-keys-on-macos/keychron-k8-pro-keymap.json">下载 Keychron K8 Pro 键位配置文件</a></li>
+</ul>
+<p>修改完成后配置会写入键盘板载存储，切回无线连接或更换其他 Mac 时也会直接生效</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/macos/">macOS</a>、<a href="/blog/tag/keychron/">Keychron</a>、<a href="/blog/tag/%E9%94%AE%E7%9B%98/">键盘</a></span>
+    
+  </footer>
+
+
+</article>
+
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2014/07/hardware-for-work/">那些让工作更美好的设备们</a></h2>
     
 <p class="post-meta">

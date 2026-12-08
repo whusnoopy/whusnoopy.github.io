@@ -50,6 +50,42 @@
     
       <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2025/07/worked-18-years/">打工十八年</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2025-07-18T13:13:05&#43;08:00" data-pagefind-meta="date">2025年7月18日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>2007.07.18 百度 北京中关村普天大厦 第一份实习<br>
+2025.07.18 美登 杭州城西银泰城 工作 在美登的第十二年</p>
+<p>彻底漏了一篇，有一次算没有的，和之前三年一间隔的记录</p>
+<ul>
+<li><a href="/blog/2019/09/no-more-3-years/" target="_blank">三年系列的无疾而终</a></li>
+<li><a href="/blog/2016/07/another_3_years_later/" target="_blank">三年三年又三年</a></li>
+<li><a href="/blog/2013/07/3_years_again/" target="_blank">三年又三年</a></li>
+<li><a href="/blog/2010/07/%e4%b8%89%e5%b9%b4/" target="_blank">三年</a></li>
+</ul>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/blabla/">碎碎念</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/%E4%B8%89%E5%B9%B4/">三年</a></span>
+    
+  </footer>
+
+
+</article>
+
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2024/12/notches-on-macbook-pro-and-thinkpad-x1-carbon/">集齐 MacBook Pro 的凹刘海和 ThinkPad 的凸刘海</a></h2>
     
 <p class="post-meta">
@@ -416,62 +452,6 @@ ThinkPad X1 Carbon 2024, U5-125H, 32G RAM, 512G SSD, 2.8K120Hz OLED, LTE</p>
     
     
       <span>标签：<a href="/blog/tag/40ac/">40AC</a>、<a href="/blog/tag/4k/">4K</a>、<a href="/blog/tag/dock/">dock</a>、<a href="/blog/tag/thinkpad/">ThinkPad</a>、<a href="/blog/tag/%E6%89%A9%E5%B1%95%E5%9D%9E/">扩展坞</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2023/08/change-bracket-key-output-in-sogou-input/">搜狗输入法（Windows版）修改方括号输入直角引号</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2023-08-01T14:25:29&#43;08:00" data-pagefind-meta="date">2023年8月1日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>本文参考整理自 <a href="https://www.cnblogs.com/xiaohi/p/17399462.html" target="_blank" rel="noopener">https://www.cnblogs.com/xiaohi/p/17399462.html</a></p>
-<p>习惯了使用「」直角引号来在中文输入中表示引用，macOS 下的搜狗输入法有很简单的方式可以打开自定义符号，Windows 版的搜狗输入法在某个版本前也是可以自定义符号的，当前（2023.8）的最新版，还有自定义符号的入口，但只能从下拉框里选择，不能自定义，默认的是【】这两个符号</p>
-<p>搜了下解决办法，有说到可以在旧版里自己输入自定义符号，再更新到新版配置还在的，说明这个应该还有通过非设置界面直接修改配置文件的办法，见最上面的链接，此处简化整理</p>
-<ol>
-<li>
-<p>打开 <code>%USERPROFILE%\AppData\LocalLow\SogouPY.users\00000001\punctures.ini</code> 文件，若不存在此路径或此文件，参考 <code>C:\Program Files (x86)\SogouInput\13.2.0.6899</code> 这样的路径去找到 <code>punctures.ini</code> 这个文件</p>
-</li>
-<li>
-<p>找到 <code>[flaafl]</code> 和 <code>[fnaafn]</code> 两处设定，从命名看，分别是左右方括号在中文半角和中文全角下的字符输出，修改为</p>
-</li>
-</ol>
-
-  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[flaafl]
-</span></span><span style="display:flex;"><span>Name=flaaaaaafl
-</span></span><span style="display:flex;"><span>ChHalf=amdaaaaadm
-</span></span><span style="display:flex;"><span>ChFull=badaaaaaca
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[fnaafn]
-</span></span><span style="display:flex;"><span>Name=fnaaaaaafn
-</span></span><span style="display:flex;"><span>ChHalf=andaaaaadn
-</span></span><span style="display:flex;"><span>ChFull=bbdaaaaacb</span></span></code></pre></div>
-<ol start="3">
-<li>
-<p>保存，并设定此文件只读（此处作用不详，且发现设过只读也会在搜狗输入法设置里被修改掉）</p>
-</li>
-<li>
-<p>注销当前用户并重新登录或关机重启生效</p>
-</li>
-</ol>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E6%90%9C%E7%8B%97/">搜狗</a>、<a href="/blog/tag/%E8%BE%93%E5%85%A5%E6%B3%95/">输入法</a></span>
     
   </footer>
 

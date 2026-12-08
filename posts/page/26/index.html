@@ -50,6 +50,68 @@
     
       <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2014/05/write-ntfs-on-os-x/">OS X 支持 NTFS 读写</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2014-05-05T14:31:02&#43;08:00" data-pagefind-meta="date">2014年5月5日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>苹果的 OS X 明明已经支持 NTFS 分区读写, 但是默认情况还是按只读挂载, 查了些资料小修改了下, 就可以开启原生读写了</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 用 root 身份做如下操作 (高危! 请切记自己在干什么)</span>
+</span></span><span style="display:flex;"><span>sudo -s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cd /sbin
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 将系统自带的挂载程序改名</span>
+</span></span><span style="display:flex;"><span>mv mount_ntfs mount_ntfs_orig
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 新建我们要的挂载脚本并编辑</span>
+</span></span><span style="display:flex;"><span>vim mount_ntfs</span></span></code></pre></div>
+
+  <figure class="code-block">
+    <figcaption class="code-block__title">mount_ntfs</figcaption>
+    <div class="highlight" title="mount_ntfs"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/sh
+</span></span></span><span style="display:flex;"><span>/sbin/mount_ntfs_orig -o rw <span style="color:#e6db74">&#34;</span>$@<span style="color:#e6db74">&#34;</span></span></span></code></pre></div>
+  </figure>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 保存退出后改一下权限</span>
+</span></span><span style="display:flex;"><span>chmod a+x mount_ntfs
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 都搞定了, 退出 root 身份</span>
+</span></span><span style="display:flex;"><span>exit</span></span></code></pre></div>
+<p>不过这个方法还有几个小问题要注意</p>
+<ol>
+<li>分区最好有卷标, 默认的 &ldquo;未命名磁盘&rdquo; 可能无法挂载. 如遇无法自动挂载可以先在终端下改个名再试</li>
+</ol>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 获取对应分区的 DiskIdentifier (类似 disk1s1 这样的)</span>
+</span></span><span style="display:flex;"><span>diskutil list
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 分区重命名</span>
+</span></span><span style="display:flex;"><span>diskutil rename disk1s1 newname</span></span></code></pre></div>
+<ol start="2">
+<li>网络上其他方法经常会让把脚本里的挂载参数加上 nobrowse, 这个参数就让挂载的分区不显示成新的移动磁盘, 然后又有一堆方法教怎么在 finder 侧边栏能快速访问这样挂载的 NTFS 分区. 其实 man mount 看明白 -o 参数后面的设定就明白了, 去掉那个画蛇添足的 nobrowse 吧</li>
+</ol>
+<p>// 最后这个 nobrowse 的参数, 似乎加上后又是只能在 finder 显示但是不能写, 搜了下也没有合理的解释, 如果不行还是先加回去吧<br>
+// 为了方便访问, 可以在 finder 里用 cmd+shift+G 打开跳转, 输 /Volumes 进入所有磁盘目录, 然后在用 cmd+shift+T 将 /Volumes 保存到边栏</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/mac/">Mac</a>、<a href="/blog/tag/ntfs/">ntfs</a>、<a href="/blog/tag/os-x/">OS X</a>、<a href="/blog/tag/write/">write</a></span>
+    
+  </footer>
+
+
+</article>
+
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2014/04/renew-drive-license/">驾照换证</a></h2>
     
 <p class="post-meta">
@@ -526,44 +588,6 @@
     
     
       <span>标签：<a href="/blog/tag/2013/">2013</a>、<a href="/blog/tag/%E5%8C%97%E4%BA%AC/">北京</a>、<a href="/blog/tag/%E5%B7%A5%E4%BD%9C/">工作</a>、<a href="/blog/tag/%E5%B9%B4%E5%BA%A6%E7%9B%98%E7%82%B9/">年度盘点</a>、<a href="/blog/tag/%E6%9D%AD%E5%B7%9E/">杭州</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2013/12/first-snow/">初雪</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2013-12-17T09:13:46&#43;08:00" data-pagefind-meta="date">2013年12月17日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>周日休息结果下雨, 想了下两周没擦的车就让雨水冲干净好了</p>
-<p>昨天早上雨中开车过来, 果然玻璃上以前的灰和玻璃水刮到一边的泥被雨淋没了</p>
-<p>下午突然有人喊外面下雪了, 果然一片白茫茫满天飘, 天气预报说好的大雨转中雨呢?</p>
-<p>下了快两个小时才停, 不过地面温度不够低, 沾地即化, 屋顶什么的地方倒是有积雪</p>
-<p>下雨后空气质量明显好转, 长期维持在 50 以下, 好久没在空气质量指数 App 上看到绿色了</p>
-<p>晚上还在下雨, 哆哆嗦嗦摸到车边一看车上还好厚雪, 雨刮一开始都划的嘎吱响</p>
-<p>回家烧水洗澡, 等的也无聊, 打了个电话回家说杭州下雪了, 好像今年北京都没下过雪还</p>
-<p>今天早上换上靴子正儿八经进入冬季模式, 结果开车时发现脚感迟钝了好多</p>
-<p>杭州文一西路这条坑爹的主干线路上经常会有积水乃至水坑, 还好这几天没被身边快速飙过去的车浇一挡风玻璃</p>
-<p>雨雪天看车后就是个大悲剧, 后视镜没加热一片模糊, 出发前擦干都没用一会就被淋了, 车窗玻璃也一片水, 只能从车内后视镜透过屁股看</p>
-<p>到点干活不废话了</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blabla/">碎碎念</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E5%BC%80%E8%BD%A6/">开车</a>、<a href="/blog/tag/%E6%9D%AD%E5%B7%9E/">杭州</a></span>
     
   </footer>
 

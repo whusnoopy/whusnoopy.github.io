@@ -53,6 +53,89 @@
       
         <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2012/06/new-ipad-jailbreak/">New iPad 越狱记</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2012-06-10T14:43:27&#43;08:00" data-pagefind-meta="date">2012年6月10日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>New iPad 入手两三周, 一直就安分守己的用, 也没觉得有啥不爽. 期间充值 50RMB 用于购买 随手记专业版 (12RMB) 和 鳄鱼小顽皮爱洗澡 (6RMB), 做的好的 App 确实值得付费, 随手记我认证后在手机上也可以通过 Android 版同步. 用盗版还是心存愧疚, 一是现在自己也不差这么点钱, 二是作为 IT 从业者, 自己都不支持这个行业, 那怎么指望行业能好起来.</p>
+<p>因为 iOS 系统自带中文输入法确实不够好用, 打算越狱装百度输入法, 另外如果想用 GoAgent 之类的东西在 iPad 上翻墙, 也都需要越狱, 所以 pod2g 大神的 Absinthe 2.0 放出来后就一直惦念快把自己手上这个 5.1.1 的 new iPad 给 JB 了, 但一直懒得搞, 看教程也都说如果已经装了很多应用, 越狱要比较久, 所以拖到今天才完成. 记录一下过程, 中间有个诡异问题, 如果有同样遇到此问题的, 希望能帮到你.</p>
+<p>整体越狱过程按 91 上的 <a href="http://ipad.91.com/content/2012-05-25/20120525055537524_1.shtml" title="iPad3/iPad2/iPad 5.1.1完美越狱WIN版详细教程" target="_blank">http://ipad.91.com/content/2012-05-25/20120525055537524_1.shtml</a> 进行, 需要下载的工具 91 上也直接有提供.</p>
+<p>iPad 一到手就将其升级 5.1.1, 所以只需要用 iTunes 备份数据, 以及备份自己的 SHSH. iTunes 备份也还比较快, 把一堆 iPad 上装的东西同步到本地后, 没到一分钟就完成了备份. 在备份 SHSH 的时候遇到了麻烦, 按 <a href="http://iphone.91.com/content/2010-06-28/20100628000014805,1.shtml" title="使用TinyUmbrella 备份SHSH" target="_blank">http://iphone.91.com/content/2010-06-28/20100628000014805,1.shtml</a> 上的方法进行备份时, TinyUmbrella 一直无法启动, 同文件夹下 .log 文件内报如下错误</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Exception in thread &#34;AWT-EventQueue-0&#34; java.lang.NoClassDefFoundError: com/sun/jna/Platform
+</span></span><span style="display:flex;"><span>    at com.semaphore.os.UIHandlerManager.getSystemUIHandler(UIHandlerManager.java:22)
+</span></span><span style="display:flex;"><span>    at com.semaphore.TinyUmbrella.&lt;clinit&gt;(TinyUmbrella.java:131)
+</span></span><span style="display:flex;"><span>    at java.lang.Class.forName0(Native Method)
+</span></span><span style="display:flex;"><span>    at java.lang.Class.forName(Unknown Source)
+</span></span><span style="display:flex;"><span>    at com.semaphore.TinyLoader.loadTiny(TinyLoader.java:248)
+</span></span><span style="display:flex;"><span>    at com.semaphore.TinyLoader.access$000(TinyLoader.java:29)
+</span></span><span style="display:flex;"><span>    at com.semaphore.TinyLoader$1.run(TinyLoader.java:42)
+</span></span><span style="display:flex;"><span>    at java.awt.event.InvocationEvent.dispatch(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventQueue.dispatchEventImpl(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventQueue.access$000(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventQueue$3.run(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventQueue$3.run(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.security.AccessController.doPrivileged(Native Method)
+</span></span><span style="display:flex;"><span>    at java.security.ProtectionDomain$1.doIntersectionPrivilege(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventQueue.dispatchEvent(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventDispatchThread.pumpOneEventForFilters(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventDispatchThread.pumpEventsForFilter(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventDispatchThread.pumpEventsForHierarchy(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventDispatchThread.pumpEvents(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventDispatchThread.pumpEvents(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.awt.EventDispatchThread.run(Unknown Source)
+</span></span><span style="display:flex;"><span>Caused by: java.lang.ClassNotFoundException: com.sun.jna.Platform
+</span></span><span style="display:flex;"><span>    at java.net.URLClassLoader$1.run(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.net.URLClassLoader$1.run(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.security.AccessController.doPrivileged(Native Method)
+</span></span><span style="display:flex;"><span>    at java.net.URLClassLoader.findClass(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.lang.ClassLoader.loadClass(Unknown Source)
+</span></span><span style="display:flex;"><span>    at sun.misc.Launcher$AppClassLoader.loadClass(Unknown Source)
+</span></span><span style="display:flex;"><span>    at java.lang.ClassLoader.loadClass(Unknown Source)
+</span></span><span style="display:flex;"><span>    ... 21 more</span></span></code></pre></div>
+<p>一开始一直以为是自己的 Java 版本有问题, 看提示这几个包应该都是 Java 的基础包才对, 怎么可能找不到, 网络上找到的很多说法也是如此. 重装了几次 JRE 7u4, 整个卸载重装都弄过后还是一样的错误, 抓狂了. 找了半天终于在威锋上找到 <a href="http://bbs.weiphone.com/read-htm-tid-4677881.html" title="tinyumbrella-5.11.00b老是打不开,求解决办法?" target="_blank">http://bbs.weiphone.com/read-htm-tid-4677881.html</a> 这么一帖, 楼主在 4 楼自己搞定问题, 就是缺这几个包, 下载下来解压到同目录后搞定.</p>
+<p>剩下的就完全是按部就班的操作, 整个过程比我想的快很多, 不到 20 分钟就完成了所有的事情, 本来还以为 16G 的 iPad 装了 7G+ 的东西后会耗时很久, 实际看来也没用多久嘛, 被吓到了.</p>
+<p>越狱后先装了一个百度输入法, 按照官网上 <a href="http://shouji.baidu.com/input/ihelp.html" title="百度手机输入法iOS版本安装教程" target="_blank">http://shouji.baidu.com/input/ihelp.html</a> 里的流程来, 很快搞定. 中文输入体验确实要比自带的好很多, 不过还是有几个小问题:</p>
+<ol>
+<li>还没有针对 retina 屏的版本, 导致整个皮肤看起来非常糙</li>
+<li>不同输入模式的切换是在键盘上大幅度左右划拉, 这个切换没有提示非常不方便, 且一开始划拉距离短了就变成是按下滑动输入</li>
+</ol>
+<p>然后就是翻墙啦, 去 GoAgent 的 Google Code Wiki 上找到官方文档 <a href="http://code.google.com/p/goagent/wiki/GoAgent_IOS" title="GoAgent for iOS" target="_blank">http://code.google.com/p/goagent/wiki/GoAgent_IOS</a>, 按提示来:</p>
+<ol>
+<li>把身份改为开发者, 在 Cydia 里的 &ldquo;软件源&rdquo; Tab 左上角的 &ldquo;设置&rdquo; 里改</li>
+<li>装 SBSettings, Cydia 首页右上的推荐里就有</li>
+<li>添加新源 <code>http://goagent-app.googlecode.com/svn/trunk/cydia/</code> 进 Cydia 软件源, 在这个源里安装 Python 和 goagent-local</li>
+<li>在 Cydia 里装一个 iFile 用于修改 GoAgent 的 proxy.ini 文件. 在 /User/goagent-local/proxy.ini (其实也就是 /var/mobile/goagent-local/proxy.ini) 里找 appid 并将值修改为自己的 GAE 名</li>
+<li>用 iPad 上的 Safari 打开 <code>https://goagent.googlecode.com/files/CA.crt</code>, 按提示安装证书</li>
+<li>回到 Cydia 的 goagent 源, 安装 goagent-toggle. 打开 SBSettings 面板 (我的是从屏幕右上角往屏幕中间滑, 不知道是不是默认的设置), 把 GoAgent 打开 (图标变绿)</li>
+<li>在 设置 -&gt; Wi-Fi -&gt; 现在连着的这个 Wifi 名 里, 将 HTTP 代理修改为 自动, 并把 url 修改为 <code>file://localhost/var/stash/Applications/MobileSafari.app/8087.pac</code> (官方说的第一个地址 <code>file://localhost/var/mobile/goagent-local/8087.pac</code> 在我这无效)</li>
+<li>打开 Facebook.com 测试, 翻墙成功, 玩去 :)</li>
+</ol>
+<p>目测常用应用 Facebook, Twitter, YouTube, WikiPedia 等都可以正常使用, oh yeah<br>
+其中 Twitter 直接打开网页会提示 403 错误, 用客户端时将 api 的地址从 https://api.twitter.com 改成 http://api.twitter.com 后搞定</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/goagent/">goagent</a>、<a href="/blog/tag/ipad/">iPad</a>、<a href="/blog/tag/jailbreak/">jailbreak</a>、<a href="/blog/tag/%E7%BF%BB%E5%A2%99/">翻墙</a>、<a href="/blog/tag/%E8%B6%8A%E7%8B%B1/">越狱</a></span>
+    
+  </footer>
+
+
+</article>
+
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2012/06/machine-learning-2-offline-evaluation/">机器学习手记系列 2: 离线效果评估</a></h2>
     
 <p class="post-meta">
@@ -567,41 +650,6 @@ F-score = Precision * Recall</code></pre>
     
     
       <span>标签：<a href="/blog/tag/ultrabase/">UltraBase</a>、<a href="/blog/tag/x200/">X200</a>、<a href="/blog/tag/%E5%BA%95%E5%BA%A7/">底座</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2012/03/boy-or-girl/">概率题, 另一个孩子是男孩的概率</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2012-03-31T15:14:24&#43;08:00" data-pagefind-meta="date">2012年3月31日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>好久没写日志, 今天看到个有意思的问题, 也能很快说清楚, 记录一下.</p>
-<p>问题: 有一对夫妇有两个孩子, 已知其中一个是男孩, 则另一个也是男孩的概率是多少?<br>
-候选答案一: 因为生男生女的概率都是 1/2, 每次生育都是独立事件, 所以概率是 1/2<br>
-候选答案二: 因为两个孩子的性别总共有四种等概率可能, 分别是 男男, 男女, 女男, 女女, 现在已知其中一个是男孩, 排除掉 女女 这 1/4 的概率, 所以另一个为男孩的概率是 1/3</p>
-<p>这个问题引起了很多争论, 两种说法的支持者都很坚定. 今天看了一堆讨论, 最后发现其实是对题意理解不一致导致的, 关键问题就是 &ldquo;已知其中一个是男孩&rdquo; 代表了什么意思.</p>
-<p>说 1/2 概率的把那句话理解成 &ldquo;已知大孩子是男孩&rdquo;, 所以把四种等概率可能排除掉了 女男, 女女 两种可能, 剩下两种可能里, 小孩子是男孩的概率是 1/2.<br>
-说 1/3 概率的把那句话理解成 &ldquo;已知其中有一个孩子是男孩, 但是不知道是大孩子还是小孩子&rdquo;, 所以只能排除 女女 这一种可能, 剩下三种可能里, 另一个孩子是男孩的概率是 1/3.</p>
-<p>感觉我应该把分歧说清楚了. 下次如果有人遇到类似问题的时候, 可以看看问题中的条件是否有 tricky :P</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E6%A6%82%E7%8E%87/">概率</a>、<a href="/blog/tag/%E9%9D%A2%E8%AF%95%E9%A2%98/">面试题</a></span>
     
   </footer>
 

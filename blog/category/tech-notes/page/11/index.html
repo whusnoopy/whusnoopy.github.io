@@ -53,6 +53,78 @@
       
         <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2011/12/intro-edgerank/">乱弹 EdgeRank</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2011-12-04T17:06:32&#43;08:00" data-pagefind-meta="date">2011年12月4日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>EdgeRank 是今年 Facebook 在 F8 开发者大会上提出的对 fb 新鲜事 (Feeds) 排序的新算法, 用于区别默认的按时间逆序的 timeline. 不像 PageRank 还有很多论文或学术界的资料, 目前没有什么官方资料讨论 EdgeRank, 搜到的资料大部分来自在线广告代理公司或优化团队.</p>
+<h2 id="edgerank">EdgeRank</h2>
+<p>EdgeRank 用于当某个用户查看他的新鲜事时, 决定这些新鲜事先后顺序的一个排序算法. 算法核心是每个事件对这个用户而言的权重 E, 其计算公式是 <code>E = u*w*d</code>, 其中</p>
+<ol>
+<li>u, 事件生产者和观察者之间的亲密度
+<ul>
+<li>亲密度主要指的是互动情况, 互动越频繁亲密度越高</li>
+<li>互动可以是单向的, 比如 A 经常关注 B, 而 B 不怎么关注 A, 那 u(a,b) 和 u(b, a) 的权重不一样</li>
+</ul>
+</li>
+<li>w, 边权重 (主要是事件的类型)
+<ul>
+<li>边权重主要受事件类型影响, edgerankchecker 给的关于点击跟其他事件的关系可以大概说明
+<ol>
+<li>Avg Clicks Per Like: 3.103</li>
+<li>Avg Clicks Per Comment: 14.678</li>
+<li>Avg Clicks Per Impression: 0.005</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>d, 时间衰减因子
+<ul>
+<li>比较少见到讨论时间衰减因子怎么做的, 猜测是类 log 变化</li>
+<li>如果将 EdgeRank 公式只保留 d, 则 EdgeRank 退化到经典 timeline 模式</li>
+</ul>
+</li>
+</ol>
+<h2 id="graphrank">GraphRank</h2>
+<p>EdgeRank 用于描述某事件对某观察者而言的重要性, 考虑了事件生产者和观察者的亲密度, 事件类型以及时间衰减因子. 而对于一些还不是好友关系的事件需要 push 时 (比如一些公共信息), 或是来自好友的分享, 还要考虑分享是否需要被关注, 则引入 GraphRank 的概念.</p>
+<p>GraphRank 跟 EdgeRank 的区别主要是在 <code>u*w*d</code> 之外, 再加了一层事件生产者和观察者之间的相关度, 变为 <code>u*w*d*r</code>.</p>
+<p>其中相关度 r 是一个和亲密度无关的影响因子, 亲密度更多受最近的互动频度影响, 相关度则是一个时间无关的特征, 描述两者相似度</p>
+<h2 id="edgerank-的意义">EdgeRank 的意义</h2>
+<p>Timeline 模式对大多数人来说其实已经够用, 而 EdgeRank 排序后的 Feeds, 并不能有一个很好的效果评判标准. 看用户在 Feeds 模式下是否有比 Timeline 模式更好的体验怎么看? 用 item 的先后顺序和点击序列做比较? 很难, 而且因为面对的是有感情的人 难保今天我心情好愿意什么都看看, 明天心情不好就只看所谓的感兴趣内容, 那怎么判断某天的效果好坏? 难不成 fb 还能预测我心情?</p>
+<p>从大部分广告相关的资料来看, 受 EdgeRank 影响最大的应该是那些企业用户. 以前企业用户可以花比较低的价格建立一个公共主页 (Page), 然后以比常规广告便宜得多的方式获得大量粉丝 (Fans/Follower), 对于这些成为粉丝用户, 企业的新广告就可以以几乎免费的价格推送到这些人的 timeline 中. 显然这样的结果不是 Facebook 乐于见到的, 你们都可以不花钱做广告了, 那我们喝西北风么? 而且, Facebook 也想通过 EdgeRank 让企业知道, 他的多少粉丝是僵尸粉, 都是没意义的.</p>
+<p>回到 EdgeRank 的定义, 相比较 timeline 模式的, 区别就在多出来那两个参数 u 和 w, w 没什么好说的, 可以认为就是简单加权, 或者考虑事件对用户的重要度, u 才是 EdgeRank 的核心所在. 如果 a 跟 b 互动少, 那么 u(a,b) 值变低, 则导致 b 发布的东西在 a 那的排名就会很低, 如果把 a 看成一个粉丝, 而 b 是某企业的主页, 则这个主页发布的消息在这个粉丝这可能就完全看不见了.</p>
+<p>所以, 为了保持现有粉丝的有效性, 企业必须经常发布一些互动活动来保持现有粉丝的活跃度, 否则千辛万苦弄来的粉丝都没意义了. 而同时为了把那些已经僵尸掉的粉丝挽救回来, 以及扩展新粉丝, 企业还是需要投放大量广告, 这样 Facebook 的广告业务就不会因为公共主页粉丝数变多而衰落, 整个公司也就能一直维持很好的盈利状况了. (最后这段有点阴谋论和职业敏感在里面, 大家看看就好)</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="http://techcrunch.com/2010/04/22/facebook-edgerank/">http://techcrunch.com/2010/04/22/facebook-edgerank/</a></li>
+<li><a href="http://edgerankchecker.com/edgerank/learn">http://edgerankchecker.com/edgerank/learn</a></li>
+<li><a href="http://edgerankchecker.com/blog/">http://edgerankchecker.com/blog/</a></li>
+<li><a href="http://www.socialmediaexaminer.com/6-tips-to-increase-your-facebook-edgerank-and-exposure/">http://www.socialmediaexaminer.com/6-tips-to-increase-your-facebook-edgerank-and-exposure/</a></li>
+<li><a href="http://qing.weibo.com/2282115205/88065085330003gq.html">http://qing.weibo.com/2282115205/88065085330003gq.html</a></li>
+</ul>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/edgerank/">EdgeRank</a>、<a href="/blog/tag/facebook/">Facebook</a>、<a href="/blog/tag/%E5%B9%BF%E5%91%8A/">广告</a></span>
+    
+  </footer>
+
+
+</article>
+
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2011/12/puzzle-in-hadoop-streaming/">Hadoop Streaming 的奇怪问题</a></h2>
     
 <p class="post-meta">
@@ -514,46 +586,6 @@
     
     
       <span>标签：<a href="/blog/tag/pm/">PM</a>、<a href="/blog/tag/%E6%80%9D%E8%80%83/">思考</a>、<a href="/blog/tag/%E8%BD%AC%E8%BD%BD/">转载</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2011/01/%E6%89%AF%E6%B7%A1%E4%B8%80%E5%8F%A5%E5%88%B0xx%E5%B9%B4%E8%A7%A3%E5%86%B3%E4%B8%80%E7%A5%A8%E9%9A%BE%E6%B1%82/">扯淡一句, 到 xx 年解决一票难求</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2011-01-17T14:38:06&#43;08:00" data-pagefind-meta="date">2011年1月17日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>最近大家很乐衷于发某新闻图, 同之前三峡那个. 看到这个, 忍不住想扯淡一句, 这个需求关系变化实在太快了, 每年的春运铁路客流的增长速度那么快, 超级大疯子刘跨越估计也是没预料到的, 还是希望 350 高铁骨干网尽快成型, 250 支线和城际快点铺开吧. 是扯淡一句不是愤一句, 要写愤一句估计半天内我就被人喷死了.</p>
-<p>作为资深伪五毛, 发个搜来的数据:</p>
-<p>历年铁路春运人数数据</p>
-<p>2004: 1.4亿<br>
-2006: 1.49亿<br>
-2007: 1.56亿<br>
-2008: 1.96亿 (原文注释: 这一年有南方天气因素, 更多选择铁路)<br>
-2009: 1.92亿<br>
-2010: 预计客流 2.1 亿 (估计是去年或更早点的数据, 2010 还是预估)<br>
-2011: 预计客流 2.3 亿</p>
-<p>// 2011.01.17 15:43 更新</p>
-<p>其实对 &ldquo;一票难求&rdquo; 的定义大家也不一致, 如果是大家都能走的了, 大部分情况下还是不会 &ldquo;一票难求&rdquo;, 只是如果 &ldquo;限定日期限定车次限定席别&rdquo; 这种就比较麻烦, 这种也是黄牛最爱. 如果接受 临客, 接受 其他席别 (比如不一定非得是硬卧), 接受在可调整访问内改变日期, 还是可以的, 至少最近两年我都是硬卧来回, 有临客有改签, 非常好买票</p>
-<p>今年懒得去折腾了, 过年不回家</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blabla/fenqing/">愤青</a>、<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E6%84%A4%E9%9D%92/">愤青</a>、<a href="/blog/tag/%E9%93%81%E8%B7%AF/">铁路</a></span>
     
   </footer>
 

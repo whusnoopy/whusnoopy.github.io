@@ -50,6 +50,65 @@
     
       <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2017/08/wtforms-ignore-default-option-in-stringfield/">wtforms 的 StringField 里设置 default 无效</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2017-08-02T10:54:20&#43;08:00" data-pagefind-meta="date">2017年8月2日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>在项目里使用 wtforms，设置了一个带默认值的 StringField，但提交表单如果没有这项或值是空的，则返回为空，并不会使用 default 里的值</p>
+<p>例如定义如下表单</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">ListForm</span>(Form):
+</span></span><span style="display:flex;"><span>    status <span style="color:#f92672">=</span> StringField(<span style="color:#e6db74">&#34;status&#34;</span>, validators<span style="color:#f92672">=</span>[Optional()], default<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;all&#34;</span>)</span></span></code></pre></div>
+<p>提交一个空请求，返回的 status 是空而不是 all。去跟代码并看了下 GitHub 上的 issue 讨论，按 wtforms 官方的说法，这是故意设计成这样的，参考如下内容</p>
+<ul>
+<li><a href="https://github.com/wtforms/wtforms/issues/225">StringField default value does not work #225</a></li>
+<li><a href="http://wtforms.readthedocs.io/en/latest/faq.html#why-does-blank-input-not-go-back-to-the-default-value">http://wtforms.readthedocs.io/en/latest/faq.html#why-does-blank-input-not-go-back-to-the-default-value</a></li>
+</ul>
+<p>大意是，如果用户设置了一个 Field，那么他就应该有值，不然我们就强行设置为空</p>
+<p>但是这个逻辑狗屁不通，因为除了 StringField 其他的类型域就没这个问题，比如 IntegerField 就是可以这么用而且能返回正确的 default</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">ListForm</span>(Form):
+</span></span><span style="display:flex;"><span>    status <span style="color:#f92672">=</span> StringField(<span style="color:#e6db74">&#34;status&#34;</span>, validators<span style="color:#f92672">=</span>[Optional()], default<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;all&#34;</span>)
+</span></span><span style="display:flex;"><span>    x <span style="color:#f92672">=</span> IntegerField(<span style="color:#e6db74">&#34;x&#34;</span>, validators<span style="color:#f92672">=</span>[Optional()], default<span style="color:#f92672">=</span><span style="color:#ae81ff">9</span>)</span></span></code></pre></div>
+<p>没办法自己新增了一个 StringFieldWithDefault 的类来解决这个问题（被覆盖的代码可以看上面 GitHub Issue 里的讨论）</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">StringFieldWithDefault</span>(StringField):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">process_formdata</span>(self, valuelist):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> valuelist:
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>data <span style="color:#f92672">=</span> valuelist[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>data <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>object_data</span></span></code></pre></div>
+<p>而且 wtforms 的数据校验也是谜一般的逻辑，比如设置如下</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">ListForm</span>(Form):
+</span></span><span style="display:flex;"><span>    status <span style="color:#f92672">=</span> StringField(<span style="color:#e6db74">&#34;status&#34;</span>, validators<span style="color:#f92672">=</span>[Optional(), AnyOf([<span style="color:#e6db74">&#34;all&#34;</span>, <span style="color:#e6db74">&#34;visible&#34;</span>])], default<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;all&#34;</span>)
+</span></span><span style="display:flex;"><span>    x <span style="color:#f92672">=</span> IntegerField(<span style="color:#e6db74">&#34;x&#34;</span>, validators<span style="color:#f92672">=</span>[DataRequired()])</span></span></code></pre></div>
+<p>这里会出现两个问题</p>
+<p>一是 Optional 如果发现没有值或空，是能通过这个校验的，这里逻辑也没错，但是特喵的 Optional 如果遇到值为空的时候，会把之前的所有错误都清空，并且停止检查后面的 validator。这个迷一般的逻辑会导致如果传的空字段，即没有按正常人预期的拿到 default，也没有去执行 AnyOf 的校验，而是直接通过了。这个官方无解，也不打算修，只说在 3.x 的时候考虑加配置参数，不过看进度上一个版本已经是 2015 年发布的 2.1，而且 GitHub 仓库并不活跃，那么只能呵呵呵呵，然后换自己的 StringFieldWithDefault 吧</p>
+<p>二是 DataRequired 不是检查 <code>if field.name in formdata</code>，而是检查 <code>if field.data</code>，这就意味着，如果传了一个 0 的整型参数给 IntegerField，是通不过 DataRequired 的验证的，同理还有空字符串。这个可以改用 InputRequired 来解决，还算是官方给了条活路</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/python/">python</a>、<a href="/blog/tag/wtforms/">wtforms</a></span>
+    
+  </footer>
+
+
+</article>
+
+    
+      <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2017/07/useless-touched/">无谓的感动只会显得无能</a></h2>
     
 <p class="post-meta">
@@ -411,53 +470,6 @@
     
     
       <span>标签：<a href="/blog/tag/disqus/">Disqus</a>、<a href="/blog/tag/vps/">vps</a>、<a href="/blog/tag/vultr/">vultr</a>、<a href="/blog/tag/%E5%A4%9A%E8%AF%B4/">多说</a></span>
-    
-  </footer>
-
-
-</article>
-
-    
-      <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2017/03/momo-week51/">莫莫 Week51</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2017-03-23T11:04:49&#43;08:00" data-pagefind-meta="date">2017年3月23日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>某个周末爸妈都双休，周六带睡了一宿，结果因为觉得莫莫被穿太多热的睡不好，给少穿了条裤子，半夜又自己醒来玩了半天给搞感冒了，精神萎靡了一两天，流鼻涕一周多，总体折腾了快十天才好。有坑爹的娃也有坑娃的爹妈</p>
-<p>会说的话基本没变，除了 ba-ba 外就是含糊不清的词，很少叫 ma-ma，让妈妈醋了两三个月了还没改变</p>
-<p>嗓门大了很多，高兴时会啊啊啊，要什么东西你不给或者自己要想弄点啥也会啊啊啊嗷嗷嗷，偶尔喉咙里像老虎狮子一样呜呜低吼，变身一只小怪兽</p>
-<p>现在逗莫莫玩，小怪兽是爸爸用的最多的绰号，因为他各种嗷呜，也因为现在力大无穷，还因为被咬</p>
-<p>同时在长四个新牙，估计是痒的难受，经常逮啥咬啥，表伯母给穿衣服时经常就被咬手臂，妈妈在围栏里趴地上陪玩被咬脸，爸爸在围栏地上坐着时咬不到别的地方隔着牛仔裤都能狠狠咬腿咬的疼</p>
-<p>长牙期晚上睡眠质量差挺多，隔一会醒一下哭闹要抱还不一定能马上哄着，把表伯母和奶奶折腾的够呛</p>
-<p>最近几天应该是牙长的没那么痒加感冒好了，晚上可以睡安静很多，虽然隔一段可能要翻身挪地得帮他把挡住的被子挪一下，或者自己爬起来玩好一会，但不用抱哄只用看着还是要省事很多</p>
-<p>妈妈买了牙刷，对洗脸无比抗拒的莫莫出人意料的很喜欢刷牙，吃完东西叫刷牙时能乖乖的安静张嘴等刷牙，还挺享受</p>
-<p>买的另一把可以自己拿着咬的牙刷可能是刷毛太硬，很不喜欢，跟香蕉牙胶一样，买来做什么的都不被他拿来做想做的事</p>
-<p>早上起来看爸爸刷牙，难得可以安静好久，看完后自己要学着自己来，拿着牙刷沾沾水，抖干水，然后放嘴里摇一摇，摇几下还要继续拿出来沾水，各种有模有样</p>
-<p>自己的意愿和个性越来越强，想要的东西你不给会各种闹，顺带上手自己努力蹭努力够，自己在玩的东西会不让别人碰，碰了也会把你手弄开掉</p>
-<p>掌握好了性格，推车出去玩或吃饭坐餐椅，先把安全带稍微放松点，一直保持有别的事情分散注意力，比如推车在走或一直在吃，就没那么反抗</p>
-<p>口水各种流不停，被亲或被咬就一摊口水，各种口水巾换不停，新换的干的不一会就都湿掉了</p>
-<p>还不会独站，放手时自己还是踮脚玩或直接就坐下去了，也还不会放手走，扶着围栏倒是能飞快的从这头走到那头</p>
-<p>扶着围栏能把自己从面向围栏转成背对围栏，两个手搭在后面或只留一个手搭着，跟社会大哥的派头差不多</p>
-<p>喜欢玩拉链，爸爸陪玩时总喜欢把爸爸衣服拉好的拉链给拉下去，等爸爸拉上来后再拉下去，乐此不疲</p>
-<p>喜欢跟爸爸玩「车水哗啦」的游戏，拉着他小手推来拉去笑的可开心</p>
-<p>喜欢看鱼，不管是门上贴画还是绘本，更喜欢去市场看水箱里游来游去的鱼，小区搞活动有捞金鱼，去捞了十多条放家里，每天都想着去玩</p>
-<p>爸爸拿照片打印机打了几张照片出来，要抢来拿着看，后面贴墙上了每天也要被抱着扭过去从墙上揭一两张下来拿手里</p>
-<p>喜欢挥手，不太喜欢别的动作，早上爸爸要出去上班时，从还没换衣服就开始挥一直挥到爸爸关门，超可爱</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/blabla/momo-and-aoao/">莫莫和奥奥</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E8%8E%AB%E8%8E%AB/">莫莫</a></span>
     
   </footer>
 

@@ -53,6 +53,37 @@
       
         <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/12/great-truths-are-always-simple/">大道至简</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2018-12-24T10:56:33&#43;08:00" data-pagefind-meta="date">2018年12月24日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>上年纪了就喜欢各种絮叨，开始给小朋友们灌鸡汤。当然，正面一点的说法是慢慢的也经历了这么多事情，开始归纳总结下人生经验</p>
+<p>技术做久了，也经历那么多项目和需求，最后发现，还是大道至简。凡是能简单搞定的事情，就不要搞复杂了。做复杂了做的成本要高很多，用起来的学习成本和推广成本也要高很多，而且复杂后出问题的概率也要高很多</p>
+<p>当然，怎么把复杂的问题拆解归纳，将其简单化，这也是非常重要的一个技能，在技术圈，面对源源不断的精力更旺盛的年轻人，这才是年资长的人的立身之本</p>
+<p>大道至简。重剑无锋，大巧不工。无招胜有招。很多这样的武侠精义说的其实都是类似的观点</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/blabla/">碎碎念</a>、<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/%E4%BA%BA%E7%94%9F%E6%84%9F%E6%82%9F/">人生感悟</a></span>
+    
+  </footer>
+
+
+</article>
+
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2018/11/renrenbackup-active-on-github/">人人网备份工具终于算个活跃的 GitHub 项目了</a></h2>
     
 <p class="post-meta">
@@ -596,52 +627,6 @@ $ sudo echo &#34;yourname ALL=(root) NOPASSWD: /bin/mount&#34; &gt;&gt; /etc/sud
     
     
       <span>标签：<a href="/blog/tag/hp/">HP</a>、<a href="/blog/tag/win10/">Win10</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2017/10/auto-login-and-lock-screen-after-windows-10-restarted/">Windows 10 开机自动登录并锁屏</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2017-10-10T13:28:32&#43;08:00" data-pagefind-meta="date">2017年10月10日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>办公室的电脑有时候遇上断电重启后，希望能在通电后自动重启，且启动相关应用并保持在锁屏界面（比如启动 QQ，方便从办公室外网远程桌面）</p>
-<p>断电自动重启这个好办，一般主板 BIOS 有设置</p>
-<p>自动登录也能找到大把的教程，常见的操作步骤如下</p>
-<blockquote>
-<p><code>Win</code>+<code>R</code> 运行窗口里输入 <code>netplwiz</code> 并打开<br>
-在 <code>用户</code> 选项卡下去掉 <code>要使用本计算机，用户必须输入用户名和密码</code> 前面的勾<br>
-确定，在弹出的自动登录窗口中输入自动登录的用户名和密码<br>
-确定，保存</p>
-</blockquote>
-<p>这样可以实现开机后自动登录有密码的账号，但是还是挺危险的，因为人不在电脑前但电脑是登录状态，万一被干点啥就呵呵了，自动屏保也有个触发时间间隔。所以还要设置登录后立即锁屏</p>
-<p>一个方式是在启动任务里添加锁屏任务，进入 <code>计算机管理</code>，在 <code>系统工具</code> &gt; <code>系统计划任务</code> &gt; <code>任务计划程序库</code> 里，右侧操作面板 <code>创建基本任务</code>，更新如下信息</p>
-<blockquote>
-<p>添加任意自己方便记忆的名称和描述<br>
-<code>触发器</code> 选 <code>当前用户登录时</code><br>
-<code>操作</code> 选 <code>启动程序</code><br>
-点下一步后多出来的步骤里启动程序或脚本填 <code>%windir%\system32\rundll32.exe</code>，添加参数里填 <code>user32.dll, LockWorkStation</code><br>
-完成</p>
-</blockquote>
-<p>另一种方式是创建一个快捷方式，快捷方式的对象位置写 <code>%windir%\system32\rundll32.exe user32.dll, LockWorkStation</code>，然后把这个快捷方式复制到开始菜单的 <code>启动</code> 里。原理类似，参数也一样，不过笨狗担心这个存在时序和可能被干掉的可能，还是选的上一种</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/win10/">Win10</a></span>
     
   </footer>
 

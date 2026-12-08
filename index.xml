@@ -7,6 +7,41 @@
     <language>zh-CN</language>
     <atom:link href="https://whusnoopy.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Keychron K8 Pro 在 macOS 下修改 F1~F12 默认功能</title>
+      <link>https://whusnoopy.github.io/blog/2026/12/keychron-k8-pro-fn-keys-on-macos/</link>
+      <pubDate>Tue, 08 Dec 2026 15:43:40 &#43;0800</pubDate>
+      <guid isPermaLink="false">hugo:2026-12-08T15:37:46&#43;08:00:keychron-k8-pro-fn-keys-on-macos</guid>
+      <description><![CDATA[ 本文由 Gemini 4 Neon 完成
+手头这把 Keychron K8 Pro 键盘在 macOS 模式下，顶部 F1~F12 功能键默认是 macOS 的媒体与系统快捷键（如亮度调节、音量控制等），而不是标准功能键
+如果在 macOS 的「系统设置 → 键盘 → 键盘快捷键 → 功能键」中修改「将 F1、F2 等键用作标准功能键」，这个设置只能控制 MacBook Air/Pro 机身自带键盘的行为，对 Keychron K8 Pro 这类外接键盘不起作用
+通过 Keychron Launcher 修改键位 参考 Reddit 上的讨论 K8 Pro Fn Keys and MacOS，Keychron K8 Pro 在 macOS 模式下使用的是键盘固件中的 Layer 0（默认层）和 Layer 1（按住 Fn 触发层）。想要把 F1~F12 改成默认输出标准功能键、按住 Fn 再触发媒体快捷键，需要到网页改键工具 Keychron Launcher 中直接修改键盘键位层
+连接键盘打开改键页面后，有两种方式可以完成调整
+方式一：通过改键页面的 AI 或手动修改 在 Layer 0 中，将 F1~F12 键位改为标准的 F1~F12 功能键 在 Layer 1 中，将对应的 F1~F12 键位设为原本的 macOS 媒体与系统快捷键 也可以直接让 Keychron 改键页面的 AI 协助操作，省去逐个按键手动点选的麻烦 方式二：导入已导出的配置文件 如果不想手动或用 AI 重新配置，也可以在 Keychron Launcher 中直接导入我已经改好并导出的配置文件
+下载 Keychron K8 Pro 键位配置文件 修改完成后配置会写入键盘板载存储，切回无线连接或更换其他 Mac 时也会直接生效
+]]></description>
+      <content:encoded><![CDATA[<blockquote>
+<p>本文由 Gemini 4 Neon 完成</p>
+</blockquote>
+<p>手头这把 Keychron K8 Pro 键盘在 macOS 模式下，顶部 F1~F12 功能键默认是 macOS 的媒体与系统快捷键（如亮度调节、音量控制等），而不是标准功能键</p>
+<p>如果在 macOS 的「系统设置 → 键盘 → 键盘快捷键 → 功能键」中修改「将 F1、F2 等键用作标准功能键」，这个设置只能控制 MacBook Air/Pro 机身自带键盘的行为，对 Keychron K8 Pro 这类外接键盘不起作用</p>
+<h2 id="通过-keychron-launcher-修改键位">通过 Keychron Launcher 修改键位</h2>
+<p>参考 Reddit 上的讨论 <a href="https://www.reddit.com/r/Keychron/comments/1dl0z3o/k8_pro_fn_keys_and_macos/">K8 Pro Fn Keys and MacOS</a>，Keychron K8 Pro 在 macOS 模式下使用的是键盘固件中的 <code>Layer 0</code>（默认层）和 <code>Layer 1</code>（按住 <code>Fn</code> 触发层）。想要把 F1~F12 改成默认输出标准功能键、按住 <code>Fn</code> 再触发媒体快捷键，需要到网页改键工具 <a href="https://launcher.keychron.com/#/keymap">Keychron Launcher</a> 中直接修改键盘键位层</p>
+<p>连接键盘打开改键页面后，有两种方式可以完成调整</p>
+<h3 id="方式一通过改键页面的-ai-或手动修改">方式一：通过改键页面的 AI 或手动修改</h3>
+<ol>
+<li>在 <code>Layer 0</code> 中，将 F1~F12 键位改为标准的 <code>F1</code>~<code>F12</code> 功能键</li>
+<li>在 <code>Layer 1</code> 中，将对应的 F1~F12 键位设为原本的 macOS 媒体与系统快捷键</li>
+<li>也可以直接让 Keychron 改键页面的 AI 协助操作，省去逐个按键手动点选的麻烦</li>
+</ol>
+<h3 id="方式二导入已导出的配置文件">方式二：导入已导出的配置文件</h3>
+<p>如果不想手动或用 AI 重新配置，也可以在 Keychron Launcher 中直接导入我已经改好并导出的配置文件</p>
+<ul>
+<li><a href="/media/posts/keychron-k8-pro-fn-keys-on-macos/keychron-k8-pro-keymap.json">下载 Keychron K8 Pro 键位配置文件</a></li>
+</ul>
+<p>修改完成后配置会写入键盘板载存储，切回无线连接或更换其他 Mac 时也会直接生效</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>二十多年博客里的标点符号演变</title>
       <link>https://whusnoopy.github.io/blog/2026/11/blog-punctuation-evolution/</link>
       <pubDate>Thu, 19 Nov 2026 12:37:13 &#43;0800</pubDate>
@@ -842,26 +877,6 @@ Day3 早上继续地铁过去，入口处感觉就不太妙，遇上大批团队
 <blockquote>
 <p>忘了为啥，这一篇应该在 2024 年夏天发布的内容，在草稿箱里待了一年半，看起来也只是起了个头。就这样发出来吧，记录详尽及时固然好，但随手有点记录总好过空白</p>
 </blockquote>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>打工十八年</title>
-      <link>https://whusnoopy.github.io/blog/2025/07/worked-18-years/</link>
-      <pubDate>Fri, 18 Jul 2025 13:13:05 &#43;0800</pubDate>
-      <guid isPermaLink="false">https://www.yewen.us/blog/?p=4230</guid>
-      <description><![CDATA[2007.07.18 百度 北京中关村普天大厦 第一份实习
-2025.07.18 美登 杭州城西银泰城 工作 在美登的第十二年
-彻底漏了一篇，有一次算没有的，和之前三年一间隔的记录
-三年系列的无疾而终 三年三年又三年 三年又三年 三年 ]]></description>
-      <content:encoded><![CDATA[<p>2007.07.18 百度 北京中关村普天大厦 第一份实习<br>
-2025.07.18 美登 杭州城西银泰城 工作 在美登的第十二年</p>
-<p>彻底漏了一篇，有一次算没有的，和之前三年一间隔的记录</p>
-<ul>
-<li><a href="https://www.yewen.us/blog/2019/09/no-more-3-years/" target="_blank">三年系列的无疾而终</a></li>
-<li><a href="https://www.yewen.us/blog/2016/07/another_3_years_later/" target="_blank">三年三年又三年</a></li>
-<li><a href="https://www.yewen.us/blog/2013/07/3_years_again/" target="_blank">三年又三年</a></li>
-<li><a href="https://www.yewen.us/blog/2010/07/%e4%b8%89%e5%b9%b4/" target="_blank">三年</a></li>
-</ul>
 ]]></content:encoded>
     </item>
   </channel>

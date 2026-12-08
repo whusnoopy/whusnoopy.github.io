@@ -53,6 +53,48 @@
       
         <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2013/08/svn-co-with-depth-limit/">svn co 时控制目录层次</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2013-08-01T20:07:52&#43;08:00" data-pagefind-meta="date">2013年8月1日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <p>发现很多地方的 svn 还是用 http://svn.corp.com/team/project/ 下同时挂 branch, release, tags, trunk 的目录结构, 如果想把整个 team 的所有 project 都 checkout 下来, 显然数据量会大的想哭, 事实上大多数情况只要 co trunk 就行了, 土法就是挨个挨个 co 对应的 trunk 来看, 不过这样似乎有点土鳖</p>
+<p>好在 svn 在 checkout 和 update 的时候是可以带一个 &ndash;depth 或 &ndash;set-depth 的参数来控制下载的目录层级. 比较简单的记录如下</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 仅目录</span>
+</span></span><span style="display:flex;"><span>--set-depth emtpy
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 一层</span>
+</span></span><span style="display:flex;"><span>--set-depth immediates
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 无限</span>
+</span></span><span style="display:flex;"><span>--set-depth infinity</span></span></code></pre></div>
+<p>具体应用例子如下</p>
+
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>$ svn co --depth immediates http://svn.corp.com/team
+</span></span><span style="display:flex;"><span>$ <span style="color:#66d9ef">for</span> proj_name in <span style="color:#66d9ef">$(</span>ls<span style="color:#66d9ef">)</span> <span style="color:#66d9ef">do</span>; svn up <span style="color:#e6db74">${</span>proj_name<span style="color:#e6db74">}</span>/trunk; <span style="color:#66d9ef">done</span>
+</span></span></code></pre></div>
+<p>这样就能把每个 project 下的 trunk 弄到本地了</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a>、<a href="/blog/category/work-life/">工作点滴</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/co/">co</a>、<a href="/blog/tag/depth/">depth</a>、<a href="/blog/tag/svn/">svn</a></span>
+    
+  </footer>
+
+
+</article>
+
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2013/07/reading-notes/">读书杂记</a></h2>
     
 <p class="post-meta">
@@ -592,41 +634,6 @@ Linux 的复杂折腾法: <a href="http://cypromet.site90.net/blog/?p=41" title=
     
     
       <span>标签：<a href="/blog/tag/kde/">KDE</a>、<a href="/blog/tag/linux/">Linux</a>、<a href="/blog/tag/ubuntu/">Ubuntu</a>、<a href="/blog/tag/vdi/">vdi</a>、<a href="/blog/tag/vitualbox/">VitualBox</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2012/12/intro_to_recommend_system/">读书笔记: 探索推荐引擎内部的秘密</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2012-12-23T21:25:11&#43;08:00" data-pagefind-meta="date">2012年12月23日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>看到别人推荐的, 在 IBM 发布的几篇推荐引擎的介绍, 不少干货, 先记录下</p>
-<p>探索推荐引擎内部的秘密，第 1 部分: 推荐引擎初探<br>
-<a href="http://www.ibm.com/developerworks/cn/web/1103_zhaoct_recommstudy1/index.html?ca=drs-" title="探索推荐引擎内部的秘密，第 1 部分: 推荐引擎初探" target="_blank">http://www.ibm.com/developerworks/cn/web/1103_zhaoct_recommstudy1/index.html?ca=drs-</a></p>
-<p>探索推荐引擎内部的秘密，第 2 部分: 深入推荐引擎相关算法 - 协同过滤<br>
-<a href="http://www.ibm.com/developerworks/cn/web/1103_zhaoct_recommstudy2/index.html?ca=drs-" title="探索推荐引擎内部的秘密，第 2 部分: 深入推荐引擎相关算法 - 协同过滤" target="_blank">http://www.ibm.com/developerworks/cn/web/1103_zhaoct_recommstudy2/index.html?ca=drs-</a></p>
-<p>探索推荐引擎内部的秘密，第 3 部分: 深入推荐引擎相关算法 - 聚类<br>
-<a href="http://www.ibm.com/developerworks/cn/web/1103_zhaoct_recommstudy3/index.html?ca=drs-" title="探索推荐引擎内部的秘密，第 3 部分: 深入推荐引擎相关算法 - 聚类" target="_blank">http://www.ibm.com/developerworks/cn/web/1103_zhaoct_recommstudy3/index.html?ca=drs-</a></p>
-<p>// 现在写 blog 越来越不勤快了, 最近重看了一遍 Python 的官方文档, 又查漏补缺了好多点, 但是没做笔记, 怕是又会忘, 除了零散乱看还是要勤写, 自己重述一遍才算把看过的东西好好理解了, 之前写机器学习的东西又挖坑没填</p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a>、<a href="/blog/category/work-life/">工作点滴</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/%E6%8E%A8%E8%8D%90%E5%BC%95%E6%93%8E/">推荐引擎</a>、<a href="/blog/tag/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记</a></span>
     
   </footer>
 

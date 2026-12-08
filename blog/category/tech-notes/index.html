@@ -53,6 +53,53 @@
       
         <article class="article article--summary h-entry">
   <header class="article-header">
+    <h2 class="article-title"><a class="u-url p-name" href="/blog/2026/12/keychron-k8-pro-fn-keys-on-macos/">Keychron K8 Pro 在 macOS 下修改 F1~F12 默认功能</a></h2>
+    
+<p class="post-meta">
+  <time class="dt-published" datetime="2026-12-08T15:43:40&#43;08:00" data-pagefind-meta="date">2026年12月8日</time>
+</p>
+
+
+  </header>
+  <div class="article-content e-content">
+    <blockquote>
+<p>本文由 Gemini 4 Neon 完成</p>
+</blockquote>
+<p>手头这把 Keychron K8 Pro 键盘在 macOS 模式下，顶部 F1~F12 功能键默认是 macOS 的媒体与系统快捷键（如亮度调节、音量控制等），而不是标准功能键</p>
+<p>如果在 macOS 的「系统设置 → 键盘 → 键盘快捷键 → 功能键」中修改「将 F1、F2 等键用作标准功能键」，这个设置只能控制 MacBook Air/Pro 机身自带键盘的行为，对 Keychron K8 Pro 这类外接键盘不起作用</p>
+<h2 id="通过-keychron-launcher-修改键位">通过 Keychron Launcher 修改键位</h2>
+<p>参考 Reddit 上的讨论 <a href="https://www.reddit.com/r/Keychron/comments/1dl0z3o/k8_pro_fn_keys_and_macos/">K8 Pro Fn Keys and MacOS</a>，Keychron K8 Pro 在 macOS 模式下使用的是键盘固件中的 <code>Layer 0</code>（默认层）和 <code>Layer 1</code>（按住 <code>Fn</code> 触发层）。想要把 F1~F12 改成默认输出标准功能键、按住 <code>Fn</code> 再触发媒体快捷键，需要到网页改键工具 <a href="https://launcher.keychron.com/#/keymap">Keychron Launcher</a> 中直接修改键盘键位层</p>
+<p>连接键盘打开改键页面后，有两种方式可以完成调整</p>
+<h3 id="方式一通过改键页面的-ai-或手动修改">方式一：通过改键页面的 AI 或手动修改</h3>
+<ol>
+<li>在 <code>Layer 0</code> 中，将 F1~F12 键位改为标准的 <code>F1</code>~<code>F12</code> 功能键</li>
+<li>在 <code>Layer 1</code> 中，将对应的 F1~F12 键位设为原本的 macOS 媒体与系统快捷键</li>
+<li>也可以直接让 Keychron 改键页面的 AI 协助操作，省去逐个按键手动点选的麻烦</li>
+</ol>
+<h3 id="方式二导入已导出的配置文件">方式二：导入已导出的配置文件</h3>
+<p>如果不想手动或用 AI 重新配置，也可以在 Keychron Launcher 中直接导入我已经改好并导出的配置文件</p>
+<ul>
+<li><a href="/media/posts/keychron-k8-pro-fn-keys-on-macos/keychron-k8-pro-keymap.json">下载 Keychron K8 Pro 键位配置文件</a></li>
+</ul>
+<p>修改完成后配置会写入键盘板载存储，切回无线连接或更换其他 Mac 时也会直接生效</p>
+
+  </div>
+  
+  <footer class="article-footer">
+    
+      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
+    
+    
+      <span>标签：<a href="/blog/tag/macos/">macOS</a>、<a href="/blog/tag/keychron/">Keychron</a>、<a href="/blog/tag/%E9%94%AE%E7%9B%98/">键盘</a></span>
+    
+  </footer>
+
+
+</article>
+
+      
+        <article class="article article--summary h-entry">
+  <header class="article-header">
     <h2 class="article-title"><a class="u-url p-name" href="/blog/2026/11/macos-utils-tools-3/">macOS 实用小工具记录 3</a></h2>
     
 <p class="post-meta">
@@ -515,41 +562,6 @@
     
     
       <span>标签：<a href="/blog/tag/wifi/">wifi</a>、<a href="/blog/tag/win11/">Win11</a></span>
-    
-  </footer>
-
-
-</article>
-
-      
-        <article class="article article--summary h-entry">
-  <header class="article-header">
-    <h2 class="article-title"><a class="u-url p-name" href="/blog/2024/05/use-zeroomega-instead-switchyomega/">使用 ZeroOmega 替代 SwitchyOmega</a></h2>
-    
-<p class="post-meta">
-  <time class="dt-published" datetime="2024-05-29T09:31:02&#43;08:00" data-pagefind-meta="date">2024年5月29日</time>
-</p>
-
-
-  </header>
-  <div class="article-content e-content">
-    <p>在 Chrome 系浏览器上，包括 Chrome、Edge、Arc 等，SwitchyOmega 作为开发测试和科学上网的必备工具，一直是新机优先装的插件，或等待插件自动同步赶紧配好</p>
-<p>不过由于 SwitchyOmega 的开发者已经不再维护 [1][2]，Chrome 对插件的 manifest meta 要求从 v2 到 v3，再加上原版的 SwitchyOmega 在 Arc 的弹层总有些问题，所以最近一直在找替代方案</p>
-<p>在 SwitchyOmega 作者建议有维护能力的人去 fork 一个 v3 版本的推文后，发现了 ZeroOmega [3]，看了下项目代码就是直接 fork 然后改各种兼容配置项，界面和文档里好多地方还是 SwitchyOmega，一开始还不太好用，不过这两天用下来已经可以平替了，除了插件 Logo 相比之前略有不协调，但在浏览器插件栏显示的还是之前的圆环，完美替代</p>
-<p>安装地址：<a href="https://chromewebstore.google.com/detail/zeroomega-proxy-switchy-m/pfnededegaaopdmhkdmcofjmoldfiped" rel="noopener" target="_blank">Chrome Web Store</a>、<a href="https://microsoftedge.microsoft.com/addons/detail/zeroomegaproxy-switchy-/dmaldhchmoafliphkijbfhaomcgglmgd" rel="noopener" target="_blank">Microsoft Edge Addons</a></p>
-<p>注：<br>
-[1] SwitchyOmega 的项目地址 <a href="https://github.com/FelisCatus/SwitchyOmega" rel="noopener" target="_blank">https://github.com/FelisCatus/SwitchyOmega</a><br>
-[2] SwitchyOmega 不再维护的推文 <a href="https://x.com/_catus/status/1759413399270936672" rel="noopener" target="_blank">https://x.com/_catus/status/1759413399270936672</a><br>
-[3] ZeroOmega 的项目地址 <a href="https://github.com/suziwen/ZeroOmega" rel="noopener" target="_blank">https://github.com/suziwen/ZeroOmega</a></p>
-
-  </div>
-  
-  <footer class="article-footer">
-    
-      <span>分类：<a href="/blog/category/tech-notes/">技术手记</a></span>
-    
-    
-      <span>标签：<a href="/blog/tag/switchyomega/">SwitchyOmega</a>、<a href="/blog/tag/zeroomega/">ZeroOmega</a>、<a href="/blog/tag/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%8F%92%E4%BB%B6/">浏览器插件</a></span>
     
   </footer>
 
